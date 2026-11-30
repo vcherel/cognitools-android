@@ -2,6 +2,7 @@ package com.example.myapp.cars
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,10 +22,16 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -48,9 +55,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.myapp.AppSnackbar
 import com.example.myapp.LocalToolAccent
 import com.example.myapp.ScreenTopBar
+import com.example.myapp.ShowAlertDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -68,50 +75,84 @@ fun CarCounterScreen(onBack: () -> Unit) {
     val writer = remember { Dispatchers.IO.limitedParallelism(1) }
     var counts by remember { mutableStateOf<CarCounts?>(null) }
     var logos by remember { mutableStateOf<Map<String, ImageVector>>(emptyMap()) }
-    // Ranked by every count ever made once, when the screen opens, so a tile never moves under a finger.
-    var order by remember { mutableStateOf(CarBrands) }
+    var adding by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        val loaded = withContext(Dispatchers.IO) { store.load() }
-        order = CarBrands.sortedByDescending { loaded.total[it.id] ?: 0 }
-        counts = loaded
+        counts = withContext(Dispatchers.IO) { store.load() }
         logos = withContext(Dispatchers.IO) { loadCarLogos(context) }
     }
 
-    fun update(change: (CarCounts) -> CarCounts) {
-        val next = change(counts ?: return)
+    // Every state before a change made since the screen opened, the latest last, for the Undo button.
+    var history by remember { mutableStateOf(emptyList<CarCounts>()) }
+    var menuOpen by remember { mutableStateOf(false) }
+
+    val gridState = rememberLazyGridState()
+
+    fun save(next: CarCounts) {
+        // The grid otherwise follows its first tile when the sorting moves it, and jumps.
+        if (gridState.firstVisibleItemIndex == 0 && gridState.firstVisibleItemScrollOffset == 0) {
+            gridState.requestScrollToItem(0)
+        }
         counts = next
         scope.launch(writer) { store.save(next) }
     }
 
+    fun update(change: (CarCounts) -> CarCounts) {
+        val previous = counts ?: return
+        val next = change(previous)
+        if (next == previous) return
+        history = history + previous
+        save(next)
+    }
+
     val current = counts ?: CarCounts()
     val total = current.session.values.sum()
+    // Most seen now first, then most seen ever, so the tiles move as the count goes.
+    val order = current.brands.sortedWith(
+        compareByDescending<CarBrand> { current.session[it.id] ?: 0 }.thenByDescending { current.total[it.id] ?: 0 }
+    )
 
     Column(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         ScreenTopBar(title = "Cars", onBack = onBack, titleWeight = true) {
             Text("$total", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
             IconButton(
-                enabled = total > 0,
+                enabled = history.isNotEmpty(),
                 onClick = {
-                    val session = current.session
-                    update { CarCounts(emptyMap(), it.total) }
-                    AppSnackbar.show("Count reset", "Undo") { update { it.copy(session = session) } }
+                    save(history.last())
+                    history = history.dropLast(1)
                 }
             ) {
-                Icon(Icons.Default.RestartAlt, contentDescription = "Reset")
+                Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = "Undo")
+            }
+            Box {
+                IconButton(onClick = { menuOpen = true }) {
+                    Icon(Icons.Default.MoreVert, contentDescription = "More")
+                }
+                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    DropdownMenuItem(
+                        text = { Text("Reset count") },
+                        enabled = total > 0,
+                        onClick = {
+                            menuOpen = false
+                            update { it.copy(session = emptyMap()) }
+                        }
+                    )
+                }
             }
         }
         Spacer(Modifier.height(8.dp))
-        Ranking(current.session, logos)
+        Ranking(order, current.session, logos)
         Spacer(Modifier.height(12.dp))
         LazyVerticalGrid(
-            columns = GridCells.Fixed(6),
+            columns = GridCells.Fixed(4),
+            state = gridState,
             modifier = Modifier.weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(order, key = { it.id }) { brand ->
                 BrandTile(
+                    modifier = Modifier.animateItem(),
                     brand = brand,
                     logo = logos[brand.id],
                     count = current.session[brand.id] ?: 0,
@@ -125,14 +166,48 @@ fun CarCounterScreen(onBack: () -> Unit) {
                     }
                 )
             }
+            item(key = "add") {
+                Box(
+                    modifier = Modifier
+                        .animateItem()
+                        .aspectRatio(0.85f)
+                        .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp))
+                        .clickable { adding = true },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(Icons.Default.Add, contentDescription = "Add brand", modifier = Modifier.size(32.dp))
+                }
+            }
         }
+    }
+
+    if (adding) {
+        var name by remember { mutableStateOf("") }
+        ShowAlertDialog(
+            onDismiss = { adding = false },
+            title = "Add brand",
+            textContent = {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text("Name") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            },
+            confirmText = "Add",
+            onConfirm = {
+                adding = false
+                update { it.withBrand(name) }
+            }
+        )
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Ranking(session: Map<String, Int>, logos: Map<String, ImageVector>) {
-    val ranked = CarBrands.filter { (session[it.id] ?: 0) > 0 }.sortedByDescending { session[it.id] }
+private fun Ranking(order: List<CarBrand>, session: Map<String, Int>, logos: Map<String, ImageVector>) {
+    val ranked = order.filter { (session[it.id] ?: 0) > 0 }
     if (ranked.isEmpty()) return
     val max = session[ranked.first().id] ?: 1
     val color = LocalToolAccent.current?.color ?: MaterialTheme.colorScheme.primary
@@ -185,6 +260,7 @@ private fun Ranking(session: Map<String, Int>, logos: Map<String, ImageVector>) 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun BrandTile(
+    modifier: Modifier,
     brand: CarBrand,
     logo: ImageVector?,
     count: Int,
@@ -193,20 +269,20 @@ private fun BrandTile(
 ) {
     val accent = LocalToolAccent.current?.color ?: MaterialTheme.colorScheme.primary
     Box(
-        modifier = Modifier
+        modifier = modifier
             .aspectRatio(0.85f)
             .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp))
             .combinedClickable(onClick = onTap, onLongClick = onLongPress)
     ) {
         Column(
-            modifier = Modifier.fillMaxSize().padding(2.dp),
+            modifier = Modifier.fillMaxSize().padding(4.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            BrandMark(brand, logo, 28.dp, 10.sp)
+            BrandMark(brand, logo, 48.dp, 14.sp)
             Text(
                 brand.name,
-                fontSize = 9.sp,
+                fontSize = 12.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 3.dp)
@@ -215,14 +291,14 @@ private fun BrandTile(
         if (count > 0) {
             Text(
                 "$count",
-                fontSize = 10.sp,
+                fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(2.dp)
+                    .padding(4.dp)
                     .background(accent, RoundedCornerShape(50))
-                    .padding(horizontal = 5.dp)
+                    .padding(horizontal = 6.dp)
             )
         }
     }

@@ -78,15 +78,35 @@ private val SmallTools = listOf(
 
 private val MenuTool.big get() = this in BigTools
 
-// Splits the ranked tools into rows: a big tool alone, small ones in pairs. A small tool left alone
-// before a big one takes the next small tool up with it, so no grid row is half empty.
+// The grid never grows past this many rows, so a new tool does not shrink every tile's height:
+// the least used small tools share their rows three wide instead.
+private const val MAX_GRID_ROWS = 7
+
+// Splits the ranked tools into rows: a big tool alone, small ones in pairs, or in threes on the last
+// rows once pairs would need more than MAX_GRID_ROWS. A small tool left alone before a big one takes
+// the next small tools up with it, so no grid row is half empty.
 private fun menuRows(ranked: List<MenuTool>): List<List<MenuTool>> {
+    val smallCount = ranked.count { !it.big }
+    val gridRows = minOf((smallCount + 1) / 2, MAX_GRID_ROWS)
+    val triples = (smallCount - 2 * gridRows).coerceAtLeast(0)
     val pending = ranked.toMutableList()
     val rows = mutableListOf<List<MenuTool>>()
+    var gridRow = 0
     while (pending.isNotEmpty()) {
         val first = pending.removeAt(0)
-        val partner = if (first.big) -1 else pending.indexOfFirst { !it.big }
-        rows += if (partner >= 0) listOf(first, pending.removeAt(partner)) else listOf(first)
+        if (first.big) {
+            rows += listOf(first)
+            continue
+        }
+        val size = if (gridRow >= gridRows - triples) 3 else 2
+        val row = mutableListOf(first)
+        while (row.size < size) {
+            val partner = pending.indexOfFirst { !it.big }
+            if (partner < 0) break
+            row += pending.removeAt(partner)
+        }
+        rows += row
+        gridRow++
     }
     return rows
 }
@@ -202,11 +222,12 @@ fun MenuScreen(
                             highlighted = tool.id == "journal" && journalUnread,
                             chipIcon = tool.accent.icon,
                             chipColor = tool.accent.color,
+                            chipOnly = row.size > 2,
                             badge = badge(tool.id),
                             onClick = { open(tool.id) { onOpenTool(tool.id) } }
                         )
                     }
-                    repeat(2 - row.size) { Spacer(modifier = Modifier.weight(1f)) }
+                    if (row.size < 2) Spacer(modifier = Modifier.weight(1f))
                 } else when (id) {
                     "notes" -> SplitMyButton(
                         text = lead.label,

@@ -52,7 +52,7 @@ Outside that package: `src/` holds the Python asset generators (see the README):
 Root package (shared/misc):
 - `MainActivity.kt`: app entry point; the window, the intents it is launched with, and the locked-over-the-keyguard quick view
 - `AppNavHost.kt`: MainScreen, the whole app's nav graph plus the composition locals and the snackbar host every screen reads
-- `MenuScreen.kt`: the main menu, sized to fill the screen without scrolling; every tool ranked by use in one order, a big tool (with its own callbacks and color tinted quick action, both halves counting) on a full row, the small ones in pairs opened through one `onOpenTool(route)`; the header's chart button shows or hides each tile's click count badge
+- `MenuScreen.kt`: the main menu, sized to fill the screen without scrolling; every tool ranked by use in one order, a big tool (with its own callbacks and color tinted quick action, both halves counting) on a full row, the small ones in pairs opened through one `onOpenTool(route)`, the least used three wide and chip only once pairs would pass 7 grid rows, so adding a tool never shrinks the tiles' height; the header's chart button shows or hides each tile's click count badge
 - `MenuUsage.kt`: MenuUsageStore, the per-tool open counters that order the menu
 - `Theme.kt`: ThemeManager (dark mode DataStore), AppTheme, LocalIsDarkMode
 - `MyApplication.kt`: Application class, holds the FlashcardRepository / DeezerRepository / PodcastRepository singletons plus their `Context.<name>Repository` extensions, and the app start housekeeping
@@ -95,8 +95,8 @@ Root package (shared/misc):
 - `CalendarItemDialog.kt`: the add/edit dialog with its date and time pickers; an event's date and time rows are "start → end" ranges, Repeat is one row opening a menu, the pickers start weeks on Monday through a French locale
 
 `cars/` (the "Cars" tool: counting the car brands passing on a road):
-- `CarCounts.kt`: the brand list (its order the grid's before any count), `loadCarLogos` (the Simple Icons paths in `assets/car_logos.txt`, a brand missing there drawn as its name), and the running count plus the all time totals in `filesDir/car_counts.json`
-- `CarCounterScreen.kt`: the ranking (the top 5 as named bars, the rest as logo and number) above a grid of brand tiles (tap counts one, long press removes one), ordered by the all time totals when the screen opens; the header's reset has an undo snackbar
+- `CarCounts.kt`: the brand list (its order the grid's before any count), `loadCarLogos` (the Simple Icons paths in `assets/car_logos.txt`, a brand missing there drawn as its name), and the running count, the all time totals and the brands added by hand in `filesDir/car_counts.json`
+- `CarCounterScreen.kt`: the ranking (the top 5 as named bars, the rest as logo and number) above a grid of brand tiles (tap counts one, long press removes one) that reorders live by the running count, then the totals, with an add brand tile at its end; the header's Undo reverts every change made since the screen opened, the reset sits in its three dot menu
 
 `deezer/` (Deezer streaming client: library, playback, offline mirror):
 - `DeezerModels.kt`: DeezerTrack/DeezerPlaylist/DeezerQuality data classes

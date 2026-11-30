@@ -213,8 +213,13 @@ private fun ButtonLabel(
     fontSize: TextUnit,
     chipIcon: ImageVector?,
     chipColor: Color,
-    highlighted: Boolean
+    highlighted: Boolean,
+    chipOnly: Boolean = false
 ) {
+    if (chipIcon != null && chipOnly) {
+        IconChip(chipIcon, chipColor, (fontSize.value * 1.85f).dp, highlighted)
+        return
+    }
     if (chipIcon == null) {
         Text(
             text,
@@ -254,6 +259,8 @@ fun MyButton(
     icon: ImageVector? = null,
     chipIcon: ImageVector? = null,
     chipColor: Color = Color.Gray,
+    /** Draws [chipIcon] alone, centered, for a tile too narrow for its label. */
+    chipOnly: Boolean = false,
     /** Keeps the button gray inside a tool, whose buttons otherwise take its color (Cancel, steppers). */
     secondary: Boolean = false,
     /** A count in a circle of [chipColor] on the top right corner. */
@@ -278,7 +285,7 @@ fun MyButton(
                 modifier = Modifier.size(32.dp)
             )
         } else {
-            ButtonLabel(text, textColor, fontSize, chipIcon, chipColor, highlighted)
+            ButtonLabel(text, textColor, fontSize, chipIcon, chipColor, highlighted, chipOnly)
         }
     }
 }

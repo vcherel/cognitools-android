@@ -6,7 +6,10 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
+import com.example.myapp.deaccented
+import com.example.myapp.slugified
 import com.example.myapp.writeAtomically
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
@@ -63,12 +66,24 @@ fun loadCarLogos(context: Context): Map<String, ImageVector> =
         }
     }
 
-/** The count running now and every count ever made, per brand id. */
-data class CarCounts(val session: Map<String, Int> = emptyMap(), val total: Map<String, Int> = emptyMap()) {
+/** The count running now and every count ever made, per brand id, and the brands added by hand. */
+data class CarCounts(
+    val session: Map<String, Int> = emptyMap(),
+    val total: Map<String, Int> = emptyMap(),
+    val custom: List<String> = emptyList()
+) {
+    val brands: List<CarBrand> get() = CarBrands + custom.map { CarBrand("custom-${it.slugified()}", it) }
+
     fun add(id: String, delta: Int): CarCounts {
         val now = session[id] ?: 0
         if (now + delta < 0) return this
-        return CarCounts(session + (id to now + delta), total + (id to (total[id] ?: 0) + delta))
+        return copy(session = session + (id to now + delta), total = total + (id to (total[id] ?: 0) + delta))
+    }
+
+    fun withBrand(name: String): CarCounts {
+        val trimmed = name.trim()
+        if (trimmed.isEmpty() || brands.any { it.name.deaccented() == trimmed.deaccented() }) return this
+        return copy(custom = custom + trimmed)
     }
 }
 
@@ -82,13 +97,15 @@ class CarCountStore(context: Context) {
             val obj = json.optJSONObject(key) ?: return emptyMap()
             return obj.keys().asSequence().associateWith { obj.getInt(it) }
         }
-        return CarCounts(read("session"), read("total"))
+        val custom = json.optJSONArray("custom")
+        return CarCounts(read("session"), read("total"), List(custom?.length() ?: 0) { custom!!.getString(it) })
     }
 
     fun save(counts: CarCounts) {
         val json = JSONObject()
             .put("session", JSONObject(counts.session.filterValues { it > 0 }))
             .put("total", JSONObject(counts.total.filterValues { it > 0 }))
+            .put("custom", JSONArray(counts.custom))
         file.writeAtomically(json.toString())
     }
 }
