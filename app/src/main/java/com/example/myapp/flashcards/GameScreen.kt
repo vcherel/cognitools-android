@@ -87,6 +87,7 @@ fun FlashcardGameScreen(listId: String, navController: NavController) {
     var cardOffset by remember { mutableFloatStateOf(0f) }
     var isSliding by remember { mutableStateOf(false) }
 
+    DailyLotteryEffect()
     LaunchedEffect(listId) { game.load() }
     LaunchedEffect(game.cards) { game.wakeWhenCardsComeDue() }
 

@@ -82,11 +82,13 @@ GULFS = [
     "Mozambique Channel",
 ]
 # A sea fills this share of its map, which never spans less, so a coast around it shows.
-FILL = 0.6
-MIN_KM = 2600
+FILL = 0.45
+MIN_KM = 4500
 HIGHLIGHT = (46, 104, 170)
-# How far, in pixels, the blue fades out where the sea ends in open water.
+# How far, in pixels, the blue fades out where the sea ends in open water, at most this share of
+# the sea's own size on the map, so a small sea is not washed out.
 FADE_PX = 24
+FADE_SHARE = 0.12
 
 
 def slug(name):
@@ -144,9 +146,10 @@ def catalog():
 
 
 def sea_view(geom, frame):
+    """The view and how far the blue fades, in pixels."""
     if frame is not None:
         lat, lon, width = frame
-        return View(Laea(lat, lon), 0, 0, width / W)
+        return View(Laea(lat, lon), 0, 0, width / W), FADE_PX
     coords = np.concatenate(
         [np.asarray(p.exterior.coords) for p in getattr(geom, "geoms", [geom]) if not p.is_empty]
     )
@@ -154,7 +157,8 @@ def sea_view(geom, frame):
     pts = proj.forward(coords)
     (x0, y0), (x1, y1) = pts.min(0), pts.max(0)
     s = max((x1 - x0) / (FILL * W), (y1 - y0) / (FILL * H), MIN_KM / W)
-    return View(proj, (x0 + x1) / 2, (y0 + y1) / 2, s)
+    extent_px = float(min(x1 - x0, y1 - y0) / s)
+    return View(proj, (x0 + x1) / 2, (y0 + y1) / 2, s), min(FADE_PX, FADE_SHARE * extent_px)
 
 
 def water_mask(view, geom):
@@ -178,12 +182,12 @@ def render(geom, frame, data):
     The sea in deep blue on a map of coasts only. Natural Earth closes a sea with straight lines across
     open water, so the blue fades out there, while the coasts cut it sharp.
     """
-    view = sea_view(geom, frame)
+    view, fade_px = sea_view(geom, frame)
     img = draw_map(view, [], data["world"], data["lakes"], border=SUPERSAMPLE, borders=False)
     sea = np.all(np.asarray(img) == SEA, axis=2)
     # Land counts as inside, so the blue runs right up to the coasts and fades only into open water.
     polygon = water_mask(view, geom)
-    blur = ImageFilter.GaussianBlur(FADE_PX * SUPERSAMPLE)
+    blur = ImageFilter.GaussianBlur(fade_px * SUPERSAMPLE)
     fade = np.asarray(Image.fromarray(((polygon | ~sea) * 255).astype(np.uint8)).filter(blur), dtype=float)
     # The lakes and seas away from this one stay plain, though land surrounds them too.
     own = np.asarray(Image.fromarray((polygon * 255).astype(np.uint8)).filter(blur), dtype=float)

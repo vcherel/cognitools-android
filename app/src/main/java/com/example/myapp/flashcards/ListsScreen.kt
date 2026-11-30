@@ -100,14 +100,7 @@ fun FlashcardListsScreen(navController: NavController) {
             hasLoaded = true
         }
     }
-    LaunchedEffect(repository) {
-        val draw = repository.dailyLottery() ?: return@LaunchedEffect
-        Toast.makeText(
-            context,
-            "Lucky draw, ${draw.card.label}: ${formatDuration(draw.waitBeforeMs)} → ${formatDuration(draw.waitAfterMs)}",
-            Toast.LENGTH_LONG
-        ).show()
-    }
+    DailyLotteryEffect()
     val lists = listsWithCountsState.first
     val countsMap = listsWithCountsState.second
 
@@ -559,4 +552,18 @@ private fun BulkImportDialog(
             }
         }
     )
+}
+
+/** Runs the day's lucky draw (the lists screen and a quick play both reach it) and toasts its result. */
+@Composable
+fun DailyLotteryEffect() {
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        val draw = context.flashcardRepository.dailyLottery() ?: return@LaunchedEffect
+        Toast.makeText(
+            context,
+            "Lucky draw, ${draw.card.label}: ${formatDuration(draw.waitBeforeMs)} → ${formatDuration(draw.waitAfterMs)}",
+            Toast.LENGTH_LONG
+        ).show()
+    }
 }

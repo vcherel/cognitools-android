@@ -16,6 +16,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
@@ -25,6 +27,7 @@ import java.util.Locale
 class FlashcardRepository(private val context: Context) {
 
     private val dao = AppDatabase.get(context).flashcardDao()
+    private val lotteryMutex = Mutex()
 
     fun observeLists(): Flow<List<FlashcardList>> = dao.observeLists()
 
@@ -190,14 +193,15 @@ class FlashcardRepository(private val context: Context) {
 
     /**
      * Once a day, halves the remaining wait of one card drawn among those not due for another day,
-     * so nothing sits forgotten for months. Returns the drawn card with its wait before and after,
-     * or null when today's draw already happened or no card qualifies.
+     * weighted by that wait, so nothing sits forgotten for months. Returns the drawn card with its
+     * wait before and after, or null when today's draw already happened or no card qualifies.
      */
-    suspend fun dailyLottery(now: Long = System.currentTimeMillis()): DailyLottery? {
+    suspend fun dailyLottery(now: Long = System.currentTimeMillis()): DailyLottery? = lotteryMutex.withLock {
         val today = LocalDate.now().toString()
         if (context.flashcardDataStore.data.first()[lotteryDayKey] == today) return null
         context.flashcardDataStore.edit { it[lotteryDayKey] = today }
-        val card = dao.getAllElements().filter { it.nextReviewAt - now > DAY_MS }.randomOrNull() ?: return null
+        val card = drawWeightedByWait(dao.getAllElements().filter { it.nextReviewAt - now > DAY_MS }, now)
+            ?: return null
         val halved = halveRemainingWait(card, now)
         dao.upsertElement(halved)
         return DailyLottery(halved, card.nextReviewAt - now, halved.nextReviewAt - now)
@@ -495,7 +499,20 @@ class FlashcardRepository(private val context: Context) {
             "1159151367", "1159151389", "1159151397", "1159151399", "1159151407", "1159151417",
             "1159151421", "1159151433", "1159151447", "1159151451", "1159151461", "1159151473",
             "1159151477"
-        ).map { 13 to "citywmap-$it" }
+        ).map { 13 to "citywmap-$it" } + listOf(
+            // The seas and gulfs drawn zoomed out, with the continents around them.
+            "adriatic-sea", "aegean-sea", "amundsen-sea", "andaman-sea", "arabian-sea", "arafura-sea",
+            "baffin-bay", "balearic-sea", "baltic-sea", "banda-sea", "barents-sea", "bay-of-bengal",
+            "bay-of-biscay", "beaufort-sea", "bellingshausen-sea", "bering-sea", "bismarck-sea", "black-sea",
+            "bo-hai", "caribbean-sea", "caspian-sea", "celebes-sea", "ceram-sea", "chukchi-sea", "coral-sea",
+            "east-china-sea", "english-channel", "greenland-sea", "gulf-of-aden", "gulf-of-alaska",
+            "gulf-of-bothnia", "gulf-of-guinea", "gulf-of-mexico", "gulf-of-thailand", "hudson-bay",
+            "ionian-sea", "irish-sea", "java-sea", "kara-sea", "labrador-sea", "laccadive-sea", "laptev-sea",
+            "mediterranean-sea", "molucca-sea", "mozambique-channel", "north-sea", "norwegian-sea",
+            "persian-gulf", "philippine-sea", "red-sea", "ross-sea", "scotia-sea", "sea-of-japan",
+            "sea-of-okhotsk", "solomon-sea", "south-china-sea", "sulu-sea", "tasman-sea", "timor-sea",
+            "tyrrhenian-sea", "weddell-sea", "white-sea", "yellow-sea"
+        ).map { 14 to "seamap-$it" }
         private const val BIRTHDAYS_LIST_ID = "builtin-birthdays-v1"
         private val birthdayFormat = DateTimeFormatter.ofPattern("d MMMM", Locale.FRENCH)
         private val builtinListIds = DEFAULT_PRIORITY + BIRTHDAYS_LIST_ID

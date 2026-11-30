@@ -67,3 +67,20 @@ fun halveRemainingWait(card: FlashcardElement, now: Long = System.currentTimeMil
     val newNextReviewAt = now + remaining / 2
     return card.copy(interval = ((newNextReviewAt - card.lastReview) / 60_000L).toInt())
 }
+
+/** One card drawn with a chance proportional to the time it still has to wait. */
+fun drawWeightedByWait(
+    cards: List<FlashcardElement>,
+    now: Long = System.currentTimeMillis(),
+    random: kotlin.random.Random = kotlin.random.Random.Default,
+): FlashcardElement? {
+    val weights = cards.map { (it.nextReviewAt - now).coerceAtLeast(0).toDouble() }
+    val total = weights.sum()
+    if (total <= 0.0) return null
+    var pick = random.nextDouble(total)
+    cards.forEachIndexed { i, card ->
+        pick -= weights[i]
+        if (pick < 0) return card
+    }
+    return cards.last()
+}
