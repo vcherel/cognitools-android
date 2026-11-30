@@ -362,19 +362,21 @@ class DeezerPlayer(private val appContext: Context, private val repo: DeezerRepo
     /**
      * Inserts [track] right after the currently playing item, ahead of whatever the active playlist
      * had queued there. Ignores that playlist entirely otherwise: repeated calls stack up in the order
-     * they were tapped, right after the last one already inserted this way. Starts playback if nothing
-     * is queued yet.
+     * they were tapped, right after the last one already inserted this way. When nothing is queued or
+     * the queue has ended, plays [track] with the favorites shuffled behind it.
      */
     suspend fun addToQueue(track: DeezerTrack) {
         val controller = ensureController()
+        val idle = withContext(Dispatchers.Main) {
+            controller.mediaItemCount == 0 || controller.playbackState == Player.STATE_ENDED
+        }
+        if (idle) {
+            val favorites = runCatching { repo.ensureFavorites() }.getOrDefault(emptyList()).filter { it.sngId != track.sngId }
+            setShuffleSetting(true)
+            playTracks(listOf(track) + favorites, 0, TrackSource.Favorites, shuffle = true)
+            return
+        }
         withContext(Dispatchers.Main) {
-            if (controller.mediaItemCount == 0) {
-                stopPodcastPlayback()
-                controller.setMediaItem(buildMediaItem(track))
-                controller.prepare()
-                controller.play()
-                return@withContext
-            }
             var insertIndex = controller.currentMediaItemIndex + 1
             while (insertIndex < controller.mediaItemCount && controller.getMediaItemAt(insertIndex).isQueuedNext) {
                 insertIndex++
