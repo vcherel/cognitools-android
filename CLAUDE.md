@@ -94,6 +94,10 @@ Root package (shared/misc):
 - `CalendarScreen.kt`: month grid pager (a dot color per kind, repeating tasks their own, a multi day event as one bar across its days on its own lane, school holidays as a faint band, fériés muted) and the selected day's list, overdue tasks moved onto today
 - `CalendarItemDialog.kt`: the add/edit dialog with its date and time pickers; an event's date and time rows are "start → end" ranges, Repeat is one row opening a menu, the pickers start weeks on Monday through a French locale
 
+`cars/` (the "Cars" tool: counting the car brands passing on a road):
+- `CarCounts.kt`: the brand list (its order the grid's before any count), `loadCarLogos` (the Simple Icons paths in `assets/car_logos.txt`, a brand missing there drawn as its name), and the running count plus the all time totals in `filesDir/car_counts.json`
+- `CarCounterScreen.kt`: the ranking (the top 5 as named bars, the rest as logo and number) above a grid of brand tiles (tap counts one, long press removes one), ordered by the all time totals when the screen opens; the header's reset has an undo snackbar
+
 `deezer/` (Deezer streaming client: library, playback, offline mirror):
 - `DeezerModels.kt`: DeezerTrack/DeezerPlaylist/DeezerQuality data classes
 - `DeezerApi.kt`: low level gw-light gateway + media.deezer.com calls, DeezerApiException

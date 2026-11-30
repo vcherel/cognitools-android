@@ -72,7 +72,8 @@ private val SmallTools = listOf(
     MenuTool("mail", "Mail", ToolAccents.Mail),
     MenuTool("workout", "Workout", ToolAccents.Workout),
     MenuTool("calendar", "Calendar", ToolAccents.Calendar),
-    MenuTool("recipes", "Recipes", ToolAccents.Recipes)
+    MenuTool("recipes", "Recipes", ToolAccents.Recipes),
+    MenuTool("cars", "Cars", ToolAccents.Cars)
 )
 
 private val MenuTool.big get() = this in BigTools

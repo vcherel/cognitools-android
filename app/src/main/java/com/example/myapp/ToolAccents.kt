@@ -8,6 +8,7 @@ import androidx.compose.material.icons.automirrored.filled.StickyNote2
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Casino
+import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.GridOn
@@ -52,6 +53,7 @@ object ToolAccents {
     val Workout = ToolAccent(Color(0xFF2E9E6A), Icons.Default.FitnessCenter)
     val Calendar = ToolAccent(Color(0xFFD64B4B), Icons.Default.CalendarMonth)
     val Recipes = ToolAccent(Color(0xFF8A9A2B), Icons.Default.Restaurant)
+    val Cars = ToolAccent(Color(0xFF9C4F6E), Icons.Default.DirectionsCar)
 
     /** The tool a nav destination belongs to, null on the menu. */
     fun forRoute(route: String?): ToolAccent? {
@@ -76,6 +78,7 @@ object ToolAccents {
             "workout" -> Workout
             "calendar" -> Calendar
             "recipes" -> Recipes
+            "cars" -> Cars
             else -> null
         }
     }

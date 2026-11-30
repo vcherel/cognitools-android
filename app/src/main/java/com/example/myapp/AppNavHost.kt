@@ -45,6 +45,7 @@ import com.example.myapp.gallery.GalleryViewerScreen
 import com.example.myapp.gallery.rememberIntentSenderRequester
 import com.example.myapp.journal.JournalScreen
 import com.example.myapp.recipes.RecipeScreen
+import com.example.myapp.cars.CarCounterScreen
 import com.example.myapp.mail.MailMessageScreen
 import com.example.myapp.mail.MailScreen
 import com.example.myapp.motsfleches.MotsFlechesScreen
@@ -186,6 +187,7 @@ fun MainScreen(
                         )
                     }
                     screen("recipes") { RecipeScreen(onBack = back) }
+                    screen("cars") { CarCounterScreen(onBack = back) }
                     screen("mail") {
                         MailScreen(onBack = back, onOpenMessage = { uid -> navController.navigate("mail/message/$uid") })
                     }
