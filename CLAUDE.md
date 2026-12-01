@@ -247,7 +247,7 @@ Root package (shared/misc):
 - `Epub.kt`: the whole epub format side, no library: java.util.zip opens the archive, jsoup parses the OPF manifest, the table of contents and the chapter markup into TextBlock/InlineSpan. Pure, covered by a JVM unit test
 - `BookModels.kt`: the Book Room entity and BookDao (a PDF's chapters are its pages), plus import (copy the picked epub or PDF into `filesDir/books`, read its metadata, extract the cover) and delete
 - `PdfDocument.kt`: an open PDF over the platform's PdfRenderer; the page sizes, the bitmaps drawn on demand and their cache, `openPdf`
-- `PdfScreen.kt`: the continuous page scroll with pinch and double tap zoom, `PdfBookScreen` (a library PDF, keeps its position) and `PdfFileScreen` (a PDF from the file explorer or another app, through `pdfFileRoute`)
+- `PdfScreen.kt`: the continuous page scroll with pinch and double tap zoom, `PdfBookScreen` (a library PDF, keeps its position) and `PdfFileScreen` (a PDF from the file explorer or another app, through `pdfFileRoute`; one from another app gets a header button copying it into Download)
 - `ReaderStore.kt`: the font size setting, shared by every book
 - `BookLibraryScreen.kt`: the cover grid, epub import, long press to delete
 - `ReaderScreen.kt`: the reading screen; one chapter scrolled continuously, controls shown on tap, chapters sheet, progress written back when the scrolling settles, long press a word to open the translator's lookup sheet

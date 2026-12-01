@@ -1,7 +1,21 @@
 package com.example.myapp.reader
 
+import android.content.ContentResolver
+import android.content.ContentValues
+import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
+import android.os.Environment
+import android.provider.MediaStore
+import android.widget.Toast
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import java.io.File
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -78,10 +92,58 @@ fun pdfFileRoute(uri: Uri): String = "reader/file/${Uri.encode(uri.toString())}"
 @Composable
 fun PdfFileScreen(uri: Uri, onBack: () -> Unit) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val title by produceState("", uri) {
         value = withContext(Dispatchers.IO) { documentTitle(context, uri) }
     }
-    PdfViewer(uri = uri, title = title, onBack = onBack)
+    var saving by remember(uri) { mutableStateOf(false) }
+    PdfViewer(uri = uri, title = title, onBack = onBack) {
+        // A file from the explorer is already on the phone's storage.
+        if (uri.scheme != ContentResolver.SCHEME_FILE && title.isNotEmpty()) {
+            IconButton(
+                enabled = !saving,
+                onClick = {
+                    saving = true
+                    scope.launch {
+                        val message = try {
+                            withContext(Dispatchers.IO) { savePdfToDownloads(context, uri, title) }
+                        } catch (e: Exception) {
+                            userMessage(e, "Can't save this file")
+                        } finally {
+                            saving = false
+                        }
+                        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                    }
+                }
+            ) {
+                Icon(Icons.Default.Download, contentDescription = "Download")
+            }
+        }
+    }
+}
+
+/** Copies the PDF into the phone's Download folder, under its own name. */
+private fun savePdfToDownloads(context: Context, uri: Uri, title: String): String {
+    val name = title.replace(Regex("""[/\\:*?"<>|]"""), "_").trim() + ".pdf"
+    val downloads = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+    if (File(downloads, name).exists()) return "Already in Download"
+    val resolver = context.contentResolver
+    val values = ContentValues().apply {
+        put(MediaStore.Downloads.DISPLAY_NAME, name)
+        put(MediaStore.Downloads.MIME_TYPE, PDF_MIME)
+        put(MediaStore.Downloads.IS_PENDING, 1)
+    }
+    val target = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: error("Can't save this file")
+    try {
+        resolver.openInputStream(uri)?.use { input ->
+            resolver.openOutputStream(target)?.use { input.copyTo(it) } ?: error("Can't save this file")
+        } ?: error("Can't open this file")
+        resolver.update(target, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null)
+    } catch (e: Exception) {
+        resolver.delete(target, null, null)
+        throw e
+    }
+    return "Saved to Download"
 }
 
 /** A PDF of the Reader's library, reopened where it was left. */
@@ -117,7 +179,8 @@ private fun PdfViewer(
     onBack: () -> Unit,
     initialPage: Int = 0,
     initialOffset: Int = 0,
-    onPosition: (suspend (page: Int, offset: Int) -> Unit)? = null
+    onPosition: (suspend (page: Int, offset: Int) -> Unit)? = null,
+    actions: @Composable RowScope.() -> Unit = {}
 ) {
     val context = LocalContext.current
     val listState = rememberLazyListState(initialPage, initialOffset)
@@ -258,7 +321,8 @@ private fun PdfViewer(
                     onBack = onBack,
                     titleStyle = MaterialTheme.typography.titleMedium,
                     titleMaxLines = 1,
-                    titleWeight = true
+                    titleWeight = true,
+                    titleSuffix = actions
                 )
             }
 
