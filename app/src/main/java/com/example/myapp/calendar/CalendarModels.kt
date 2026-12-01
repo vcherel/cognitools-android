@@ -42,7 +42,7 @@ fun repeatOf(weekly: Boolean, afterCheck: Boolean): Recurrence = when {
  * year's morning reminder.
  * A repeating task ([recurrence], every [repeatEvery] weeks or months) is never done: checking it moves
  * [date] to its next time.
- * [snoozedUntil] is the ISO date time a task's "Dans 1 h" put its reminder off to, cleared by any edit.
+ * [snoozedUntil] is the ISO date time a task's "In 1 h" put its reminder off to, cleared by any edit.
  * [plannedDate] is the day a task was first set for once it has been pushed later, null until then.
  */
 @Entity(tableName = "calendar_items")

@@ -125,7 +125,7 @@ class DeezerApi {
 
     private fun List<JsonObject>.byDateAdded(): List<DeezerTrack> =
         sortedByDescending { it["DATE_ADD"]?.jsonPrimitive?.content?.toLongOrNull() ?: 0L }
-            .map { parseGwTrack(it, it["SNG_ID"]?.jsonPrimitive?.content.orEmpty()) }
+            .map(::parseGwTrack)
 
     /** The owner's own playlists (created by them), newest first. Excludes followed playlists. */
     suspend fun getPlaylists(session: DeezerSession, count: Int = 100): List<DeezerPlaylist> =
@@ -166,7 +166,7 @@ class DeezerApi {
         val body = """{"user_id":"${session.userId}"}"""
         (gw("radio.getUserRadio", body, session.apiToken)["results"] as? JsonObject)
             ?.get("data")?.jsonArray.orEmpty()
-            .map { parseGwTrack(it.jsonObject, it.jsonObject["SNG_ID"]?.jsonPrimitive?.content.orEmpty()) }
+            .map { parseGwTrack(it.jsonObject) }
     }
 
     /** The tracks Deezer considers close to [sngId] (the mix behind a track page). Seeds discoveries when Flow runs thin. */
@@ -175,7 +175,7 @@ class DeezerApi {
             val body = """{"sng_id":"$sngId","start":0,"nb":$limit}"""
             (gw("song.getSearchTrackMix", body, session.apiToken)["results"] as? JsonObject)
                 ?.get("data")?.jsonArray.orEmpty()
-                .map { parseGwTrack(it.jsonObject, it.jsonObject["SNG_ID"]?.jsonPrimitive?.content.orEmpty()) }
+                .map { parseGwTrack(it.jsonObject) }
         }
 
     /**
@@ -347,8 +347,8 @@ class DeezerApi {
     }
 
     /** Builds a DeezerTrack from a gw song object (favorites / playlist / song.getData all share these keys). */
-    private fun parseGwTrack(o: JsonObject, fallbackId: String) = DeezerTrack(
-        sngId = o["SNG_ID"]?.jsonPrimitive?.content ?: fallbackId,
+    private fun parseGwTrack(o: JsonObject) = DeezerTrack(
+        sngId = o["SNG_ID"]?.jsonPrimitive?.content.orEmpty(),
         title = o["SNG_TITLE"]?.jsonPrimitive?.content.orEmpty(),
         artist = o["ART_NAME"]?.jsonPrimitive?.content.orEmpty(),
         album = o["ALB_TITLE"]?.jsonPrimitive?.content.orEmpty(),
@@ -476,7 +476,7 @@ class DeezerApi {
         }
         conn.outputStream.use { it.write(body.toByteArray()) }
         captureCookies(conn)
-        val raw = readBody(conn).also { gwLastRaw = it }
+        val raw = readBody(conn)
         if (conn.responseCode !in 200..299) {
             throw DeezerApiException("gw $method HTTP ${conn.responseCode}: ${raw.excerpt()}")
         }
@@ -495,11 +495,11 @@ class DeezerApi {
     }
 
     /** The `results` object of a gw call, or a [DeezerApiException] quoting the response when it isn't one. */
-    private fun gwResults(method: String, body: String, apiToken: String): JsonObject =
-        gw(method, body, apiToken)["results"] as? JsonObject
-            ?: throw DeezerApiException("gw $method results missing or not an object: ${gwLastRaw.excerpt()}")
-
-    private var gwLastRaw = ""
+    private fun gwResults(method: String, body: String, apiToken: String): JsonObject {
+        val root = gw(method, body, apiToken)
+        return root["results"] as? JsonObject
+            ?: throw DeezerApiException("gw $method results missing or not an object: ${root.toString().excerpt()}")
+    }
 
     private fun String.excerpt() = replace('\n', ' ').take(400)
 

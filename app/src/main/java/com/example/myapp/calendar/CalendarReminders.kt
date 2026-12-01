@@ -15,7 +15,6 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.example.myapp.AppSnackbar
 import com.example.myapp.MainActivity
 import com.example.myapp.R
-import com.example.myapp.deaccented
 import com.example.myapp.plural
 import com.example.myapp.flashcards.AppDatabase
 import kotlinx.coroutines.CoroutineScope
@@ -36,11 +35,7 @@ private val LAST_CHECK = longPreferencesKey("last_check")
 
 private val dayFormat = DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.FRENCH)
 
-/** "d'Anaïs", "de Marie". */
-fun birthdayOf(name: String): String =
-    if (name.deaccented().firstOrNull()?.let { it in "aeiouy" } == true) "d'$name" else "de $name"
-
-fun birthdayTitle(item: CalendarItem) = "Anniversaire ${birthdayOf(item.title)}"
+fun birthdayTitle(item: CalendarItem) = "${item.title}'s birthday"
 
 /**
  * Every write to the calendar goes through here, so the one alarm always points at the next

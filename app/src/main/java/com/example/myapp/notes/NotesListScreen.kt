@@ -477,7 +477,7 @@ private fun NoteItem(
     onNavigate: () -> Unit,
     onRecolor: () -> Unit,
     onDelete: () -> Unit,
-    searchTerms: List<String> = emptyList()
+    searchTerms: List<String>
 ) {
     val title = remember(note) { noteTitleAndPreview(note).first }
     // Only a search shows a line of the body: the one that matched, so a buried hit explains itself.

@@ -208,9 +208,10 @@ class FlashcardRepository(private val context: Context) {
     }
 
     /**
-     * Brings the card library up to date at app start: seeds the builtin lists this install doesn't
-     * have yet, drops mastered cards outside them (interval above 6 months), then the pictures no
-     * card points at any more.
+     * Brings the card library up to date at app start: folds the [MERGED_LISTS] into their target,
+     * seeds the builtin lists this install doesn't have yet, applies the pending [RESETS], sorts the
+     * lists into [DEFAULT_PRIORITY] once, drops mastered cards outside the builtin lists (interval
+     * above 6 months), then the pictures no card points at any more.
      */
     suspend fun seedAndPurge() {
         mergeLists()
