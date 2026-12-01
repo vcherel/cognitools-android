@@ -95,7 +95,7 @@ Root package (shared/misc):
 - `CalendarItemDialog.kt`: the add/edit dialog with its date and time pickers; an event's date and time rows are "start → end" ranges, Repeat is one row opening a menu, the pickers start weeks on Monday through a French locale
 
 `cars/` (the "Cars" tool: counting the car brands passing on a road):
-- `CarCounts.kt`: the brand list (its order the grid's before any count), `loadCarLogos` (the Simple Icons paths in `assets/car_logos.txt`, a brand missing there drawn as its name), and the running count, the all time totals and the brands added by hand in `filesDir/car_counts.json`
+- `CarCounts.kt`: the brand list (its order the grid's before any count), `loadCarLogos` (the Simple Icons paths in `assets/car_logos.txt`, a brand missing there drawn as its name; a JVM unit test fails on any path Compose would not parse whole), and the running count, the all time totals and the brands added by hand in `filesDir/car_counts.json`
 - `CarCounterScreen.kt`: the ranking (the top 5 as named bars, the rest as logo and number) above a grid of brand tiles (tap counts one, long press removes one) that reorders live by the running count, then the totals, with an add brand tile at its end; the header's Undo reverts every change made since the screen opened, the reset sits in its three dot menu
 
 `deezer/` (Deezer streaming client: library, playback, offline mirror):
