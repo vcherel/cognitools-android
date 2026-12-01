@@ -62,9 +62,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -313,6 +317,8 @@ fun FilesScreen(onBack: () -> Unit, onOpenMedia: (Long) -> Unit, onOpenPdf: (Fil
         NameDialog(
             title = "Rename",
             initialName = entry.name,
+            selectionEnd = entry.name.lastIndexOf('.')
+                .takeIf { !entry.isDirectory && it > 0 } ?: entry.name.length,
             confirmText = "Rename",
             onDismiss = { toRename = null },
             onConfirm = { newName ->
@@ -635,18 +641,24 @@ private fun NameDialog(
     initialName: String,
     confirmText: String,
     onDismiss: () -> Unit,
-    onConfirm: (String) -> Unit
+    onConfirm: (String) -> Unit,
+    selectionEnd: Int = initialName.length
 ) {
-    var name by remember { mutableStateOf(initialName) }
+    var field by remember {
+        mutableStateOf(TextFieldValue(initialName, selection = TextRange(0, selectionEnd)))
+    }
+    val name = field.text
+    val focusRequester = remember { FocusRequester() }
     AppDialog(onDismiss = onDismiss) {
         Text(title, style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(12.dp))
         OutlinedTextField(
-            value = name,
-            onValueChange = { name = it },
+            value = field,
+            onValueChange = { field = it },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
         )
+        LaunchedEffect(Unit) { focusRequester.requestFocus() }
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             MyButton(
