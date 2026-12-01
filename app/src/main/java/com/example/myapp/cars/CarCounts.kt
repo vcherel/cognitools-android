@@ -52,10 +52,12 @@ val CarBrands = listOf(
     CarBrand("lexus", "Lexus"),
     CarBrand("smart", "Smart"),
     CarBrand("jaguar", "Jaguar"),
-    CarBrand("other", "Other"),
 )
 
-/** The brand logos shipped in `car_logos.txt` (Simple Icons, one 24 x 24 path each); a brand missing there shows its name. */
+/**
+ * The brand logos shipped in `car_logos.txt` (Simple Icons, one 24 x 24 path each); a brand missing there shows its name.
+ * Each arc flag there stands apart: Compose's parser silently drops an arc whose flags are packed, as Simple Icons writes them (`0 011.048`).
+ */
 fun loadCarLogos(context: Context): Map<String, ImageVector> =
     context.assets.open("car_logos.txt").bufferedReader().useLines { lines ->
         lines.filter { '\t' in it }.associate { line ->
@@ -95,7 +97,7 @@ class CarCountStore(context: Context) {
         val json = runCatching { JSONObject(file.readText()) }.getOrNull() ?: return CarCounts()
         fun read(key: String): Map<String, Int> {
             val obj = json.optJSONObject(key) ?: return emptyMap()
-            return obj.keys().asSequence().associateWith { obj.getInt(it) }
+            return obj.keys().asSequence().filter { it != "other" }.associateWith { obj.getInt(it) }
         }
         val custom = json.optJSONArray("custom")
         return CarCounts(read("session"), read("total"), List(custom?.length() ?: 0) { custom!!.getString(it) })
