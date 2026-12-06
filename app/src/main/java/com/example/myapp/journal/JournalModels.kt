@@ -91,11 +91,18 @@ fun parsePositions(raw: String): JournalPositions {
     )
 }
 
+private val DIGIT_GROUPS = Regex("""(?<![\d.,])\d{1,3}(?: \d{3})+(?!\d)""")
+
+/** [text] with the spaces inside a number like `5 052` made non breaking, so it never splits over two lines. */
+fun keepDigitGroups(text: String): String = DIGIT_GROUPS.replace(text) { it.value.replace(' ', ' ') }
+
+private fun JSONObject.text(key: String): String = keepDigitGroups(optString(key))
+
 fun parseIssue(raw: String): JournalIssue {
     val obj = JSONObject(raw)
     return JournalIssue(
         date = obj.getString("date"),
-        headline = obj.optString("headline"),
+        headline = obj.text("headline"),
         sections = obj.getJSONArray("sections").objects().map { section ->
             JournalSection(
                 id = section.getString("id"),
@@ -104,14 +111,14 @@ fun parseIssue(raw: String): JournalIssue {
                 items = section.getJSONArray("items").objects().map { item ->
                     JournalItem(
                         id = item.getString("id"),
-                        title = item.getString("title"),
-                        summary = item.optString("summary"),
-                        body = item.optString("body"),
-                        meta = item.optString("meta"),
+                        title = keepDigitGroups(item.getString("title")),
+                        summary = item.text("summary"),
+                        body = item.text("body"),
+                        meta = item.text("meta"),
                         todoLine = item.optString("todo_line"),
                         subject = item.optString("subject"),
                         image = item.optString("image"),
-                        imageCaption = item.optString("image_caption"),
+                        imageCaption = item.text("image_caption"),
                         diagram = item.optString("diagram"),
                         tables = (item.optJSONArray("tables") ?: JSONArray()).let { a -> (0 until a.length()).map(a::getString) },
                         check = item.optString("check"),
@@ -123,7 +130,7 @@ fun parseIssue(raw: String): JournalIssue {
             )
         },
         ideas = (obj.optJSONArray("ideas") ?: JSONArray()).objects().map {
-            JournalIdea(it.getString("id"), it.getString("text"), it.optString("reason"))
+            JournalIdea(it.getString("id"), keepDigitGroups(it.getString("text")), it.text("reason"))
         }
     )
 }

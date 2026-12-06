@@ -32,6 +32,13 @@ class BodyBlocksTest {
     }
 
     @Test
+    fun digitGroupsAreJoinedButSeparateNumbersAreNot() {
+        assertEquals("5 052 km, 1 200 000 €", keepDigitGroups("5 052 km, 1 200 000 €"))
+        assertEquals("in 2026 150 people", keepDigitGroups("in 2026 150 people"))
+        assertEquals("3.5 000", keepDigitGroups("3.5 000"))
+    }
+
+    @Test
     fun aMarkWithoutItsTableStaysText() {
         assertEquals(listOf(BodyBlock.Text("[table 2]")), bodyBlocks("[table 2]", emptyList()))
     }
