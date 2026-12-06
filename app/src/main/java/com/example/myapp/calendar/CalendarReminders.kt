@@ -134,7 +134,7 @@ object CalendarReminders {
         val id = notificationId(reminder)
         val day = when (item.kind) {
             CalendarKind.BIRTHDAY -> reminder.at.toLocalDate().let {
-                if (reminder.slot == ReminderSlot.WEEK_BEFORE) it.plusDays(7) else if (reminder.slot == ReminderSlot.EVE) it.plusDays(1) else it
+                if (reminder.slot == ReminderSlot.WEEK_BEFORE) it.plusDays(7) else it
             }
             else -> item.localDate()
         }
@@ -156,7 +156,7 @@ object CalendarReminders {
                 .addAction(0, "Done", receiverIntent(context, ACTION_DONE, item.id, id))
                 .addAction(0, "In 1 h", receiverIntent(context, ACTION_LATER, item.id, id))
                 .addAction(0, "Tomorrow", receiverIntent(context, ACTION_TOMORROW, item.id, id))
-            reminder.slot == ReminderSlot.EVE ->
+            reminder.slot == ReminderSlot.MIDNIGHT ->
                 builder.addAction(0, "Wished", receiverIntent(context, ACTION_WISHED, item.id, id))
         }
         manager.notify(id, builder.build())
@@ -170,7 +170,7 @@ object CalendarReminders {
                 "${birthdayTitle(item)} in a week" to
                     listOfNotNull(dayFormat.format(day).replaceFirstChar { it.uppercase() }, age?.let { "turns $it" })
                         .joinToString(", ") + ". Think of a present."
-            ReminderSlot.EVE -> "${birthdayTitle(item)} at midnight" to age?.let { "Turns $it tomorrow" }
+            ReminderSlot.MIDNIGHT -> "${birthdayTitle(item)} today" to age?.let { "Turns $it today" }
             ReminderSlot.MORNING -> "${birthdayTitle(item)} today" to age?.let { "Turns $it today" }
             ReminderSlot.AT_TIME -> item.title to itemSummary(item, LocalDate.now()).ifEmpty { null }
         }

@@ -1,0 +1,526 @@
+{
+ "version": 1,
+ "lists": [
+  {
+   "id": "builtin-paris-places-v1",
+   "name": "Portes et places de Paris",
+   "order": 23,
+   "fixedSide": true
+  }
+ ],
+ "cards": [
+  {
+   "id": "porte-dauphine",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte Dauphine",
+   "image": "asset:maps/porte-dauphine.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-doree",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte Dorée",
+   "image": "asset:maps/porte-doree.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-maillot",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte Maillot",
+   "image": "asset:maps/porte-maillot.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-molitor",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte Molitor",
+   "image": "asset:maps/porte-molitor.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-d-asnieres",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte d'Asnières",
+   "image": "asset:maps/porte-d-asnieres.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-d-aubervilliers",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte d'Aubervilliers",
+   "image": "asset:maps/porte-d-aubervilliers.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-d-auteuil",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte d'Auteuil",
+   "image": "asset:maps/porte-d-auteuil.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-d-issy",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte d'Issy",
+   "image": "asset:maps/porte-d-issy.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-d-italie",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte d'Italie",
+   "image": "asset:maps/porte-d-italie.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-d-ivry",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte d'Ivry",
+   "image": "asset:maps/porte-d-ivry.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-d-orleans",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte d'Orléans",
+   "image": "asset:maps/porte-d-orleans.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-bagnolet",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Bagnolet",
+   "image": "asset:maps/porte-de-bagnolet.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-champerret",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Champerret",
+   "image": "asset:maps/porte-de-champerret.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-charenton",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Charenton",
+   "image": "asset:maps/porte-de-charenton.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-choisy",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Choisy",
+   "image": "asset:maps/porte-de-choisy.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-chatillon",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Châtillon",
+   "image": "asset:maps/porte-de-chatillon.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-clichy",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Clichy",
+   "image": "asset:maps/porte-de-clichy.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-clignancourt",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Clignancourt",
+   "image": "asset:maps/porte-de-clignancourt.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-gentilly",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Gentilly",
+   "image": "asset:maps/porte-de-gentilly.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-montreuil",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Montreuil",
+   "image": "asset:maps/porte-de-montreuil.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-pantin",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Pantin",
+   "image": "asset:maps/porte-de-pantin.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-saint-cloud",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Saint-Cloud",
+   "image": "asset:maps/porte-de-saint-cloud.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-saint-ouen",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Saint-Ouen",
+   "image": "asset:maps/porte-de-saint-ouen.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-sevres",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Sèvres",
+   "image": "asset:maps/porte-de-sevres.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-vanves",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Vanves",
+   "image": "asset:maps/porte-de-vanves.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-versailles",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Versailles",
+   "image": "asset:maps/porte-de-versailles.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-vincennes",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de Vincennes",
+   "image": "asset:maps/porte-de-vincennes.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-la-chapelle",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de la Chapelle",
+   "image": "asset:maps/porte-de-la-chapelle.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-de-la-villette",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte de la Villette",
+   "image": "asset:maps/porte-de-la-villette.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-des-lilas",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte des Lilas",
+   "image": "asset:maps/porte-des-lilas.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-des-ternes",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte des Ternes",
+   "image": "asset:maps/porte-des-ternes.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "porte-du-pre-saint-gervais",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Porte du Pré-Saint-Gervais",
+   "image": "asset:maps/porte-du-pre-saint-gervais.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-de-la-concorde",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place de la Concorde",
+   "image": "asset:maps/place-de-la-concorde.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-de-l-etoile",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place de l'Étoile",
+   "image": "asset:maps/place-de-l-etoile.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-de-la-bastille",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place de la Bastille",
+   "image": "asset:maps/place-de-la-bastille.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-de-la-nation",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place de la Nation",
+   "image": "asset:maps/place-de-la-nation.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-de-la-republique",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place de la République",
+   "image": "asset:maps/place-de-la-republique.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-d-italie",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place d'Italie",
+   "image": "asset:maps/place-d-italie.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-vendome",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place Vendôme",
+   "image": "asset:maps/place-vendome.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-des-vosges",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place des Vosges",
+   "image": "asset:maps/place-des-vosges.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-du-trocadero",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place du Trocadéro",
+   "image": "asset:maps/place-du-trocadero.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-de-la-madeleine",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place de la Madeleine",
+   "image": "asset:maps/place-de-la-madeleine.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-denfert-rochereau",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place Denfert-Rochereau",
+   "image": "asset:maps/place-denfert-rochereau.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-de-clichy",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place de Clichy",
+   "image": "asset:maps/place-de-clichy.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-pigalle",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place Pigalle",
+   "image": "asset:maps/place-pigalle.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-du-chatelet",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place du Châtelet",
+   "image": "asset:maps/place-du-chatelet.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-de-l-opera",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place de l'Opéra",
+   "image": "asset:maps/place-de-l-opera.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-saint-michel",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place Saint-Michel",
+   "image": "asset:maps/place-saint-michel.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-du-pantheon",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place du Panthéon",
+   "image": "asset:maps/place-du-pantheon.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-de-la-bourse",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place de la Bourse",
+   "image": "asset:maps/place-de-la-bourse.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-saint-sulpice",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place Saint-Sulpice",
+   "image": "asset:maps/place-saint-sulpice.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-de-l-hotel-de-ville",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place de l'Hôtel-de-Ville",
+   "image": "asset:maps/place-de-l-hotel-de-ville.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-du-tertre",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place du Tertre",
+   "image": "asset:maps/place-du-tertre.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-de-stalingrad",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place de Stalingrad",
+   "image": "asset:maps/place-de-stalingrad.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-gambetta",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place Gambetta",
+   "image": "asset:maps/place-gambetta.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-des-ternes",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place des Ternes",
+   "image": "asset:maps/place-des-ternes.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "place-du-colonel-fabien",
+   "listId": "builtin-paris-places-v1",
+   "name": "",
+   "definition": "Place du Colonel-Fabien",
+   "image": "asset:maps/place-du-colonel-fabien.webp",
+   "lastReview": 0,
+   "randomSide": false
+  }
+ ]
+}

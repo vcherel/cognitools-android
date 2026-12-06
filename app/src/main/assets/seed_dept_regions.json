@@ -1,0 +1,781 @@
+{
+ "version": 1,
+ "lists": [
+  {
+   "id": "builtin-dept-regions-v1",
+   "name": "Départements (région)",
+   "order": 21,
+   "fixedSide": true
+  }
+ ],
+ "cards": [
+  {
+   "id": "deptregion-01",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Ain",
+   "definition": "Auvergne-Rhône-Alpes",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-02",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Aisne",
+   "definition": "Hauts-de-France",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-03",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Allier",
+   "definition": "Auvergne-Rhône-Alpes",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-04",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Alpes-de-Haute-Provence",
+   "definition": "Provence-Alpes-Côte d'Azur",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-05",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Hautes-Alpes",
+   "definition": "Provence-Alpes-Côte d'Azur",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-06",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Alpes-Maritimes",
+   "definition": "Provence-Alpes-Côte d'Azur",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-07",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Ardèche",
+   "definition": "Auvergne-Rhône-Alpes",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-08",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Ardennes",
+   "definition": "Grand Est",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-09",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Ariège",
+   "definition": "Occitanie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-10",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Aube",
+   "definition": "Grand Est",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-11",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Aude",
+   "definition": "Occitanie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-12",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Aveyron",
+   "definition": "Occitanie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-13",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Bouches-du-Rhône",
+   "definition": "Provence-Alpes-Côte d'Azur",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-14",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Calvados",
+   "definition": "Normandie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-15",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Cantal",
+   "definition": "Auvergne-Rhône-Alpes",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-16",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Charente",
+   "definition": "Nouvelle-Aquitaine",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-17",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Charente-Maritime",
+   "definition": "Nouvelle-Aquitaine",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-18",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Cher",
+   "definition": "Centre-Val de Loire",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-19",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Corrèze",
+   "definition": "Nouvelle-Aquitaine",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-21",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Côte-d'Or",
+   "definition": "Bourgogne-Franche-Comté",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-22",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Côtes-d'Armor",
+   "definition": "Bretagne",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-23",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Creuse",
+   "definition": "Nouvelle-Aquitaine",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-24",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Dordogne",
+   "definition": "Nouvelle-Aquitaine",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-25",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Doubs",
+   "definition": "Bourgogne-Franche-Comté",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-26",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Drôme",
+   "definition": "Auvergne-Rhône-Alpes",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-27",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Eure",
+   "definition": "Normandie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-28",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Eure-et-Loir",
+   "definition": "Centre-Val de Loire",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-29",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Finistère",
+   "definition": "Bretagne",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-2a",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Corse-du-Sud",
+   "definition": "Corse",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-2b",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Haute-Corse",
+   "definition": "Corse",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-30",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Gard",
+   "definition": "Occitanie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-31",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Haute-Garonne",
+   "definition": "Occitanie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-32",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Gers",
+   "definition": "Occitanie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-33",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Gironde",
+   "definition": "Nouvelle-Aquitaine",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-34",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Hérault",
+   "definition": "Occitanie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-35",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Ille-et-Vilaine",
+   "definition": "Bretagne",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-36",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Indre",
+   "definition": "Centre-Val de Loire",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-37",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Indre-et-Loire",
+   "definition": "Centre-Val de Loire",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-38",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Isère",
+   "definition": "Auvergne-Rhône-Alpes",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-39",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Jura",
+   "definition": "Bourgogne-Franche-Comté",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-40",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Landes",
+   "definition": "Nouvelle-Aquitaine",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-41",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Loir-et-Cher",
+   "definition": "Centre-Val de Loire",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-42",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Loire",
+   "definition": "Auvergne-Rhône-Alpes",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-43",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Haute-Loire",
+   "definition": "Auvergne-Rhône-Alpes",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-44",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Loire-Atlantique",
+   "definition": "Pays de la Loire",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-45",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Loiret",
+   "definition": "Centre-Val de Loire",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-46",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Lot",
+   "definition": "Occitanie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-47",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Lot-et-Garonne",
+   "definition": "Nouvelle-Aquitaine",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-48",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Lozère",
+   "definition": "Occitanie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-49",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Maine-et-Loire",
+   "definition": "Pays de la Loire",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-50",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Manche",
+   "definition": "Normandie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-51",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Marne",
+   "definition": "Grand Est",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-52",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Haute-Marne",
+   "definition": "Grand Est",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-53",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Mayenne",
+   "definition": "Pays de la Loire",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-54",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Meurthe-et-Moselle",
+   "definition": "Grand Est",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-55",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Meuse",
+   "definition": "Grand Est",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-56",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Morbihan",
+   "definition": "Bretagne",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-57",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Moselle",
+   "definition": "Grand Est",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-58",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Nièvre",
+   "definition": "Bourgogne-Franche-Comté",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-59",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Nord",
+   "definition": "Hauts-de-France",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-60",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Oise",
+   "definition": "Hauts-de-France",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-61",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Orne",
+   "definition": "Normandie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-62",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Pas-de-Calais",
+   "definition": "Hauts-de-France",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-63",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Puy-de-Dôme",
+   "definition": "Auvergne-Rhône-Alpes",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-64",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Pyrénées-Atlantiques",
+   "definition": "Nouvelle-Aquitaine",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-65",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Hautes-Pyrénées",
+   "definition": "Occitanie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-66",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Pyrénées-Orientales",
+   "definition": "Occitanie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-67",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Bas-Rhin",
+   "definition": "Grand Est",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-68",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Haut-Rhin",
+   "definition": "Grand Est",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-69",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Rhône",
+   "definition": "Auvergne-Rhône-Alpes",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-70",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Haute-Saône",
+   "definition": "Bourgogne-Franche-Comté",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-71",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Saône-et-Loire",
+   "definition": "Bourgogne-Franche-Comté",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-72",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Sarthe",
+   "definition": "Pays de la Loire",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-73",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Savoie",
+   "definition": "Auvergne-Rhône-Alpes",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-74",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Haute-Savoie",
+   "definition": "Auvergne-Rhône-Alpes",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-75",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Paris",
+   "definition": "Île-de-France",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-76",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Seine-Maritime",
+   "definition": "Normandie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-77",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Seine-et-Marne",
+   "definition": "Île-de-France",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-78",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Yvelines",
+   "definition": "Île-de-France",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-79",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Deux-Sèvres",
+   "definition": "Nouvelle-Aquitaine",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-80",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Somme",
+   "definition": "Hauts-de-France",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-81",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Tarn",
+   "definition": "Occitanie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-82",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Tarn-et-Garonne",
+   "definition": "Occitanie",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-83",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Var",
+   "definition": "Provence-Alpes-Côte d'Azur",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-84",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Vaucluse",
+   "definition": "Provence-Alpes-Côte d'Azur",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-85",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Vendée",
+   "definition": "Pays de la Loire",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-86",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Vienne",
+   "definition": "Nouvelle-Aquitaine",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-87",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Haute-Vienne",
+   "definition": "Nouvelle-Aquitaine",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-88",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Vosges",
+   "definition": "Grand Est",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-89",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Yonne",
+   "definition": "Bourgogne-Franche-Comté",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-90",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Territoire de Belfort",
+   "definition": "Bourgogne-Franche-Comté",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-91",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Essonne",
+   "definition": "Île-de-France",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-92",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Hauts-de-Seine",
+   "definition": "Île-de-France",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-93",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Seine-Saint-Denis",
+   "definition": "Île-de-France",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-94",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Val-de-Marne",
+   "definition": "Île-de-France",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "deptregion-95",
+   "listId": "builtin-dept-regions-v1",
+   "name": "Val-d'Oise",
+   "definition": "Île-de-France",
+   "lastReview": 0,
+   "randomSide": false
+  }
+ ]
+}

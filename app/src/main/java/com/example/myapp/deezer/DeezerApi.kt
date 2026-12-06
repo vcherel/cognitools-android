@@ -157,19 +157,7 @@ class DeezerApi {
             """{"playlist_id":"$playlistId","start":$start,"nb":$nb}"""
         }
 
-    /**
-     * Deezer's Flow for the owner: a dozen personalized tracks, built from their listening habits and
-     * favorites. Each call advances the radio, so consecutive calls hand back different tracks (four
-     * calls in a row measured 47 distinct tracks with no repeat).
-     */
-    suspend fun flowTracks(session: DeezerSession): List<DeezerTrack> = withContext(Dispatchers.IO) {
-        val body = """{"user_id":"${session.userId}"}"""
-        (gw("radio.getUserRadio", body, session.apiToken)["results"] as? JsonObject)
-            ?.get("data")?.jsonArray.orEmpty()
-            .map { parseGwTrack(it.jsonObject) }
-    }
-
-    /** The tracks Deezer considers close to [sngId] (the mix behind a track page). Seeds discoveries when Flow runs thin. */
+    /** The tracks Deezer considers close to [sngId] (the mix behind a track page), what discoveries are drawn from. */
     suspend fun trackMix(session: DeezerSession, sngId: String, limit: Int = 30): List<DeezerTrack> =
         withContext(Dispatchers.IO) {
             val body = """{"sng_id":"$sngId","start":0,"nb":$limit}"""

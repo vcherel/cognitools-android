@@ -70,15 +70,19 @@ class FlashcardRepository(private val context: Context) {
 
     /**
      * Upserts lists keeping the place each already has. A new personal list goes under the personal
-     * ones, above the builtin lists; a new builtin list goes last, the lowest priority.
+     * ones, above the builtin lists; a new builtin list goes next to its [NEW_LIST_PLACES] anchor,
+     * else last, the lowest priority.
      */
     private suspend fun placeLists(incoming: List<FlashcardList>) {
         val current = dao.getLists().toMutableList()
         for (list in incoming) {
             val at = current.indexOfFirst { it.id == list.id }
+            val place = NEW_LIST_PLACES[list.id]
+            val anchor = place?.let { (id, _) -> current.indexOfFirst { it.id == id } } ?: -1
             when {
                 at >= 0 -> current[at] = list
                 isPersonalList(list.id) -> current.add(current.indexOfLast { isPersonalList(it.id) } + 1, list)
+                anchor >= 0 -> current.add(if (place!!.second) anchor + 1 else anchor, list)
                 else -> current.add(list)
             }
         }
@@ -326,7 +330,7 @@ class FlashcardRepository(private val context: Context) {
     /**
      * The cards Play all draws from, with each list's draw weight. The lists screen order is the
      * priority: walking down it, the personal lists are always open, and the builtin ones open up to
-     * and including the first holding a card never played, so a list dragged below that one closes
+     * and including the first holding a card never answered right, so a list dragged below that one closes
      * and one dragged above it becomes the next to learn. A list weighs 1 / (its rank among the open
      * ones + 1). The game itself leaves out the personal lists while [hidePersonal] is on.
      */
@@ -339,7 +343,7 @@ class FlashcardRepository(private val context: Context) {
                 open += list.id
             } else if (!frontierReached) {
                 open += list.id
-                frontierReached = byList[list.id].orEmpty().any { it.totalWins + it.totalLosses == 0 }
+                frontierReached = byList[list.id].orEmpty().any { it.totalWins == 0 }
             }
         }
         return PlayAll(
@@ -368,7 +372,21 @@ class FlashcardRepository(private val context: Context) {
             10 to "seed_state_capitals.json",
             11 to "seed_elements.json",
             12 to "seed_sea_maps.json",
-            13 to "seed_transit_lines.json"
+            13 to "seed_transit_lines.json",
+            15 to "seed_river_maps.json",
+            15 to "seed_suburb_maps.json",
+            15 to "seed_paris_places.json",
+            15 to "seed_autoroute_maps.json",
+            15 to "seed_dept_regions.json"
+        )
+        // Where a builtin list shipped after the first sort lands in the dragged order: next to this
+        // list, after it when true. Seeded in SEEDS order, so an anchor shipped alongside comes first.
+        private val NEW_LIST_PLACES = mapOf(
+            "builtin-river-maps-v1" to ("builtin-sea-maps-v1" to true),
+            "builtin-suburb-maps-v1" to ("builtin-prefecture-maps-v1" to false),
+            "builtin-paris-places-v1" to ("builtin-capital-maps-v1" to true),
+            "builtin-autoroute-maps-v1" to ("builtin-elements-v1" to false),
+            "builtin-dept-regions-v1" to ("builtin-autoroute-maps-v1" to true)
         )
         private val hidePersonalKey = booleanPreferencesKey("hide_personal")
         // Set once the lists were sorted into DEFAULT_PRIORITY; from then on the dragged order rules.
@@ -384,12 +402,17 @@ class FlashcardRepository(private val context: Context) {
             "builtin-arrondissement-maps-v1",
             "builtin-transit-lines-v1",
             "builtin-sea-maps-v1",
+            "builtin-river-maps-v1",
+            "builtin-suburb-maps-v1",
             "builtin-prefecture-maps-v1",
             "builtin-dept-numbers-v1",
             "builtin-state-maps-v1",
             "builtin-state-capitals-v1",
             "builtin-capital-maps-v1",
+            "builtin-paris-places-v1",
             "builtin-state-flags-v1",
+            "builtin-autoroute-maps-v1",
+            "builtin-dept-regions-v1",
             "builtin-elements-v1"
         )
         // Lists merged into another, so a list's name never tells which kind of city a card shows.
@@ -513,7 +536,12 @@ class FlashcardRepository(private val context: Context) {
             "persian-gulf", "philippine-sea", "red-sea", "ross-sea", "scotia-sea", "sea-of-japan",
             "sea-of-okhotsk", "solomon-sea", "south-china-sea", "sulu-sea", "tasman-sea", "timor-sea",
             "tyrrhenian-sea", "weddell-sea", "white-sea", "yellow-sea"
-        ).map { 14 to "seamap-$it" }
+        ).map { 14 to "seamap-$it" } + listOf(
+            // The polar seas shown on the whole Arctic or Antarctic map, the Scotia Sea drawn whole.
+            "amundsen-sea", "barents-sea", "beaufort-sea", "bellingshausen-sea", "chukchi-sea",
+            "greenland-sea", "kara-sea", "laptev-sea", "norwegian-sea", "ross-sea", "scotia-sea",
+            "weddell-sea", "white-sea", "baffin-bay"
+        ).map { 15 to "seamap-$it" }
         private const val BIRTHDAYS_LIST_ID = "builtin-birthdays-v1"
         private val birthdayFormat = DateTimeFormatter.ofPattern("d MMMM", Locale.FRENCH)
         private val builtinListIds = DEFAULT_PRIORITY + BIRTHDAYS_LIST_ID

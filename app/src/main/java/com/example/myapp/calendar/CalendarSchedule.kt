@@ -8,9 +8,8 @@ import java.time.temporal.ChronoUnit
 
 /** When a task or an event without a time is reminded (an event the day before), and when birthdays are. */
 val MORNING: LocalTime = LocalTime.of(9, 0)
-private val EVE: LocalTime = LocalTime.of(23, 59)
 
-enum class ReminderSlot { AT_TIME, WEEK_BEFORE, EVE, MORNING }
+enum class ReminderSlot { AT_TIME, WEEK_BEFORE, MIDNIGHT, MORNING }
 
 data class Reminder(val item: CalendarItem, val slot: ReminderSlot, val at: LocalDateTime)
 
@@ -92,7 +91,7 @@ fun remindersBetween(item: CalendarItem, from: LocalDateTime, to: LocalDateTime)
             val day = item.birthdayIn(year)
             listOfNotNull(
                 Reminder(item, ReminderSlot.WEEK_BEFORE, day.minusDays(7).atTime(MORNING)),
-                Reminder(item, ReminderSlot.EVE, day.minusDays(1).atTime(EVE)),
+                Reminder(item, ReminderSlot.MIDNIGHT, day.atStartOfDay()),
                 if (item.wishedYear == year) null else Reminder(item, ReminderSlot.MORNING, day.atTime(MORNING))
             )
         }

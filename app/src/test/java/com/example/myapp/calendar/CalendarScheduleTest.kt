@@ -28,7 +28,7 @@ class CalendarScheduleTest {
         assertEquals(
             listOf(
                 ReminderSlot.WEEK_BEFORE to LocalDateTime.of(2026, 11, 3, 9, 0),
-                ReminderSlot.EVE to LocalDateTime.of(2026, 11, 9, 23, 59),
+                ReminderSlot.MIDNIGHT to LocalDateTime.of(2026, 11, 10, 0, 0),
                 ReminderSlot.MORNING to LocalDateTime.of(2026, 11, 10, 9, 0)
             ),
             all

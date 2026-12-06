@@ -1,0 +1,310 @@
+{
+ "version": 1,
+ "lists": [
+  {
+   "id": "builtin-river-maps-v1",
+   "name": "Fleuves et rivières (carte)",
+   "order": 20,
+   "fixedSide": true
+  }
+ ],
+ "cards": [
+  {
+   "id": "river-loire",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "La Loire",
+   "image": "asset:maps/river-loire.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-seine",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "La Seine",
+   "image": "asset:maps/river-seine.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-rhone",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "Le Rhône",
+   "image": "asset:maps/river-rhone.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-garonne",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "La Garonne",
+   "image": "asset:maps/river-garonne.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-dordogne",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "La Dordogne",
+   "image": "asset:maps/river-dordogne.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-rhin",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "Le Rhin",
+   "image": "asset:maps/river-rhin.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-meuse",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "La Meuse",
+   "image": "asset:maps/river-meuse.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-moselle",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "La Moselle",
+   "image": "asset:maps/river-moselle.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-saone",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "La Saône",
+   "image": "asset:maps/river-saone.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-marne",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "La Marne",
+   "image": "asset:maps/river-marne.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-oise",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "L'Oise",
+   "image": "asset:maps/river-oise.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-aisne",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "L'Aisne",
+   "image": "asset:maps/river-aisne.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-yonne",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "L'Yonne",
+   "image": "asset:maps/river-yonne.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-allier",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "L'Allier",
+   "image": "asset:maps/river-allier.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-cher",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "Le Cher",
+   "image": "asset:maps/river-cher.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-vienne",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "La Vienne",
+   "image": "asset:maps/river-vienne.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-creuse",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "La Creuse",
+   "image": "asset:maps/river-creuse.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-lot",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "Le Lot",
+   "image": "asset:maps/river-lot.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-tarn",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "Le Tarn",
+   "image": "asset:maps/river-tarn.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-adour",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "L'Adour",
+   "image": "asset:maps/river-adour.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-charente",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "La Charente",
+   "image": "asset:maps/river-charente.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-vilaine",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "La Vilaine",
+   "image": "asset:maps/river-vilaine.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-somme",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "La Somme",
+   "image": "asset:maps/river-somme.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-escaut",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "L'Escaut",
+   "image": "asset:maps/river-escaut.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-doubs",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "Le Doubs",
+   "image": "asset:maps/river-doubs.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-isere",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "L'Isère",
+   "image": "asset:maps/river-isere.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-durance",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "La Durance",
+   "image": "asset:maps/river-durance.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-sarthe",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "La Sarthe",
+   "image": "asset:maps/river-sarthe.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-loir",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "Le Loir",
+   "image": "asset:maps/river-loir.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-aude",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "L'Aude",
+   "image": "asset:maps/river-aude.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-herault",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "L'Hérault",
+   "image": "asset:maps/river-herault.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-var",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "Le Var",
+   "image": "asset:maps/river-var.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "river-orne",
+   "listId": "builtin-river-maps-v1",
+   "name": "",
+   "definition": "L'Orne",
+   "image": "asset:maps/river-orne.webp",
+   "lastReview": 0,
+   "randomSide": false
+  }
+ ]
+}

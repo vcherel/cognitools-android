@@ -205,9 +205,6 @@ class DeezerRepository(private val appContext: Context) : CdnResolver {
     }
     suspend fun search(query: String): List<DeezerTrack> = api.searchTracks(query)
 
-    /** One pull of Deezer's Flow. Each call advances the radio, so calling it again gives different tracks. */
-    suspend fun flowTracks(): List<DeezerTrack> = withTokenRetry { api.flowTracks(it) }
-
     /** Tracks Deezer considers close to [sngId]. */
     suspend fun trackMix(sngId: String): List<DeezerTrack> = withTokenRetry { api.trackMix(it, sngId) }
 

@@ -152,7 +152,11 @@ def source(name):
     if not path.exists():
         DATA.mkdir(parents=True, exist_ok=True)
         print(f"downloading {name}", flush=True)
-        path.write_bytes(fetch(SOURCES[name]))
+        body = fetch(SOURCES[name])
+        # Overpass answers a failed query with a 200 and an HTML page, which must not be cached as data.
+        if name.endswith((".json", ".geojson")) and body.lstrip()[:1] not in (b"{", b"["):
+            raise RuntimeError(f"{name}: not JSON, the server said: {body[:300]!r}")
+        path.write_bytes(body)
     return path
 
 

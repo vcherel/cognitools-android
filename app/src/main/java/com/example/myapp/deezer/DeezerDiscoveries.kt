@@ -71,9 +71,9 @@ data class DiscoveryState(
  * has the most tracks from first; what doesn't fit queues up in a backlog for the following days. The
  * scan itself runs once the day's batch is out, so what it finds is offered from the next day on.
  *
- * Second, discoveries from Deezer's own personalized recommendations: Flow ([DeezerApi.flowTracks]),
- * topped up with the track mix of a few random favorites when Flow runs thin after filtering. They
- * fill whatever the releases left, which is three tracks at the very least.
+ * Second, discoveries from the track mixes of a few recent favorites (never Flow, which follows a
+ * listening history this app's plays never reach). They fill whatever the releases left, which is
+ * three tracks at the very least.
  *
  * Nothing already in his favorites, in Best pépites, or ever proposed before can appear. There is
  * deliberately no play tracking: Deezer's own listening history is a rolling window of 100 plays,
@@ -85,10 +85,11 @@ class DeezerDiscoveries(private val appContext: Context, private val repo: Deeze
         const val BATCH_SIZE = 10
         /** Seven slots at most, so a heavy release week still leaves room for three real discoveries. */
         private const val RELEASE_SLOTS = 7
-        private const val FLOW_CALLS = 8
         /** Discovery candidates gathered before ranking: more than fit, so the ranking has a choice. */
         private const val DISCOVERY_POOL = BATCH_SIZE * 3
-        private const val MIX_SEEDS = 4
+        private const val MIX_SEEDS = 8
+        /** The mixes are seeded from the newest favorites only, which say what he likes now. */
+        private const val RECENT_FAVORITES = 100
         private const val BACKLOG_CAP = 120
         private const val PROPOSED_CAP = 4000
         private const val SEEN_ALBUMS_CAP = 4000
@@ -159,7 +160,7 @@ class DeezerDiscoveries(private val appContext: Context, private val repo: Deeze
 
     /**
      * Throws away the discovery share and rolls a fresh one, as often as asked. New releases already on
-     * screen stay put, since a refresh asked for out of boredom with the Flow picks should not burn
+     * screen stay put, since a refresh asked for out of boredom with the mix picks should not burn
      * them, but a batch whose releases were all handled refills its release slots from the backlog.
      */
     fun regenerate() {
@@ -286,9 +287,8 @@ class DeezerDiscoveries(private val appContext: Context, private val repo: Deeze
             val needsScan = lastScanDate != today()
             generationLog.log("generate ${if (automatic) "daily" else "refresh"}: scan=$needsScan, ${kept.size} release(s) kept")
 
-            // The discovery share is collected before the scan, not after it: the Flow calls that
-            // used to follow the scan came back empty often enough to leave the day's batch with
-            // nothing but new releases.
+            // The discovery share is collected before the scan, not after it: calls made after the
+            // scan came back empty often enough to leave the day's batch with nothing but new releases.
             val discoveries = collectDiscoveries(excluded, known)
             val pool = discoveries.tracks
             generationLog.log("discoveries: ${pool.size} candidate(s)${if (discoveries.failed) ", pass failed" else ""}")
@@ -356,42 +356,34 @@ class DeezerDiscoveries(private val appContext: Context, private val repo: Deeze
     private class DiscoveryPool(val tracks: List<DiscoveryTrack>, val failed: Boolean)
 
     /**
-     * Pulls Flow repeatedly, then the track mix of a few random favorites, until [DISCOVERY_POOL]
-     * candidates are in hand, and ranks them: a track Flow hands back on several calls is one Deezer
-     * is sure about, and one by an artist already in the library is a safer bet than a stranger's.
-     * Filters the same way the batch does (nothing excluded, no duplicate, one track per artist) so
-     * what comes back is what can actually be used.
+     * Gathers the track mixes of [MIX_SEEDS] favorites drawn among the [RECENT_FAVORITES] newest, all
+     * fetched before filtering so the ranking sees every mix, and ranks the candidates: a track
+     * several mixes share is a safer bet, and so is one by an artist already in the library. Flow and
+     * the other history based recommendations are left out: the plays made in this app never reach
+     * Deezer's listening history, so they reflect old habits. Filters the same way the batch does
+     * (nothing excluded, no duplicate, one track per artist) so what comes back can actually be used.
      */
     private suspend fun collectDiscoveries(excluded: Set<String>, known: Map<String, Int>): DiscoveryPool {
         val pool = BatchCollector(excluded, emptyList(), cap = DISCOVERY_POOL)
         val hits = HashMap<String, Int>()
         var errors = 0
-        fun offerAll(tracks: List<DeezerTrack>) = tracks.forEach {
-            hits.merge(it.matchKey, 1, Int::plus)
-            pool.offer(DiscoveryTrack(it, isNewRelease = false))
-        }
-        repeat(FLOW_CALLS) { call ->
-            if (pool.full) return@repeat
-            val tracks = runCatching { repo.flowTracks() }.getOrElse {
-                Log.w(TAG, "Flow call failed", it)
-                generationLog.log("flow call ${call + 1} failed: ${generationLog.describe(it)}")
-                errors++
-                emptyList()
-            }
-            offerAll(tracks)
-            setProgress((call + 1) * 100 / FLOW_CALLS)
-        }
-        val seeds = (repo.favorites.value ?: emptyList()).shuffled().take(MIX_SEEDS)
-        for (seed in seeds) {
-            if (pool.full) break
-            val mix = runCatching { repo.trackMix(seed.sngId) }.getOrElse {
+        val seeds = (repo.favorites.value ?: emptyList())
+            .sortedByDescending { it.addedAtSec }
+            .take(RECENT_FAVORITES)
+            .shuffled()
+            .take(MIX_SEEDS)
+        val mixes = seeds.mapIndexed { i, seed ->
+            runCatching { repo.trackMix(seed.sngId) }.getOrElse {
                 Log.w(TAG, "Track mix failed for ${seed.sngId}", it)
                 generationLog.log("track mix failed for ${seed.sngId}: ${generationLog.describe(it)}")
                 errors++
                 emptyList()
-            }
-            offerAll(mix)
+            }.also { setProgress((i + 1) * 100 / seeds.size) }
         }
+        mixes.flatten().forEach { hits.merge(it.matchKey, 1, Int::plus) }
+        mixes.flatten()
+            .sortedByDescending { hits[it.matchKey] ?: 0 }
+            .forEach { pool.offer(DiscoveryTrack(it, isNewRelease = false)) }
         val ranked = pool.items.sortedWith(
             compareByDescending<DiscoveryTrack> { hits[it.track.matchKey] ?: 0 }
                 .thenByDescending { known[it.track.artist.matchNormalized()] ?: 0 }

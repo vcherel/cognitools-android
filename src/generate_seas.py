@@ -8,6 +8,7 @@ import re
 import numpy as np
 import shapely
 from PIL import Image, ImageDraw, ImageFilter
+from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
 from generate_maps import (
@@ -81,6 +82,28 @@ GULFS = [
     "Gulf of Thailand",
     "Mozambique Channel",
 ]
+# Natural Earth's Scotia Sea is a sliver off the South Shetlands: the sea within the Scotia Arc
+# instead, (lon, lat) from Cape Horn round South Georgia and the South Sandwich Islands.
+OUTLINES = {
+    "Scotia Sea": [
+        (-65, -55.5),
+        (-58, -54.8),
+        (-48, -53.6),
+        (-38, -53.8),
+        (-30, -55.5),
+        (-26.5, -57.5),
+        (-28, -60),
+        (-40, -60.8),
+        (-46, -60.5),
+        (-55, -61.5),
+        (-62, -62.5),
+        (-65, -60),
+    ]
+}
+# Seas whose middle lies past these latitudes are shown on the whole Arctic or Southern Ocean map:
+# a frame of their own holds nothing but bare polar coast.
+ARCTIC_LAT = 66
+ANTARCTIC_LAT = -55
 # A sea fills this share of its map, which never spans less, so a coast around it shows.
 FILL = 0.45
 MIN_KM = 4500
@@ -141,24 +164,37 @@ def catalog():
         if name in SKIPPED_SEAS or rec["scalerank"] > SEA_RANK:
             continue
         parts = MEDITERRANEAN if name == "Mediterranean Sea" else [name]
-        cards[slug(name)] = (french(rec["name_fr"]), merged(parts), None)
+        geom = Polygon(OUTLINES[name]) if name in OUTLINES else merged(parts)
+        cards[slug(name)] = (french(rec["name_fr"]), geom, polar_frame(geom))
     return cards
+
+
+def polar_frame(geom):
+    lat = geom.centroid.y
+    if lat > ARCTIC_LAT:
+        return OCEANS["arctique"][2]
+    if lat < ANTARCTIC_LAT:
+        return OCEANS["austral"][2]
+    return None
 
 
 def sea_view(geom, frame):
     """The view and how far the blue fades, in pixels."""
-    if frame is not None:
-        lat, lon, width = frame
-        return View(Laea(lat, lon), 0, 0, width / W), FADE_PX
     coords = np.concatenate(
         [np.asarray(p.exterior.coords) for p in getattr(geom, "geoms", [geom]) if not p.is_empty]
     )
-    proj = Laea(*Ring(coords).latlon())
-    pts = proj.forward(coords)
-    (x0, y0), (x1, y1) = pts.min(0), pts.max(0)
-    s = max((x1 - x0) / (FILL * W), (y1 - y0) / (FILL * H), MIN_KM / W)
-    extent_px = float(min(x1 - x0, y1 - y0) / s)
-    return View(proj, (x0 + x1) / 2, (y0 + y1) / 2, s), min(FADE_PX, FADE_SHARE * extent_px)
+    if frame is not None:
+        lat, lon, width = frame
+        view = View(Laea(lat, lon), 0, 0, width / W)
+    else:
+        proj = Laea(*Ring(coords).latlon())
+        pts = proj.forward(coords)
+        (x0, y0), (x1, y1) = pts.min(0), pts.max(0)
+        s = max((x1 - x0) / (FILL * W), (y1 - y0) / (FILL * H), MIN_KM / W)
+        view = View(proj, (x0 + x1) / 2, (y0 + y1) / 2, s)
+    pts = view.proj.forward(coords)
+    extent_px = float(min(np.ptp(pts[:, 0]), np.ptp(pts[:, 1])) / view.s)
+    return view, min(FADE_PX, FADE_SHARE * extent_px)
 
 
 def water_mask(view, geom):

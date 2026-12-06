@@ -123,6 +123,20 @@ uv run --only-group maps src/generate_seas.py
 
 `--list` prints every card, `--sheet atlantique north-sea` renders those into `mockups/seas_sheet.png`.
 
+The Autoroutes (carte) and Fleuves et rivières (carte) lists, each autoroute or river in red on France, from OpenStreetMap through Overpass, plus the Départements (région) text list:
+
+```bash
+uv run --only-group maps src/generate_france.py
+```
+
+The Communes (petite couronne) list, each commune of the three departments around Paris in red, and the Portes et places de Paris list, a red dot on the arrondissements:
+
+```bash
+uv run --only-group maps src/generate_paris.py
+```
+
+Both take `--list` and `--sheet <keys>` (`autoroute-a6 river-loire`, `commune-92012 porte-maillot`), rendered into `mockups/france_sheet.png` and `mockups/paris_sheet.png`.
+
 ## Development
 
 Lint and format run on commit through pre-commit, tests run on push:
