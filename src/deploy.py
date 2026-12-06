@@ -3,6 +3,7 @@
 # The commit installed is written to build/deployed_commit, "dirty" when the tree had changes.
 # --clean builds HEAD in a temporary worktree, leaving another session's uncommitted edits off the phone.
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -36,6 +37,8 @@ def run(step, *cmd):
 
 
 def deploy_clean():
+    # A kill sends SIGTERM, which ends Python without running the finally below: exit through it instead.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit("deploy stopped"))
     tree = Path(tempfile.mkdtemp(prefix="cognitools-deploy-")) / "tree"
     run("creating a clean worktree", "git", "worktree", "add", "--detach", str(tree), "HEAD")
     try:
