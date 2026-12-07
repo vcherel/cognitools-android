@@ -140,8 +140,8 @@ class FlashcardGameState(
         return scope.launch { repository.updateElement(card) }
     }
 
-    // Play all: the first play of a builtin card may have played the frontier list's last new one,
-    // opening the next list, whose cards join the game at once. The cards already held stay as they are.
+    // Play all: the first win of a builtin card may have been the frontier list's last card never answered
+    // right, opening the next list, whose cards join the game at once. The cards already held stay as they are.
     private suspend fun openNewLists() {
         val playAll = repository.getPlayAll()
         val held = cards.orEmpty().mapTo(HashSet()) { it.id }
@@ -203,7 +203,7 @@ class FlashcardGameState(
             }
 
             val saved = store(updatedCard)
-            if (isAllListsMode && card.totalWins + card.totalLosses == 0 && !FlashcardRepository.isPersonalList(card.listId)) {
+            if (isAllListsMode && wasCorrect && card.totalWins == 0 && !FlashcardRepository.isPersonalList(card.listId)) {
                 scope.launch { saved.join(); openNewLists() }
             }
             canUndo = true
