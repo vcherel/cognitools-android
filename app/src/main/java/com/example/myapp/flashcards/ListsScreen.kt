@@ -189,12 +189,7 @@ fun FlashcardListsScreen(navController: NavController) {
                         modifier = Modifier.clickable {
                             scope.launch {
                                 val elements = repository.observeAllElements().first()
-                                val message = if (elements.isEmpty()) "No cards to review" else {
-                                    val now = System.currentTimeMillis()
-                                    val avgMillis = elements.map { maxOf(0L, it.nextReviewAt - now) }
-                                        .average().toLong()
-                                    "Average wait: ${formatDuration(avgMillis, detailed = true)}"
-                                }
+                                val message = waitToastText(elements, System.currentTimeMillis())
                                 Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                             }
                         }

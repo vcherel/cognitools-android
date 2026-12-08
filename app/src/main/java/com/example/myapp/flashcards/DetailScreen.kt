@@ -65,7 +65,6 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.myapp.BackIconButton
 import com.example.myapp.deaccented
-import com.example.myapp.formatDuration
 import com.example.myapp.flashcardRepository
 import com.example.myapp.BottomFadeOverlay
 import com.example.myapp.MyButton
@@ -242,12 +241,7 @@ fun FlashcardDetailScreen(
                     }
                 },
                 onShowAverageWait = {
-                    val message = if (visibleElements.isEmpty()) "No cards to review" else {
-                        val avgMillis = visibleElements.map {
-                            maxOf(0L, it.nextReviewAt - System.currentTimeMillis())
-                        }.average().toLong()
-                        "Average wait: ${formatDuration(avgMillis, detailed = true)}"
-                    }
+                    val message = waitToastText(visibleElements, System.currentTimeMillis())
                     Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                 }
             )

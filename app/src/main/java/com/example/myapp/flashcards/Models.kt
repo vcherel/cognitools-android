@@ -5,6 +5,7 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.example.myapp.deaccented
+import com.example.myapp.formatDuration
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.Instant
@@ -191,6 +192,13 @@ fun waitStats(cards: List<FlashcardElement>, now: Long): WaitStats {
         longest = waits.lastOrNull() ?: -1,
         buckets = WAIT_RANGES.mapIndexed { i, (label, _) -> label to counts[i] }
     )
+}
+
+fun waitToastText(cards: List<FlashcardElement>, now: Long): String {
+    if (cards.isEmpty()) return "No cards to review"
+    val waits = cards.map { maxOf(0L, it.nextReviewAt - now) }.sorted()
+    return "Average wait: ${formatDuration(waits.average().toLong(), detailed = true)}\n" +
+        "Median wait: ${formatDuration(waits[waits.size / 2], detailed = true)}"
 }
 
 fun FlashcardList.toJson(): JSONObject = JSONObject().also {
