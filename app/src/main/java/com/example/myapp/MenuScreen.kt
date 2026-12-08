@@ -173,6 +173,7 @@ fun MenuScreen(
     val somethingPinned = pinnedRows?.isNotEmpty() ?: lastSomethingPinned
     lastSomethingPinned = somethingPinned
     val journalUnread by context.journalRepository.unread.collectAsState()
+    val recipePending by context.recipeRepository.pending.collectAsState()
 
     // No scroll: the rows share the screen height, the big tools a little taller than the grid's.
     Column(
@@ -219,7 +220,7 @@ fun MenuScreen(
                             modifier = Modifier.weight(1f),
                             height = Dp.Unspecified,
                             fontSize = 16.sp,
-                            highlighted = tool.id == "journal" && journalUnread,
+                            highlighted = (tool.id == "journal" && journalUnread) || (tool.id == "recipes" && recipePending),
                             chipIcon = tool.accent.icon,
                             chipColor = tool.accent.color,
                             chipOnly = row.size > 2,

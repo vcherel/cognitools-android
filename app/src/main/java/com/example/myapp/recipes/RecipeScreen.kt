@@ -238,6 +238,7 @@ fun RecipeScreen(onBack: () -> Unit) {
                 onDismiss = { cooking = false },
                 onApply = { delete, comments, groceries, feedback ->
                     cooking = false
+                    repo.markCooked(shown)
                     if (feedback.isNotBlank()) repo.comment(shown, feedback)
                     scope.launch {
                         val undo = repo.edit(delete, comments, groceries)

@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
@@ -46,6 +47,7 @@ class RecipeRepository(context: Context) {
     private val dir = File(appContext.filesDir, "recipes").apply { mkdirs() }
     private val recipeFile = File(dir, "recipe.json")
     private val doneFile = File(dir, "done.txt")
+    private val cookedFile = File(dir, "cooked.txt")
     private val sentFile = File(dir, "sent.json")
     private val commentsDir = File(dir, "comments").apply { mkdirs() }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -70,6 +72,12 @@ class RecipeRepository(context: Context) {
         .map { notes -> notes.titled(INGREDIENTS_TITLE)?.let { stockKeys(it.content) } ?: emptySet() }
         .stateIn(scope, SharingStarted.Eagerly, emptySet())
 
+    private val _cookedId = MutableStateFlow<String?>(null)
+
+    /** Whether the recipe on the phone has not been cooked yet, which lights the menu tile. */
+    val pending: StateFlow<Boolean> = combine(_recipe, _cookedId) { recipe, cooked -> recipe != null && recipe.id != cooked }
+        .stateIn(scope, SharingStarted.Eagerly, false)
+
     val timers = RecipeTimers(appContext, dir)
 
     private val _loading = MutableStateFlow(false)
@@ -80,6 +88,7 @@ class RecipeRepository(context: Context) {
 
     init {
         scope.launch {
+            if (cookedFile.exists()) _cookedId.value = cookedFile.readText().trim()
             if (recipeFile.exists()) _recipe.value = runCatching { parseRecipe(recipeFile.readText()) }.getOrNull()
             val lines = if (doneFile.exists()) doneFile.readLines() else emptyList()
             if (lines.firstOrNull() == _recipe.value?.id) _done.value = lines.drop(1).mapNotNull { it.toIntOrNull() }.toSet()
@@ -171,6 +180,12 @@ class RecipeRepository(context: Context) {
             appContext.mailRepository.putFile(FOLDER, file.name, file.readText())
             file.delete()
         }
+    }
+
+    /** Marks [recipe] as cooked, which turns the menu tile's highlight off until the next recipe. */
+    fun markCooked(recipe: Recipe) {
+        _cookedId.value = recipe.id
+        scope.launch { cookedFile.writeAtomically(recipe.id) }
     }
 
     fun toggleStep(index: Int) {
