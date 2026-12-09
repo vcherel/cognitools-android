@@ -95,18 +95,19 @@ private val Context.todoReminderStore by preferencesDataStore("todo_reminders")
 enum class TodoReminder(val notificationId: Int, val action: String) {
     TO_DO(1005, "com.example.myapp.notes.REMIND_TODO"),
     WAITING(1006, "com.example.myapp.notes.REMIND_WAITING"),
-    WEEKEND(1007, "com.example.myapp.notes.REMIND_WEEKEND");
+    WEEKEND(1007, "com.example.myapp.notes.REMIND_WEEKEND"),
+    RANDOM_TO_DO(1008, "com.example.myapp.notes.REMIND_TODO_RANDOM");
 
     private val key = longPreferencesKey("next_$name")
 
     private fun items(all: TodoItems) = when (this) {
-        TO_DO -> all.toDo
+        TO_DO, RANDOM_TO_DO -> all.toDo
         WAITING -> all.waiting
         WEEKEND -> all.weekend
     }
 
     private fun title(count: Int) = when (this) {
-        TO_DO -> "$count task${plural(count)} to do"
+        TO_DO, RANDOM_TO_DO -> "$count task${plural(count)} to do"
         WAITING -> "$count task${plural(count)} waiting"
         WEEKEND -> "$count idea${plural(count)} for the weekend"
     }
@@ -114,6 +115,7 @@ enum class TodoReminder(val notificationId: Int, val action: String) {
     private suspend fun nextAt(context: Context, now: LocalDateTime): LocalDateTime = when (this) {
         TO_DO -> nextDailyTodoReminder(now, WorkoutReminder.state(context).first().times)
         WAITING -> nextTodoReminder(now, Duration.ofDays(3), Random.Default)
+        RANDOM_TO_DO -> nextTodoReminder(now, Duration.ofHours(4), Random.Default)
         WEEKEND -> nextWeekendReminder(now)
     }
 
