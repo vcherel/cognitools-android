@@ -102,7 +102,7 @@ fun GameOverScreen(
                 }
                 else -> {
                     val guessesString = mrWhiteGuesses.entries.joinToString(separator = "\n") { (name, guess) ->
-                        "- $name a tenté \"$guess\""
+                        "• $name a tenté \"$guess\""
                     }
                     "$guessesString\nMais ils se sont tous trompés"
                 }

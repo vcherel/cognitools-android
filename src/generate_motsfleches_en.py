@@ -50,9 +50,7 @@ USELESS_DEF = re.compile(
 def grid_form(word):
     """The A-Z form a word takes inside a grid, or None if it cannot go in one."""
     upper = word.upper()
-    if not re.fullmatch(r"[A-Z]+", upper):
-        return None
-    return upper
+    return upper if re.fullmatch(r"[A-Z]+", upper) else None
 
 
 def clean(gloss):

@@ -216,8 +216,9 @@ private fun ButtonLabel(
     highlighted: Boolean,
     chipOnly: Boolean = false
 ) {
+    val chipSize = (fontSize.value * 1.85f).dp
     if (chipIcon != null && chipOnly) {
-        IconChip(chipIcon, chipColor, (fontSize.value * 1.85f).dp, highlighted)
+        IconChip(chipIcon, chipColor, chipSize, highlighted)
         return
     }
     if (chipIcon == null) {
@@ -230,7 +231,6 @@ private fun ButtonLabel(
         )
         return
     }
-    val chipSize = (fontSize.value * 1.85f).dp
     Row(
         modifier = Modifier.fillMaxWidth().padding(start = chipSize * 0.4f, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -499,7 +499,6 @@ fun ErrorText(message: String, onDismiss: () -> Unit, modifier: Modifier = Modif
         }
     }
 }
-
 
 /**
  * An IconButton drawn as one node: the icon itself is the clickable, padded out to [size]. Same

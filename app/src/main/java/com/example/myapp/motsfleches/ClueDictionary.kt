@@ -92,11 +92,11 @@ class ClueDictionary private constructor(
             pattern: CharArray,
             maxRank: Int,
             action: (chunk: Int, bits: Long) -> Unit
-        ): Boolean {
+        ) {
             for (position in 0 until length) {
                 val letter = pattern[position]
                 if (letter == Puzzle.EMPTY) continue
-                if (letter !in 'A'..'Z' || maskFor(position, letter) == null) return false
+                if (letter !in 'A'..'Z' || maskFor(position, letter) == null) return
             }
             val limit = bound(maxRank)
             for (chunk in 0 until chunks) {
@@ -110,18 +110,17 @@ class ClueDictionary private constructor(
                 }
                 if (bits != 0L) action(chunk, bits)
             }
-            return true
         }
 
         fun matchCount(pattern: CharArray, maxRank: Int): Int {
             var total = 0
-            val ok = withIntersection(pattern, maxRank) { _, bits -> total += java.lang.Long.bitCount(bits) }
-            return if (ok) total else 0
+            withIntersection(pattern, maxRank) { _, bits -> total += java.lang.Long.bitCount(bits) }
+            return total
         }
 
         fun matches(pattern: CharArray, maxRank: Int): IntArray {
             val found = ArrayList<Int>()
-            val ok = withIntersection(pattern, maxRank) { chunk, bits ->
+            withIntersection(pattern, maxRank) { chunk, bits ->
                 var rest = bits
                 while (rest != 0L) {
                     val bit = java.lang.Long.numberOfTrailingZeros(rest)
@@ -129,7 +128,6 @@ class ClueDictionary private constructor(
                     rest = rest and (rest - 1)
                 }
             }
-            if (!ok) return IntArray(0)
             return found.toIntArray()
         }
     }

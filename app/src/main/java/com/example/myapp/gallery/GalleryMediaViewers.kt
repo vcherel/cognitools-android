@@ -112,19 +112,15 @@ internal fun ZoomableImage(
     )
 }
 
+/** An ExoPlayer on a local clip, released with the composition and paused when the app stops. */
 @Composable
-internal fun VideoPlayer(
-    uri: Uri,
-    chromeVisible: Boolean,
-    onChromeVisibleChange: (Boolean) -> Unit,
-    onZoomChanged: (Boolean) -> Unit
-) {
+internal fun rememberLocalVideoPlayer(uri: Uri, autoPlay: Boolean): ExoPlayer {
     val context = LocalContext.current
     val exoPlayer = remember(uri) {
         ExoPlayer.Builder(context).build().apply {
             setMediaItem(Media3Item.fromUri(uri))
             prepare()
-            playWhenReady = true
+            playWhenReady = autoPlay
         }
     }
     DisposableEffect(exoPlayer) {
@@ -141,6 +137,26 @@ internal fun VideoPlayer(
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
+    return exoPlayer
+}
+
+/**
+ * Track selection and playback speed are useless on a local clip: called every time the controller
+ * comes back, since it rebuilds its own row.
+ */
+internal fun PlayerView.hideSettingsButton() {
+    findViewById<View>(androidx.media3.ui.R.id.exo_settings)?.visibility = View.GONE
+}
+
+@Composable
+internal fun VideoPlayer(
+    uri: Uri,
+    chromeVisible: Boolean,
+    onChromeVisibleChange: (Boolean) -> Unit,
+    onZoomChanged: (Boolean) -> Unit
+) {
+    val context = LocalContext.current
+    val exoPlayer = rememberLocalVideoPlayer(uri, autoPlay = true)
 
     // The player's own controller is the only tap target on a video page, so it drives the viewer
     // chrome: showing the transport controls also brings up the filename bar and the action row,
@@ -154,9 +170,7 @@ internal fun VideoPlayer(
             setShowSubtitleButton(false)
             setControllerVisibilityListener(
                 PlayerView.ControllerVisibilityListener { visibility ->
-                    // Track selection and playback speed are useless on a local clip: drop the
-                    // gear every time the controller comes back, since it rebuilds its own row.
-                    findViewById<View>(androidx.media3.ui.R.id.exo_settings)?.visibility = View.GONE
+                    hideSettingsButton()
                     onVisibilityChange(visibility == View.VISIBLE)
                 }
             )

@@ -92,7 +92,7 @@ fun MotsFlechesScreen(onBack: () -> Unit) {
     // knowing which is wanted would show the wrong grid for a moment and generate a needless one.
     var lang by remember { mutableStateOf<MotsFlechesLang?>(null) }
 
-    fun apply(next: PuzzleState) {
+    fun commit(next: PuzzleState) {
         val current = lang ?: return
         state = next
         // Any change to the grid starts the check over: a flagged word is only flagged as it was.
@@ -134,7 +134,7 @@ fun MotsFlechesScreen(onBack: () -> Unit) {
         }
         flagged = null
         wrong = wrong - filled.toSet() + bad
-        apply(puzzleState.confirming(cells))
+        commit(puzzleState.confirming(cells))
         AppSnackbar.show(
             when {
                 bad.isNotEmpty() -> "${bad.size} wrong letter${plural(bad.size)}"
@@ -171,7 +171,7 @@ fun MotsFlechesScreen(onBack: () -> Unit) {
         val puzzleState = current ?: return
         val target = slot ?: return
         wrong = wrong - puzzleState.puzzle.cellsOf(target).toSet()
-        apply(puzzleState.revealSlot(target))
+        commit(puzzleState.revealSlot(target))
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -230,7 +230,7 @@ fun MotsFlechesScreen(onBack: () -> Unit) {
                                 menuOpen = false
                                 current?.let {
                                     wrong = emptySet()
-                                    apply(PuzzleState.blank(it.puzzle))
+                                    commit(PuzzleState.blank(it.puzzle))
                                 }
                             }
                         )
@@ -278,13 +278,13 @@ fun MotsFlechesScreen(onBack: () -> Unit) {
                 val target = selection ?: return@ClueBar
                 val cell = current.puzzle.index(target.row, target.col)
                 wrong = wrong - cell
-                apply(current.revealCell(cell))
+                commit(current.revealCell(cell))
                 selection = advance(current.puzzle, target)
             },
             onClearWord = {
                 val target = slot ?: return@ClueBar
                 wrong = wrong - current.puzzle.cellsOf(target).toSet()
-                apply(current.clearSlot(target))
+                commit(current.clearSlot(target))
                 selection = Selection(target.row, target.col, target.across)
             }
         )
@@ -294,7 +294,7 @@ fun MotsFlechesScreen(onBack: () -> Unit) {
                 val target = selection ?: return@LetterKeyboard
                 val cell = current.puzzle.index(target.row, target.col)
                 wrong = wrong - cell
-                apply(current.typed(cell, letter))
+                commit(current.typed(cell, letter))
                 selection = advance(current.puzzle, target)
             },
             onBackspace = {
@@ -302,12 +302,12 @@ fun MotsFlechesScreen(onBack: () -> Unit) {
                 val cell = current.puzzle.index(target.row, target.col)
                 if (current.letterAt(cell) != Puzzle.EMPTY) {
                     wrong = wrong - cell
-                    apply(current.cleared(cell))
+                    commit(current.cleared(cell))
                 } else {
                     val previous = retreat(current.puzzle, target)
                     val previousCell = current.puzzle.index(previous.row, previous.col)
                     wrong = wrong - previousCell
-                    apply(current.cleared(previousCell))
+                    commit(current.cleared(previousCell))
                     selection = previous
                 }
             }

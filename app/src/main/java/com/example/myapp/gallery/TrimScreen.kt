@@ -1,5 +1,6 @@
 package com.example.myapp.gallery
 
+import android.content.Context
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -16,7 +17,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,11 +29,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.common.MediaItem as Media3Item
-import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.transformer.Composition
 import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.Transformer
+import androidx.media3.ui.PlayerView
 import com.example.myapp.MyButton
 import com.example.myapp.ScreenTopBar
 import com.example.myapp.ShowAlertDialog
@@ -106,20 +106,22 @@ fun GalleryTrimScreen(itemId: Long, onBack: () -> Unit) {
             ) {
                 scope.launch {
                     exporting = true
+                    // Deleted in a finally: leaving the screen mid export cancels this job.
                     val outputFile = File(context.cacheDir, "trim_${System.currentTimeMillis()}.mp4")
-                    val exportOk = trimVideo(context, currentItem.uri, range.start.toLong(), range.endInclusive.toLong(), outputFile)
-                    if (!exportOk) {
-                        outputFile.delete()
+                    try {
+                        val exportOk = trimVideo(context, currentItem.uri, range.start.toLong(), range.endInclusive.toLong(), outputFile)
+                        val saved = exportOk && performOverwrite(context, currentItem, requestConsent) { out ->
+                            outputFile.inputStream().use { it.copyTo(out) }
+                        }
                         exporting = false
-                        errorMessage = "Trim failed"
-                        return@launch
+                        when {
+                            !exportOk -> errorMessage = "Trim failed"
+                            !saved -> errorMessage = "Save failed"
+                            else -> onBack()
+                        }
+                    } finally {
+                        outputFile.delete()
                     }
-                    val ok = performOverwrite(context, currentItem, requestConsent) { out ->
-                        outputFile.inputStream().use { it.copyTo(out) }
-                    }
-                    outputFile.delete()
-                    exporting = false
-                    if (ok) onBack() else errorMessage = "Save failed"
                 }
             }
         }
@@ -136,37 +138,20 @@ fun GalleryTrimScreen(itemId: Long, onBack: () -> Unit) {
 
 @Composable
 private fun VideoPreview(uri: Uri) {
-    val context = LocalContext.current
-    val exoPlayer = remember(uri) {
-        ExoPlayer.Builder(context).build().apply {
-            setMediaItem(Media3Item.fromUri(uri))
-            prepare()
-        }
-    }
-    DisposableEffect(exoPlayer) {
-        onDispose { exoPlayer.release() }
-    }
+    val exoPlayer = rememberLocalVideoPlayer(uri, autoPlay = false)
     AndroidView(
         factory = { ctx ->
-            androidx.media3.ui.PlayerView(ctx).apply {
+            PlayerView(ctx).apply {
                 player = exoPlayer
                 setShowSubtitleButton(false)
-                setControllerVisibilityListener(
-                    androidx.media3.ui.PlayerView.ControllerVisibilityListener {
-                        // Track selection and playback speed are useless when trimming a local
-                        // clip: drop the gear every time the controller comes back, matching the
-                        // main viewer's video player.
-                        findViewById<android.view.View>(androidx.media3.ui.R.id.exo_settings)?.visibility =
-                            android.view.View.GONE
-                    }
-                )
+                setControllerVisibilityListener(PlayerView.ControllerVisibilityListener { hideSettingsButton() })
             }
         },
         modifier = Modifier.fillMaxSize()
     )
 }
 
-private fun readDurationMs(context: android.content.Context, uri: Uri): Long {
+private fun readDurationMs(context: Context, uri: Uri): Long {
     val retriever = MediaMetadataRetriever()
     return try {
         retriever.setDataSource(context, uri)
@@ -178,7 +163,7 @@ private fun readDurationMs(context: android.content.Context, uri: Uri): Long {
     }
 }
 
-private suspend fun trimVideo(context: android.content.Context, uri: Uri, startMs: Long, endMs: Long, outputFile: File): Boolean =
+private suspend fun trimVideo(context: Context, uri: Uri, startMs: Long, endMs: Long, outputFile: File): Boolean =
     suspendCancellableCoroutine { cont: CancellableContinuation<Boolean> ->
         val transformer = Transformer.Builder(context)
             .addListener(object : Transformer.Listener {
