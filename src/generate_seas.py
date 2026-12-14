@@ -107,6 +107,14 @@ ANTARCTIC_LAT = -55
 # A sea fills this share of its map, which never spans less, so a coast around it shows.
 FILL = 0.45
 MIN_KM = 4500
+# Seas whose usual frame shows too little around them to place them, with the width they get instead.
+WIDE_KM = {
+    "bering-sea": 7500,
+    "bo-hai": 7000,
+    "yellow-sea": 7000,
+    "east-china-sea": 7000,
+    "south-china-sea": 7500,
+}
 HIGHLIGHT = (46, 104, 170)
 # How far, in pixels, the blue fades out where the sea ends in open water, at most this share of
 # the sea's own size on the map, so a small sea is not washed out.
@@ -165,7 +173,8 @@ def catalog():
             continue
         parts = MEDITERRANEAN if name == "Mediterranean Sea" else [name]
         geom = Polygon(OUTLINES[name]) if name in OUTLINES else merged(parts)
-        cards[slug(name)] = (french(rec["name_fr"]), geom, polar_frame(geom))
+        key = slug(name)
+        cards[key] = (french(rec["name_fr"]), geom, polar_frame(geom) or wide_frame(key, geom))
     return cards
 
 
@@ -176,6 +185,13 @@ def polar_frame(geom):
     if lat < ANTARCTIC_LAT:
         return OCEANS["austral"][2]
     return None
+
+
+def wide_frame(key, geom):
+    if key not in WIDE_KM:
+        return None
+    coords = np.concatenate([np.asarray(p.exterior.coords) for p in getattr(geom, "geoms", [geom])])
+    return (*Ring(coords).latlon(), WIDE_KM[key])
 
 
 def sea_view(geom, frame):
@@ -274,6 +290,7 @@ def main():
     parser = argparse.ArgumentParser(description="Build the Mers et océans (carte) list.")
     parser.add_argument("--sheet", nargs="+", metavar="KEY", help="only render these cards side by side")
     parser.add_argument("--list", action="store_true", help="only print every card key and answer")
+    parser.add_argument("--write", nargs="+", metavar="KEY", help="only write these cards' pictures")
     args = parser.parse_args()
     cards = catalog()
     if args.list:
@@ -284,10 +301,13 @@ def main():
         sheet(args.sheet, cards, data)
         return
     MAPS_DIR.mkdir(parents=True, exist_ok=True)
-    for i, (key, (_, geom, frame)) in enumerate(cards.items(), 1):
+    keys = args.write or list(cards)
+    for i, key in enumerate(keys, 1):
+        _, geom, frame = cards[key]
         (MAPS_DIR / f"sea-{key}.webp").write_bytes(encode(render(geom, frame, data)))
-        print(f"{i}/{len(cards)} {key}", flush=True)
-    write_seed(cards)
+        print(f"{i}/{len(keys)} {key}", flush=True)
+    if not args.write:
+        write_seed(cards)
 
 
 if __name__ == "__main__":

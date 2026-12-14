@@ -541,7 +541,10 @@ class FlashcardRepository(private val context: Context) {
             "amundsen-sea", "barents-sea", "beaufort-sea", "bellingshausen-sea", "chukchi-sea",
             "greenland-sea", "kara-sea", "laptev-sea", "norwegian-sea", "ross-sea", "scotia-sea",
             "weddell-sea", "white-sea", "baffin-bay"
-        ).map { 15 to "seamap-$it" }
+        ).map { 15 to "seamap-$it" } + listOf(
+            // The Bering Sea and the seas around China drawn wider.
+            "bering-sea", "bo-hai", "yellow-sea", "east-china-sea", "south-china-sea"
+        ).map { 16 to "seamap-$it" }
         private const val BIRTHDAYS_LIST_ID = "builtin-birthdays-v1"
         private val birthdayFormat = DateTimeFormatter.ofPattern("d MMMM", Locale.FRENCH)
         private val builtinListIds = DEFAULT_PRIORITY + BIRTHDAYS_LIST_ID

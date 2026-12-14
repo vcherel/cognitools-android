@@ -97,9 +97,18 @@ class FlashcardGameState(
         if (hidePersonal) cards.orEmpty().filter { !FlashcardRepository.isPersonalList(it.listId) }
         else cards.orEmpty()
 
+    // Play all: once nothing is due, the builtin cards never answered right come back early, since one
+    // of them waiting would keep the next list closed with nothing left to play.
+    private fun dueCards(): List<FlashcardElement> {
+        val playable = playable()
+        val due = playable.filter { isDue(it) }
+        if (due.isNotEmpty() || !isAllListsMode) return due
+        return playable.filter { it.totalWins == 0 && !FlashcardRepository.isPersonalList(it.listId) }
+    }
+
     private val dueState by derivedStateOf {
         dueTick
-        val due = playable().filter { isDue(it) }
+        val due = dueCards()
         // Difficult cards only enter play through the working set
         val difficult = due.filter { it.score < 2 && it.id in activeDifficultCards }
         val easy = due.filter { it.score >= 2 }
@@ -156,7 +165,7 @@ class FlashcardGameState(
     // A member leaves the working set as soon as it graduates or stops being due (a win schedules
     // it minutes away), so a waiting card never holds a slot another due difficult card could use.
     private fun refillWorkingSet() {
-        val difficultDue = playable().filter { it.score < 2 && isDue(it) }
+        val difficultDue = dueCards().filter { it.score < 2 }
         val kept = difficultDue.filter { it.id in activeDifficultCards }.map { it.id }
         val added = difficultDue
             .filter { it.id !in activeDifficultCards }
