@@ -138,7 +138,7 @@ fun GalleryTrimScreen(itemId: Long, onBack: () -> Unit) {
 
 @Composable
 private fun VideoPreview(uri: Uri) {
-    val exoPlayer = rememberLocalVideoPlayer(uri, autoPlay = false)
+    val exoPlayer = rememberVideoPlayer(uri, autoPlay = false)
     AndroidView(
         factory = { ctx ->
             PlayerView(ctx).apply {

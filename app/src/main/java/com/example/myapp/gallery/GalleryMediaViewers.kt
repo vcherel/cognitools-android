@@ -112,9 +112,9 @@ internal fun ZoomableImage(
     )
 }
 
-/** An ExoPlayer on a local clip, released with the composition and paused when the app stops. */
+/** An ExoPlayer on a clip (local, or streamed for the journal), released with the composition and paused when the app stops. */
 @Composable
-internal fun rememberLocalVideoPlayer(uri: Uri, autoPlay: Boolean): ExoPlayer {
+internal fun rememberVideoPlayer(uri: Uri, autoPlay: Boolean): ExoPlayer {
     val context = LocalContext.current
     val exoPlayer = remember(uri) {
         ExoPlayer.Builder(context).build().apply {
@@ -156,7 +156,7 @@ internal fun VideoPlayer(
     onZoomChanged: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
-    val exoPlayer = rememberLocalVideoPlayer(uri, autoPlay = true)
+    val exoPlayer = rememberVideoPlayer(uri, autoPlay = true)
 
     // The player's own controller is the only tap target on a video page, so it drives the viewer
     // chrome: showing the transport controls also brings up the filename bar and the action row,

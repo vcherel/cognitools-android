@@ -1,5 +1,6 @@
 package com.example.myapp.journal
 
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -75,6 +76,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.media3.ui.PlayerView
+import com.example.myapp.gallery.hideSettingsButton
+import com.example.myapp.gallery.rememberVideoPlayer
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil3.compose.AsyncImage
@@ -486,6 +491,9 @@ private fun JournalItemCard(
                     )
                 }
             }
+            if (expanded && item.video.isNotBlank()) {
+                ItemVideo(item.video, Modifier.padding(top = 8.dp, end = 8.dp).fillMaxWidth().height(300.dp))
+            }
             if (expanded && item.diagram.isNotBlank()) {
                 ItemPicture(
                     item.diagram,
@@ -595,6 +603,22 @@ private fun ItemPicture(url: String, modifier: Modifier, scale: ContentScale = C
         contentScale = scale,
         onError = { failed = true },
         modifier = modifier.clip(RoundedCornerShape(8.dp))
+    )
+}
+
+/** A post's video, streamed only once played, with the player's own controls. */
+@Composable
+private fun ItemVideo(url: String, modifier: Modifier) {
+    val player = rememberVideoPlayer(remember(url) { Uri.parse(url) }, autoPlay = false)
+    AndroidView(
+        factory = { ctx ->
+            PlayerView(ctx).apply {
+                this.player = player
+                setShowSubtitleButton(false)
+                setControllerVisibilityListener(PlayerView.ControllerVisibilityListener { hideSettingsButton() })
+            }
+        },
+        modifier = modifier.clip(RoundedCornerShape(8.dp)).background(Color.Black)
     )
 }
 

@@ -172,7 +172,7 @@ Root package (shared/misc):
 - `GalleryRefresh.kt`: global refresh counter the screens observe after a write
 - `TrashScreen.kt`: the trashed items grid (multi-select with drag, restore, delete for good) and showTrashedSnackbar
 - `GalleryImage.kt`: GalleryAsyncImage, the Coil loader with a dateModified aware cache key
-- `GalleryMediaViewers.kt`: the zoomable image and the video player the viewer pages are made of, plus `rememberLocalVideoPlayer` and `hideSettingsButton`, which the trim screen's preview shares
+- `GalleryMediaViewers.kt`: the zoomable image and the video player the viewer pages are made of, plus `rememberVideoPlayer` and `hideSettingsButton`, which the trim screen's preview and the journal's post videos share
 - `LockedQuickView.kt`: the single item shown over the keyguard, with the gallery tools that make sense there
 - `AlbumsScreen.kt`: album list, plus the pinned-picture hero card at the top (tap opens the viewer, its grid button the pinned grid)
 - `PinnedGridScreen.kt`: every pinned picture as a grid; tap opens the viewer on it, long press starts the same multi-selection as an album grid (sweep included), whose bar detaches instead of pinning

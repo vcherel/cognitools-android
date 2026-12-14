@@ -22,6 +22,8 @@ data class JournalItem(
     val image: String,
     /** What [image] shows and adds to the item, shown under it. */
     val imageCaption: String,
+    /** An https video file URL (a Tendances & shitposts post), streamed when played, blank when the item has none. */
+    val video: String = "",
     /** A schema the laptop drew for the item, as a PNG data URI, blank when it has none. */
     val diagram: String,
     /** The body's tables the laptop drew, as PNG data URIs, each placed by a `[table N]` line of [body]. */
@@ -119,6 +121,7 @@ fun parseIssue(raw: String): JournalIssue {
                         subject = item.optString("subject"),
                         image = item.optString("image"),
                         imageCaption = item.text("image_caption"),
+                        video = item.optString("video"),
                         diagram = item.optString("diagram"),
                         tables = (item.optJSONArray("tables") ?: JSONArray()).let { a -> (0 until a.length()).map(a::getString) },
                         check = item.optString("check"),
