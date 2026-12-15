@@ -1,5 +1,6 @@
 package com.example.myapp.flashcards
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -69,8 +70,13 @@ data class FlashcardElement(
     val score: Double = 0.0,
     val randomSide: Boolean = true,
     /** Shown on the front side, above [name] (which a picture-only card leaves blank). See CardImage.kt. */
-    val image: String? = null
+    val image: String? = null,
+    /** Set by a lost golden card until its next win: until then it counts as never answered right. */
+    @ColumnInfo(defaultValue = "0") val mustWin: Boolean = false
 ) {
+    /** Never answered right since it was created or reset: holds Play all's next lists closed. */
+    val needsWin: Boolean get() = totalWins == 0 || mustWin
+
     companion object {
         fun fromJson(json: JSONObject): FlashcardElement {
             val name = json.optString("name", "")
@@ -91,7 +97,8 @@ data class FlashcardElement(
                 totalLosses = json.optInt("totalLosses", 0),
                 score = json.optDouble("score", 0.0),
                 randomSide = json.optBoolean("randomSide", true),
-                image = json.optString("image").ifEmpty { null }
+                image = json.optString("image").ifEmpty { null },
+                mustWin = json.optBoolean("mustWin", false)
             )
         }
 
@@ -122,7 +129,8 @@ fun FlashcardElement.resetProgress(now: Long = System.currentTimeMillis()): Flas
     lastReview = now,
     totalWins = 0,
     totalLosses = 0,
-    score = 0.0
+    score = 0.0,
+    mustWin = false
 )
 
 /** Past this interval a card is mastered, and dropped at app start unless its list is builtin. */
@@ -222,6 +230,7 @@ fun FlashcardElement.toJson(): JSONObject = JSONObject().also {
     it.put("score", score)
     it.put("randomSide", randomSide)
     it.put("image", image)
+    it.put("mustWin", mustWin)
 }
 
 /** What names the card in a title: its front text, or its back for a picture-only card. */

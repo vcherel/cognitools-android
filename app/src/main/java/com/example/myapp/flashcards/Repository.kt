@@ -330,29 +330,40 @@ class FlashcardRepository(private val context: Context) {
     /**
      * The cards Play all draws from, with each list's draw weight. The lists screen order is the
      * priority: walking down it, the personal lists are always open, and the builtin ones open up to
-     * and including the first holding a card never answered right, so a list dragged below that one closes
+     * and including the first holding a card never answered right (or not since a lost golden card
+     * reset it, see [FlashcardElement.needsWin]), so a list dragged below that one closes
      * and one dragged above it becomes the next to learn. A list weighs 1 / (its rank among the open
      * ones + 1). The game itself leaves out the personal lists while [hidePersonal] is on.
      */
     suspend fun getPlayAll(): PlayAll {
         val byList = dao.getAllElements().groupBy { it.listId }
-        val open = mutableListOf<String>()
-        var frontierReached = false
-        for (list in dao.getLists()) {
-            if (isPersonalList(list.id)) {
-                open += list.id
-            } else if (!frontierReached) {
-                open += list.id
-                frontierReached = byList[list.id].orEmpty().any { it.totalWins == 0 }
-            }
-        }
+        val needingWin = byList.filterValues { cards -> cards.any { it.needsWin } }.keys
+        val open = openListIds(dao.getLists().map { it.id }, needingWin)
         return PlayAll(
             cards = open.flatMap { byList[it].orEmpty() },
             weights = open.withIndex().associate { (rank, id) -> id to 1.0 / (rank + 1) }
         )
     }
 
+    /** The lists holding a card that needs a win, for the lists screen to grey the closed ones live. */
+    fun observeListsNeedingWin(): Flow<Set<String>> = dao.observeListsNeedingWin().map { it.toSet() }
+
     companion object {
+        /** The lists Play all opens, in [order]: see [getPlayAll]. */
+        fun openListIds(order: List<String>, needingWin: Set<String>): List<String> {
+            val open = mutableListOf<String>()
+            var frontierReached = false
+            for (id in order) {
+                if (isPersonalList(id)) {
+                    open += id
+                } else if (!frontierReached) {
+                    open += id
+                    frontierReached = id in needingWin
+                }
+            }
+            return open
+        }
+
         private val seedVersionKey = intPreferencesKey("seed_version")
         // Each file with the seed version that shipped it. Seeding upserts the cards, wiping their
         // progress, so a new list gets the next version and leaves the older ones alone.
@@ -544,7 +555,24 @@ class FlashcardRepository(private val context: Context) {
         ).map { 15 to "seamap-$it" } + listOf(
             // The Bering Sea and the seas around China drawn wider.
             "bering-sea", "bo-hai", "yellow-sea", "east-china-sea", "south-china-sea"
-        ).map { 16 to "seamap-$it" }
+        ).map { 16 to "seamap-$it" } + listOf(
+            // Every sea at the same zoom, centered on itself, the tiny ones with a lens of one span.
+            "adriatic-sea", "aegean-sea", "amundsen-sea", "andaman-sea", "arabian-sea", "arafura-sea",
+            "arctique", "austral", "baffin-bay", "balearic-sea", "baltic-sea", "banda-sea", "barents-sea",
+            "bay-of-bengal", "bay-of-biscay", "beaufort-sea", "bellingshausen-sea", "bering-sea",
+            "bismarck-sea", "black-sea", "bo-hai", "caribbean-sea", "caspian-sea", "celebes-sea",
+            "ceram-sea", "chukchi-sea", "coral-sea", "east-china-sea", "english-channel", "greenland-sea",
+            "gulf-of-aden", "gulf-of-alaska", "gulf-of-bothnia", "gulf-of-guinea", "gulf-of-mexico",
+            "gulf-of-thailand", "hudson-bay", "ionian-sea", "irish-sea", "java-sea", "kara-sea",
+            "labrador-sea", "laccadive-sea", "laptev-sea", "mediterranean-sea", "molucca-sea",
+            "mozambique-channel", "north-sea", "norwegian-sea", "persian-gulf", "philippine-sea",
+            "red-sea", "ross-sea", "scotia-sea", "sea-of-japan", "sea-of-okhotsk", "solomon-sea",
+            "south-china-sea", "sulu-sea", "tasman-sea", "timor-sea", "tyrrhenian-sea", "weddell-sea",
+            "white-sea", "yellow-sea"
+        ).map { 17 to "seamap-$it" } + listOf(
+            // Every transit line on the same map of all of them, with the same Paris zoom.
+            17 to "builtin-transit-lines-v1"
+        )
         private const val BIRTHDAYS_LIST_ID = "builtin-birthdays-v1"
         private val birthdayFormat = DateTimeFormatter.ofPattern("d MMMM", Locale.FRENCH)
         private val builtinListIds = DEFAULT_PRIORITY + BIRTHDAYS_LIST_ID

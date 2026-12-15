@@ -13,6 +13,7 @@ from shapely.ops import unary_union
 
 from generate_maps import (
     ASSETS,
+    LENS,
     MAPS_DIR,
     SEA,
     SUPERSAMPLE,
@@ -21,6 +22,7 @@ from generate_maps import (
     Ring,
     View,
     W,
+    attach_lens,
     draw_map,
     encode,
     load_data,
@@ -42,8 +44,8 @@ OCEANS = {
     ),
     "pacifique": ("Océan Pacifique", ["North Pacific Ocean", "South Pacific Ocean"], (2, -165, 22000)),
     "indien": ("Océan Indien", ["INDIAN OCEAN"], (-22, 78, 15000)),
-    "arctique": ("Océan Arctique", ["Arctic Ocean"], (90, 0, 8500)),
-    "austral": ("Océan Austral", ["SOUTHERN OCEAN"], (-90, 0, 10000)),
+    "arctique": ("Océan Arctique", ["Arctic Ocean"], (90, 0, 12000)),
+    "austral": ("Océan Austral", ["SOUTHERN OCEAN"], (-90, 0, 12000)),
 }
 # Natural Earth cuts the Mediterranean into its smaller seas: its card shows them all.
 MEDITERRANEAN = [
@@ -100,21 +102,12 @@ OUTLINES = {
         (-65, -60),
     ]
 }
-# Seas whose middle lies past these latitudes are shown on the whole Arctic or Southern Ocean map:
-# a frame of their own holds nothing but bare polar coast.
-ARCTIC_LAT = 66
-ANTARCTIC_LAT = -55
-# A sea fills this share of its map, which never spans less, so a coast around it shows.
-FILL = 0.45
-MIN_KM = 4500
-# Seas whose usual frame shows too little around them to place them, with the width they get instead.
-WIDE_KM = {
-    "bering-sea": 7500,
-    "bo-hai": 7000,
-    "yellow-sea": 7000,
-    "east-china-sea": 7000,
-    "south-china-sea": 7500,
-}
+# Every sea and gulf sits in the middle of a map this wide, so its zoom never tells two apart.
+SEA_KM = 12000
+# A sea spanning fewer pixels there also gets a lens, of the same span for every one. Kept low, so
+# only a sea plainly tiny on the map gets one and the lens never tells two seas of a size apart.
+READS_PX = 45
+LENS_KM = 2000
 HIGHLIGHT = (46, 104, 170)
 # How far, in pixels, the blue fades out where the sea ends in open water, at most this share of
 # the sea's own size on the map, so a small sea is not washed out.
@@ -174,43 +167,37 @@ def catalog():
         parts = MEDITERRANEAN if name == "Mediterranean Sea" else [name]
         geom = Polygon(OUTLINES[name]) if name in OUTLINES else merged(parts)
         key = slug(name)
-        cards[key] = (french(rec["name_fr"]), geom, polar_frame(geom) or wide_frame(key, geom))
+        cards[key] = (french(rec["name_fr"]), geom, None)
     return cards
 
 
-def polar_frame(geom):
-    lat = geom.centroid.y
-    if lat > ARCTIC_LAT:
-        return OCEANS["arctique"][2]
-    if lat < ANTARCTIC_LAT:
-        return OCEANS["austral"][2]
-    return None
-
-
-def wide_frame(key, geom):
-    if key not in WIDE_KM:
-        return None
-    coords = np.concatenate([np.asarray(p.exterior.coords) for p in getattr(geom, "geoms", [geom])])
-    return (*Ring(coords).latlon(), WIDE_KM[key])
-
-
-def sea_view(geom, frame):
-    """The view and how far the blue fades, in pixels."""
-    coords = np.concatenate(
+def sea_coords(geom):
+    return np.concatenate(
         [np.asarray(p.exterior.coords) for p in getattr(geom, "geoms", [geom]) if not p.is_empty]
     )
+
+
+def sea_views(geom, frame):
+    """The map's view, and the lens's when the sea is too small to read on the map."""
     if frame is not None:
         lat, lon, width = frame
-        view = View(Laea(lat, lon), 0, 0, width / W)
-    else:
-        proj = Laea(*Ring(coords).latlon())
-        pts = proj.forward(coords)
-        (x0, y0), (x1, y1) = pts.min(0), pts.max(0)
-        s = max((x1 - x0) / (FILL * W), (y1 - y0) / (FILL * H), MIN_KM / W)
-        view = View(proj, (x0 + x1) / 2, (y0 + y1) / 2, s)
-    pts = view.proj.forward(coords)
+        return View(Laea(lat, lon), 0, 0, width / W), None
+    coords = sea_coords(geom)
+    proj = Laea(*Ring(coords).latlon())
+    pts = proj.forward(coords)
+    (x0, y0), (x1, y1) = pts.min(0), pts.max(0)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    view = View(proj, cx, cy, SEA_KM / W)
+    if max(x1 - x0, y1 - y0) / view.s >= READS_PX:
+        return view, None
+    return view, View(proj, cx, cy, LENS_KM / LENS, LENS, LENS)
+
+
+def fade_px(geom, view):
+    """How far the blue fades, in pixels."""
+    pts = view.proj.forward(sea_coords(geom))
     extent_px = float(min(np.ptp(pts[:, 0]), np.ptp(pts[:, 1])) / view.s)
-    return view, min(FADE_PX, FADE_SHARE * extent_px)
+    return min(FADE_PX, FADE_SHARE * extent_px)
 
 
 def water_mask(view, geom):
@@ -230,16 +217,28 @@ def water_mask(view, geom):
 
 
 def render(geom, frame, data):
+    """The sea on its map, with a lens on it when it is too small to read there."""
+    view, lens = sea_views(geom, frame)
+    big = render_view(geom, view, data)
+    if lens is None:
+        return big.resize((W, H), Image.LANCZOS)
+    pts = view.px(Ring(sea_coords(geom))) / SUPERSAMPLE
+    (x0, y0), (x1, y1) = pts.min(0), pts.max(0)
+    radius = max(x1 - x0, y1 - y0) / 2 + 11
+    zoom = render_view(geom, lens, data).resize((LENS, LENS), Image.LANCZOS)
+    return attach_lens(big, ((x0 + x1) / 2, (y0 + y1) / 2), radius, zoom)
+
+
+def render_view(geom, view, data):
     """
-    The sea in deep blue on a map of coasts only. Natural Earth closes a sea with straight lines across
-    open water, so the blue fades out there, while the coasts cut it sharp.
+    The sea in deep blue on a supersampled map of coasts only. Natural Earth closes a sea with straight
+    lines across open water, so the blue fades out there, while the coasts cut it sharp.
     """
-    view, fade_px = sea_view(geom, frame)
     img = draw_map(view, [], data["world"], data["lakes"], border=SUPERSAMPLE, borders=False)
     sea = np.all(np.asarray(img) == SEA, axis=2)
     # Land counts as inside, so the blue runs right up to the coasts and fades only into open water.
     polygon = water_mask(view, geom)
-    blur = ImageFilter.GaussianBlur(fade_px * SUPERSAMPLE)
+    blur = ImageFilter.GaussianBlur(fade_px(geom, view) * SUPERSAMPLE)
     fade = np.asarray(Image.fromarray(((polygon | ~sea) * 255).astype(np.uint8)).filter(blur), dtype=float)
     # The lakes and seas away from this one stay plain, though land surrounds them too.
     own = np.asarray(Image.fromarray((polygon * 255).astype(np.uint8)).filter(blur), dtype=float)
@@ -247,7 +246,7 @@ def render(geom, frame, data):
     t = np.clip(fade / 255 * 1.4 - 0.4, 0, 1) * near
     alpha = np.where(sea, t * t * (3 - 2 * t) * 255, 0).astype(np.uint8)
     img.paste(HIGHLIGHT, (0, 0, *img.size), Image.fromarray(alpha))
-    return img.resize((W, H), Image.LANCZOS)
+    return img
 
 
 def write_seed(cards):

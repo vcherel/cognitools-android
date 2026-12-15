@@ -41,6 +41,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -113,6 +114,11 @@ fun FlashcardListsScreen(navController: NavController) {
     }
     LaunchedEffect(lists) {
         if (!reorderableState.isAnyItemDragging) localLists = lists
+    }
+    val needingWin by remember(repository) { repository.observeListsNeedingWin() }.collectAsState(initial = null)
+    // Follows the dragged order live, so a list dropped past the frontier greys at once
+    val openIds = remember(localLists, needingWin) {
+        needingWin?.let { FlashcardRepository.openListIds(localLists.map { it.id }, it).toSet() }
     }
     var wasDragging by remember { mutableStateOf(false) }
     LaunchedEffect(reorderableState.isAnyItemDragging) {
@@ -225,6 +231,7 @@ fun FlashcardListsScreen(navController: NavController) {
                                             totalCount = countsMap[flashcardList.id]?.first ?: 0,
                                             dueCount = countsMap[flashcardList.id]?.second ?: 0,
                                             isDragging = isDragging,
+                                            isLocked = openIds != null && flashcardList.id !in openIds,
                                             dragModifier = Modifier.longPressDraggableHandle(),
                                             onNavigate = {
                                                 navController.navigate("elements/${flashcardList.id}")
@@ -375,6 +382,7 @@ private fun FlashcardListItem(
     onDelete: () -> Unit,
     onPlay: () -> Unit,
     isDragging: Boolean = false,
+    isLocked: Boolean = false,
     dragModifier: Modifier = Modifier
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -396,7 +404,15 @@ private fun FlashcardListItem(
                 interactionSource = interactionSource,
                 indication = ripple()
             ) { onNavigate() },
-        elevation = CardDefaults.cardElevation(defaultElevation = if (isDragging) 12.dp else 6.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = if (isDragging) 12.dp else 6.dp),
+        colors = if (isLocked) {
+            CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+            )
+        } else {
+            CardDefaults.cardColors()
+        }
     ) {
         Box(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
 

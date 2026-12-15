@@ -103,7 +103,7 @@ class FlashcardGameState(
         val playable = playable()
         val due = playable.filter { isDue(it) }
         if (due.isNotEmpty() || !isAllListsMode) return due
-        return playable.filter { it.totalWins == 0 && !FlashcardRepository.isPersonalList(it.listId) }
+        return playable.filter { it.needsWin && !FlashcardRepository.isPersonalList(it.listId) }
     }
 
     private val dueState by derivedStateOf {
@@ -149,18 +149,28 @@ class FlashcardGameState(
         return scope.launch { repository.updateElement(card) }
     }
 
-    // Play all: the first win of a builtin card may have been the frontier list's last card never answered
-    // right, opening the next list, whose cards join the game at once. The cards already held stay as they are.
-    private suspend fun openNewLists() {
+    // Play all: a builtin card's first win may open the next lists, a lost golden card (or undoing either)
+    // closes the lists past its own again. The game takes the new set at once, keeping its own copy of
+    // each card it already holds; the card on screen is swapped out when its list just closed.
+    private suspend fun syncOpenLists() {
         val playAll = repository.getPlayAll()
-        val held = cards.orEmpty().mapTo(HashSet()) { it.id }
-        val added = playAll.cards.filter { it.id !in held }
-        if (added.isEmpty()) return
+        val held = cards.orEmpty().associateBy { it.id }
+        val synced = playAll.cards.map { held[it.id] ?: it }
+        if (synced.mapTo(HashSet()) { it.id } == held.keys) return
         listWeights = playAll.weights
-        cards = cards.orEmpty() + added
+        cards = synced
         refillWorkingSet()
-        pickIfIdle()
+        val shown = currentCard
+        if (shown != null && synced.none { it.id == shown.id }) {
+            showDefinition = false
+            draw(dueState.cards.weightedRandom())
+        } else {
+            pickIfIdle()
+        }
     }
+
+    private fun movesFrontier(before: FlashcardElement, after: FlashcardElement): Boolean =
+        isAllListsMode && before.needsWin != after.needsWin && !FlashcardRepository.isPersonalList(after.listId)
 
     // A member leaves the working set as soon as it graduates or stops being due (a win schedules
     // it minutes away), so a waiting card never holds a slot another due difficult card could use.
@@ -212,9 +222,7 @@ class FlashcardGameState(
             }
 
             val saved = store(updatedCard)
-            if (isAllListsMode && wasCorrect && card.totalWins == 0 && !FlashcardRepository.isPersonalList(card.listId)) {
-                scope.launch { saved.join(); openNewLists() }
-            }
+            if (movesFrontier(card, updatedCard)) scope.launch { saved.join(); syncOpenLists() }
             canUndo = true
 
             refillWorkingSet()
@@ -245,7 +253,9 @@ class FlashcardGameState(
 
     fun undo() {
         lastCard?.let { card ->
-            store(card)
+            val answered = cards?.firstOrNull { it.id == card.id }
+            val saved = store(card)
+            if (answered != null && movesFrontier(answered, card)) scope.launch { saved.join(); syncOpenLists() }
 
             // The card the answer had brought up comes next again, same side, same golden roll
             upcoming = currentCard?.let { Upcoming(it.id, showFront, isGolden) }

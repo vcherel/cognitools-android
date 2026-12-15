@@ -206,6 +206,17 @@ class SpacedRepetitionTest {
         assertEquals(0, result.repetitions)
         assertEquals(2, result.totalLosses)
         assertEquals(90.0 / 11, result.score, EPS)
+        assertTrue(result.mustWin)
+        assertTrue(result.needsWin)
+    }
+
+    @Test
+    fun mustWin_heldThroughMissesClearedByAWin() {
+        val lost = card(totalWins = 9).copy(mustWin = true)
+        assertTrue(reviewCard(lost, quality = 2, sawAnswer = true, random = { 0.9 }).mustWin)
+        val won = reviewCard(lost, quality = 4, sawAnswer = true, random = { 0.5 })
+        assertFalse(won.mustWin)
+        assertFalse(won.needsWin)
     }
 
     @Test

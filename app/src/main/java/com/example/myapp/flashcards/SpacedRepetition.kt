@@ -9,7 +9,8 @@ import kotlin.math.pow
  * [Math.random] in production and can be replaced with a deterministic source in tests.
  * [now] is the timestamp written to [FlashcardElement.lastReview].
  * A [golden] card doubles its interval on a win, and on a miss loses everything: ease factor
- * floored, interval and repetitions wiped, the loss counted twice.
+ * floored, interval and repetitions wiped, the loss counted twice, and it must be won again before
+ * Play all opens the lists after its own.
  */
 fun reviewCard(
     card: FlashcardElement,
@@ -56,7 +57,8 @@ fun reviewCard(
         lastReview = now,
         totalWins = newWins,
         totalLosses = newLosses,
-        score = newScore
+        score = newScore,
+        mustWin = goldenMiss || (card.mustWin && quality < 3)
     )
 }
 

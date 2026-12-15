@@ -68,6 +68,10 @@ interface FlashcardDao {
     """)
     fun observeDueCounts(now: Long): Flow<List<CountRow>>
 
+    // The lists holding a card that needs a win (mirrors FlashcardElement.needsWin)
+    @Query("SELECT DISTINCT listId FROM cards WHERE totalWins = 0 OR mustWin = 1")
+    fun observeListsNeedingWin(): Flow<List<String>>
+
     @Upsert suspend fun upsertList(list: FlashcardList)
     @Upsert suspend fun upsertLists(lists: List<FlashcardList>)
     @Upsert suspend fun upsertElement(el: FlashcardElement)
@@ -90,7 +94,7 @@ interface FlashcardDao {
         PodcastDownload::class, Book::class, NewsRead::class, NewsSaved::class,
         NewsProgress::class, CalendarItem::class
     ],
-    version = 25
+    version = 26
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun calendarDao(): CalendarDao
@@ -110,7 +114,7 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "flashcards.db"
-                ).addMigrations(MIGRATION_24_25).build().also { instance = it }
+                ).addMigrations(MIGRATION_24_25, MIGRATION_25_26).build().also { instance = it }
             }
     }
 }
@@ -118,5 +122,11 @@ abstract class AppDatabase : RoomDatabase() {
 private val MIGRATION_24_25 = object : Migration(24, 25) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL("ALTER TABLE `calendar_items` ADD COLUMN `repeatEvery` INTEGER NOT NULL DEFAULT 1")
+    }
+}
+
+private val MIGRATION_25_26 = object : Migration(25, 26) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `cards` ADD COLUMN `mustWin` INTEGER NOT NULL DEFAULT 0")
     }
 }

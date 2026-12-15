@@ -1,6 +1,6 @@
 # Builds the Transports (Île-de-France) list on top of generate_maps.py: one map per metro, RER,
-# Transilien or tram line, the line in red over the gray lines of its mode, on a frame holding that
-# whole mode so the line's place in it is the only clue.
+# Transilien or tram line, the line in red over every other line in gray, on one frame holding them
+# all with the same zoom on Paris, so the background never gives the mode away.
 import argparse
 import json
 import math
@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw
 from generate_maps import (
     ASSETS,
     DATA,
+    INSET_EDGE,
     LAND,
     MAPS_DIR,
     OVERSEAS_DEPTS,
@@ -45,6 +46,9 @@ ARRONDISSEMENT_EDGE = (200, 193, 180)
 MARGIN = 0.06
 # Past this many km per pixel the arrondissements are a blur and the OSM water of Paris too small.
 CITY_SCALE_KM = 0.1
+# The zoom on Paris in the corner of every card: its size in pixels and the span it shows.
+PARIS_INSET = 300
+PARIS_INSET_KM = 16
 
 
 def overpass(query):
@@ -146,8 +150,29 @@ def draw_water(img, view, data):
 
 
 def render_line(key, lines, data):
+    """
+    The line in red over every line of every mode in gray, on the one frame holding them all, with the
+    same zoom on Paris in a corner: the background is the same on every card, so only the line tells.
+    """
     view = frame(lines)
-    img = Image.new("RGB", (W * SUPERSAMPLE, H * SUPERSAMPLE), SUBURBS)
+    img = draw_scene(key, lines, data, view).resize((W, H), Image.LANCZOS)
+    proj = view.proj
+    zoom = View(proj, 0, 0, PARIS_INSET_KM / PARIS_INSET, PARIS_INSET, PARIS_INSET)
+    inset = draw_scene(key, lines, data, zoom).resize((PARIS_INSET, PARIS_INSET), Image.LANCZOS)
+    half = PARIS_INSET_KM / 2
+    (ax, ay), (bx, by) = view.km_to_px(np.array([[-half, half], [half, -half]])) / SUPERSAMPLE
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((ax, ay, bx, by), outline=INSET_EDGE, width=2)
+    # Bottom left, the one corner no line runs under.
+    x, y = 12, H - PARIS_INSET - 12
+    draw.rectangle((x - 4, y - 4, x + PARIS_INSET + 3, y + PARIS_INSET + 3), fill=(255, 255, 255))
+    img.paste(inset, (x, y))
+    draw.rectangle((x - 1, y - 1, x + PARIS_INSET, y + PARIS_INSET), outline=INSET_EDGE, width=2)
+    return img
+
+
+def draw_scene(key, lines, data, view):
+    img = Image.new("RGB", (view.w * SUPERSAMPLE, view.h * SUPERSAMPLE), SUBURBS)
     draw = ImageDraw.Draw(img)
     for code, (_, polys) in data["depts"].items():
         if code not in OVERSEAS_DEPTS:
@@ -165,7 +190,7 @@ def render_line(key, lines, data):
         if other != key:
             draw_tracks(draw, view, rings, NETWORK, 6)
     draw_tracks(draw, view, lines[key][1], TARGET, 16)
-    return img.resize((W, H), Image.LANCZOS)
+    return img
 
 
 def load_data():
@@ -207,16 +232,16 @@ def write_seed(data):
     print(f"{len(cards)} {name} written", flush=True)
 
 
-def find(key, data):
-    return next(lines for lines in data["modes"].values() if key in lines)
+def every_line(data):
+    return {key: line for lines in data["modes"].values() for key, line in lines.items()}
 
 
 def sheet(keys, data):
     cols = 4
     rows = math.ceil(len(keys) / cols)
     out = Image.new("RGB", (cols * (W + 20), rows * (H + 40)), "#888888")
+    lines = every_line(data)
     for i, key in enumerate(keys):
-        lines = find(key, data)
         x, y = (i % cols) * (W + 20) + 10, (i // cols) * (H + 40) + 10
         out.paste(render_line(key, lines, data), (x, y))
         ImageDraw.Draw(out).text((x, y + H + 8), f"{key} {lines[key][0]}", fill="black")
@@ -234,11 +259,10 @@ def main():
         sheet(args.sheet, data)
         return
     MAPS_DIR.mkdir(parents=True, exist_ok=True)
-    for name in MODES:
-        lines = data["modes"][name]
-        for i, key in enumerate(lines, 1):
-            (MAPS_DIR / f"{key}.webp").write_bytes(encode(render_line(key, lines, data)))
-            print(f"{name} {i}/{len(lines)} {key}", flush=True)
+    lines = every_line(data)
+    for i, key in enumerate(lines, 1):
+        (MAPS_DIR / f"{key}.webp").write_bytes(encode(render_line(key, lines, data)))
+        print(f"{i}/{len(lines)} {key}", flush=True)
     write_seed(data)
 
 
