@@ -8,6 +8,21 @@ import org.json.JSONObject
 
 data class JournalSource(val name: String, val url: String)
 
+/** The item's A/B test: a version B of it trying one idea, which [test] names (kept from the reader).
+ *  The laptop fills in every field B left out from the item, so B is shown as it is. */
+data class JournalAlt(
+    val test: String,
+    val title: String,
+    val summary: String,
+    val body: String,
+    val meta: String = "",
+    val image: String = "",
+    val imageCaption: String = "",
+    val video: String = "",
+    val diagram: String = "",
+    val tables: List<String> = emptyList()
+)
+
 data class JournalItem(
     val id: String,
     val title: String,
@@ -30,7 +45,8 @@ data class JournalItem(
     val tables: List<String>,
     /** Set on security items: what the laptop's `/journal` skill offers to check, not shown here. */
     val check: String,
-    val sources: List<JournalSource>
+    val sources: List<JournalSource>,
+    val alt: JournalAlt? = null
 )
 
 enum class SectionKind { FIXED, EXPLORE }
@@ -60,6 +76,8 @@ data class JournalFeedback(
     val opened: Set<String> = emptySet(),
     /** Items added to the Todo list, the strongest signal of interest. */
     val todo: Set<String> = emptySet(),
+    /** Item id to the version of its A/B test the reader preferred, "a" or "b". */
+    val ab: Map<String, String> = emptyMap(),
     val general: String = ""
 )
 
@@ -123,10 +141,24 @@ fun parseIssue(raw: String): JournalIssue {
                         imageCaption = item.text("image_caption"),
                         video = item.optString("video"),
                         diagram = item.optString("diagram"),
-                        tables = (item.optJSONArray("tables") ?: JSONArray()).let { a -> (0 until a.length()).map(a::getString) },
+                        tables = item.optJSONArray("tables").stringList(),
                         check = item.optString("check"),
                         sources = item.getJSONArray("sources").objects().map {
                             JournalSource(it.optString("name"), it.getString("url"))
+                        },
+                        alt = item.optJSONObject("alt")?.let {
+                            JournalAlt(
+                                test = it.optString("test"),
+                                title = keepDigitGroups(it.optString("title").ifBlank { item.getString("title") }),
+                                summary = it.text("summary"),
+                                body = it.text("body"),
+                                meta = it.text("meta"),
+                                image = it.optString("image"),
+                                imageCaption = it.text("image_caption"),
+                                video = it.optString("video"),
+                                diagram = it.optString("diagram"),
+                                tables = it.optJSONArray("tables").stringList()
+                            )
                         }
                     )
                 }
@@ -152,6 +184,7 @@ fun JournalFeedback.toJson(date: String): String = JSONObject().apply {
     put("idea_notes", JSONObject().apply { ideaNotes.forEach { (id, note) -> put(id, note) } })
     put("opened", JSONArray(opened.toList()))
     put("todo", JSONArray(todo.toList()))
+    put("ab", JSONObject(ab))
     put("general", general)
 }.toString()
 
@@ -161,6 +194,7 @@ fun parseFeedback(raw: String): JournalFeedback {
     val entries = items.keys().asSequence().map { it to items.getJSONObject(it) }.toList()
     val ideas = obj.optJSONObject("ideas") ?: JSONObject()
     val ideaNotes = obj.optJSONObject("idea_notes") ?: JSONObject()
+    val ab = obj.optJSONObject("ab") ?: JSONObject()
     return JournalFeedback(
         ratings = entries.mapNotNull { (id, e) -> e.optInt("rating").takeIf { it != 0 }?.let { id to it } }.toMap(),
         notes = entries.mapNotNull { (id, e) -> e.optString("note").takeIf { it.isNotBlank() }?.let { id to it } }.toMap(),
@@ -170,6 +204,7 @@ fun parseFeedback(raw: String): JournalFeedback {
         ideaNotes = ideaNotes.keys().asSequence().associateWith(ideaNotes::getString).filterValues { it.isNotBlank() },
         opened = (obj.optJSONArray("opened") ?: JSONArray()).strings(),
         todo = (obj.optJSONArray("todo") ?: JSONArray()).strings(),
+        ab = ab.keys().asSequence().associateWith(ab::getString),
         general = obj.optString("general")
     )
 }
@@ -241,5 +276,7 @@ fun bodyBlocks(body: String, tables: List<String>): List<BodyBlock> {
 }
 
 private fun JSONArray.objects(): List<JSONObject> = (0 until length()).map(::getJSONObject)
+
+private fun JSONArray?.stringList(): List<String> = this?.let { a -> (0 until a.length()).map(a::getString) }.orEmpty()
 
 private fun JSONArray.strings(): Set<String> = (0 until length()).map(::getString).toSet()

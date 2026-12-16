@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Newspaper
@@ -42,6 +43,7 @@ import androidx.compose.material.icons.outlined.AddComment
 import androidx.compose.material.icons.outlined.AddTask
 import androidx.compose.material.icons.outlined.Cancel
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.ThumbDown
 import androidx.compose.material.icons.outlined.ThumbUp
 import androidx.compose.material3.CircularProgressIndicator
@@ -255,6 +257,14 @@ fun JournalScreen(onBack: () -> Unit, onOpenArticle: (String) -> Unit, onOpenNew
                         onToggle = { toggle(item.id) },
                         rating = feedback.ratings[item.id] ?: 0,
                         note = feedback.notes[item.id],
+                        vote = feedback.ab[item.id],
+                        onVote = { version ->
+                            val voting = feedback.ab[item.id] != version
+                            repo.voteAb(issue.date, item.id, version)
+                            if (voting) {
+                                noteTarget = NoteTarget(item.id, "Why is ${version.uppercase()} better?", feedback.notes[item.id].orEmpty())
+                            }
+                        },
                         onRate = { repo.rate(issue.date, item.id, it) },
                         onEditNote = { noteTarget = NoteTarget(item.id, item.title, feedback.notes[item.id].orEmpty()) },
                         onSaveTodo = {
@@ -437,6 +447,24 @@ private fun BodyTable(rows: List<List<String>>) {
     }
 }
 
+/** One side of an A/B test's switch, filled when shown, with a trophy on the version voted for. */
+@Composable
+private fun VersionChip(label: String, selected: Boolean, chosen: Boolean, onClick: () -> Unit) {
+    Surface(
+        color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+        contentColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary,
+        shape = RoundedCornerShape(8.dp),
+        modifier = Modifier.clickable(onClick = onClick)
+    ) {
+        Row(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(label, style = MaterialTheme.typography.labelLarge)
+            if (chosen) {
+                Icon(Icons.Filled.EmojiEvents, contentDescription = null, modifier = Modifier.padding(start = 4.dp).size(14.dp))
+            }
+        }
+    }
+}
+
 /** A quoted post behind an accent bar, its author and like count on one line under it. */
 @Composable
 private fun BodyQuote(quote: BodyBlock.Quote) {
@@ -486,12 +514,27 @@ private fun JournalItemCard(
     onToggle: () -> Unit,
     rating: Int,
     note: String?,
+    vote: String?,
+    onVote: (String) -> Unit,
     onRate: (Int) -> Unit,
     onEditNote: () -> Unit,
     onSaveTodo: () -> Unit,
     onOpenSource: (JournalSource) -> Unit
 ) {
     var fullPicture by remember { mutableStateOf<String?>(null) }
+    var shown by rememberSaveable(item.id) { mutableStateOf("a") }
+    val alt = item.alt
+    val view = if (alt == null || shown == "a") item else item.copy(
+        title = alt.title,
+        summary = alt.summary,
+        body = alt.body,
+        meta = alt.meta,
+        image = alt.image,
+        imageCaption = alt.imageCaption,
+        video = alt.video,
+        diagram = alt.diagram,
+        tables = alt.tables
+    )
     fullPicture?.let { FullPicture(it, onDismiss = { fullPicture = null }) }
     Surface(
         color = MaterialTheme.colorScheme.surfaceVariant,
@@ -506,46 +549,58 @@ private fun JournalItemCard(
                     color = MaterialTheme.colorScheme.primary
                 )
             }
-            Row {
-                Column(Modifier.weight(1f)) {
-                    Text(item.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    if (item.meta.isNotBlank()) {
-                        Text(item.meta, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (item.alt != null) {
+                Row(Modifier.padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf("a", "b").forEach { version ->
+                        VersionChip(
+                            label = "Version ${version.uppercase()}",
+                            selected = shown == version,
+                            chosen = vote == version,
+                            onClick = { shown = version }
+                        )
                     }
                 }
-                if (!expanded && item.image.isNotBlank()) {
-                    ItemPicture(item.image, Modifier.padding(start = 8.dp, end = 8.dp).size(64.dp))
+            }
+            Row {
+                Column(Modifier.weight(1f)) {
+                    Text(view.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    if (view.meta.isNotBlank()) {
+                        Text(view.meta, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                if (!expanded && view.image.isNotBlank()) {
+                    ItemPicture(view.image, Modifier.padding(start = 8.dp, end = 8.dp).size(64.dp))
                 }
             }
             Spacer(Modifier.height(6.dp))
-            Text(item.summary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(end = 8.dp))
-            if (expanded && item.image.isNotBlank()) {
+            Text(view.summary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(end = 8.dp))
+            if (expanded && view.image.isNotBlank()) {
                 ItemPicture(
-                    item.image,
-                    Modifier.padding(top = 8.dp, end = 8.dp).fillMaxWidth().heightIn(max = 400.dp).clickable { fullPicture = item.image },
+                    view.image,
+                    Modifier.padding(top = 8.dp, end = 8.dp).fillMaxWidth().heightIn(max = 400.dp).clickable { fullPicture = view.image },
                     ContentScale.Fit
                 )
-                if (item.imageCaption.isNotBlank()) {
+                if (view.imageCaption.isNotBlank()) {
                     Text(
-                        item.imageCaption,
+                        view.imageCaption,
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 4.dp, end = 8.dp)
                     )
                 }
             }
-            if (expanded && item.video.isNotBlank()) {
-                ItemVideo(item.video, Modifier.padding(top = 8.dp, end = 8.dp).fillMaxWidth().height(300.dp))
+            if (expanded && view.video.isNotBlank()) {
+                ItemVideo(view.video, Modifier.padding(top = 8.dp, end = 8.dp).fillMaxWidth().height(300.dp))
             }
-            if (expanded && item.diagram.isNotBlank()) {
+            if (expanded && view.diagram.isNotBlank()) {
                 ItemPicture(
-                    item.diagram,
-                    Modifier.padding(top = 8.dp, end = 8.dp).fillMaxWidth().clickable { fullPicture = item.diagram },
+                    view.diagram,
+                    Modifier.padding(top = 8.dp, end = 8.dp).fillMaxWidth().clickable { fullPicture = view.diagram },
                     ContentScale.FillWidth
                 )
             }
-            if (expanded && item.body.isNotBlank()) {
-                remember(item.body, item.tables) { bodyBlocks(item.body, item.tables) }.forEach { block ->
+            if (expanded && view.body.isNotBlank()) {
+                remember(view.body, view.tables) { bodyBlocks(view.body, view.tables) }.forEach { block ->
                     Spacer(Modifier.height(8.dp))
                     when (block) {
                         is BodyBlock.Text -> Text(
@@ -622,8 +677,18 @@ private fun JournalItemCard(
                     iconSize = 22.dp,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                if (item.alt != null) {
+                    LightIconButton(
+                        if (vote == shown) Icons.Filled.EmojiEvents else Icons.Outlined.EmojiEvents,
+                        contentDescription = "Version ${shown.uppercase()} is better",
+                        onClick = { onVote(shown) },
+                        size = 44.dp,
+                        iconSize = 22.dp,
+                        tint = if (vote == shown) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
                 Spacer(Modifier.weight(1f))
-                if (item.body.isNotBlank()) {
+                if (view.body.isNotBlank()) {
                     Icon(
                         if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
                         contentDescription = if (expanded) "Show less" else "Read more",

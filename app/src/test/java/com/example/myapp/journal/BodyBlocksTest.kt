@@ -59,6 +59,15 @@ class BodyBlocksTest {
     }
 
     @Test
+    fun anAbTestAndItsVoteSurviveTheRoundTrip() {
+        val raw = """{"date":"2026-12-17","headline":"H","sections":[{"id":"ia","title":"IA","kind":"fixed","items":[
+            {"id":"ia-1","title":"T","summary":"s","body":"b","sources":[],"alt":{"test":"t","summary":"s2","body":"b2","tables":["data:x"]}}]}]}"""
+        assertEquals(JournalAlt("t", "T", "s2", "b2", tables = listOf("data:x")), parseIssue(raw).sections[0].items[0].alt)
+        val feedback = JournalFeedback(ab = mapOf("ia-1" to "b"))
+        assertEquals(feedback, parseFeedback(feedback.toJson("2026-12-17")))
+    }
+
+    @Test
     fun aMarkWithoutItsTableStaysText() {
         assertEquals(listOf(BodyBlock.Text("[table 2]")), bodyBlocks("[table 2]", emptyList()))
     }
