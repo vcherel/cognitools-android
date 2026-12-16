@@ -44,6 +44,10 @@ IDF_BOX = "(48.1,1.4,49.25,3.6)"
 NETWORK = (150, 150, 150)
 ARRONDISSEMENT_EDGE = (200, 193, 180)
 MARGIN = 0.06
+# How much closer than the whole network the map looks at Paris, the far ends running off the edge.
+ZOOM = 1.6
+# The red line, in supersampled pixels: any wider and a short line like the T5 is a blob.
+LINE_WIDTH = 10
 # Past this many km per pixel the arrondissements are a blur and the OSM water of Paris too small.
 CITY_SCALE_KM = 0.1
 # The zoom on Paris in the corner of every card: its size in pixels and the span it shows.
@@ -125,8 +129,8 @@ def frame(lines):
     proj = Laea(48.86, 2.35)
     pts = np.concatenate([proj.forward(r.lonlat) for _, rings in lines.values() for r in rings])
     (x0, y0), (x1, y1) = pts.min(0), pts.max(0)
-    s = max(x1 - x0, y1 - y0) / ((1 - 2 * MARGIN) * W)
-    return View(proj, (x0 + x1) / 2, (y0 + y1) / 2, s, W, H)
+    s = max(x1 - x0, y1 - y0) / ((1 - 2 * MARGIN) * W) / ZOOM
+    return View(proj, 0, 0, s, W, H)
 
 
 def draw_tracks(draw, view, rings, color, width):
@@ -163,7 +167,7 @@ def render_line(key, lines, data):
     (ax, ay), (bx, by) = view.km_to_px(np.array([[-half, half], [half, -half]])) / SUPERSAMPLE
     draw = ImageDraw.Draw(img)
     draw.rectangle((ax, ay, bx, by), outline=INSET_EDGE, width=2)
-    # Bottom left, the one corner no line runs under.
+    # Bottom left, the corner fewest lines run under.
     x, y = 12, H - PARIS_INSET - 12
     draw.rectangle((x - 4, y - 4, x + PARIS_INSET + 3, y + PARIS_INSET + 3), fill=(255, 255, 255))
     img.paste(inset, (x, y))
@@ -189,7 +193,7 @@ def draw_scene(key, lines, data, view):
     for other, (_, rings) in lines.items():
         if other != key:
             draw_tracks(draw, view, rings, NETWORK, 6)
-    draw_tracks(draw, view, lines[key][1], TARGET, 16)
+    draw_tracks(draw, view, lines[key][1], TARGET, LINE_WIDTH)
     return img
 
 

@@ -104,6 +104,8 @@ OUTLINES = {
 }
 # Every sea and gulf sits in the middle of a map this wide, so its zoom never tells two apart.
 SEA_KM = 12000
+# A sea centered south of this latitude is shown on the Océan Austral card's map, without a lens.
+ANTARCTIC_LAT = -50
 # A sea spanning fewer pixels there also gets a lens, of the same span for every one. Kept low, so
 # only a sea plainly tiny on the map gets one and the lens never tells two seas of a size apart.
 READS_PX = 45
@@ -179,11 +181,15 @@ def sea_coords(geom):
 
 def sea_views(geom, frame):
     """The map's view, and the lens's when the sea is too small to read on the map."""
+    coords = sea_coords(geom)
+    lat, lon = Ring(coords).latlon()
+    # One map for every sea of Antarctica: facing north on each would turn it a different way each time.
+    if frame is None and lat < ANTARCTIC_LAT:
+        frame = OCEANS["austral"][2]
     if frame is not None:
         lat, lon, width = frame
         return View(Laea(lat, lon), 0, 0, width / W), None
-    coords = sea_coords(geom)
-    proj = Laea(*Ring(coords).latlon())
+    proj = Laea(lat, lon)
     pts = proj.forward(coords)
     (x0, y0), (x1, y1) = pts.min(0), pts.max(0)
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2

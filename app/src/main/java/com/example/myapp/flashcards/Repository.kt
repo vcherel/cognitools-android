@@ -572,6 +572,12 @@ class FlashcardRepository(private val context: Context) {
         ).map { 17 to "seamap-$it" } + listOf(
             // Every transit line on the same map of all of them, with the same Paris zoom.
             17 to "builtin-transit-lines-v1"
+        ) + listOf(
+            // The seas of Antarctica all on the Océan Austral map, no lens.
+            "amundsen-sea", "bellingshausen-sea", "ross-sea", "scotia-sea", "weddell-sea"
+        ).map { 18 to "seamap-$it" } + listOf(
+            // A thinner red line, on a map zoomed closer to Paris.
+            18 to "builtin-transit-lines-v1"
         )
         private const val BIRTHDAYS_LIST_ID = "builtin-birthdays-v1"
         private val birthdayFormat = DateTimeFormatter.ofPattern("d MMMM", Locale.FRENCH)
