@@ -179,7 +179,11 @@ sealed interface BodyBlock {
     data class Picture(val uri: String) : BodyBlock
     /** A Markdown table the laptop left as text, header row first. */
     data class Table(val rows: List<List<String>>) : BodyBlock
+    /** A post quoted as `> ` lines, with the `— author · count` line after it split into its two parts. */
+    data class Quote(val text: String, val author: String = "", val count: String = "") : BodyBlock
 }
+
+private val ATTRIBUTION = Regex("""^[—–]\s*(.+?)(?:\s+·\s+(.+))?$""")
 
 private val TABLE_MARK = Regex("""^\[table (\d+)]$""")
 private val TABLE_SEPARATOR = Regex("""^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$""")
@@ -187,8 +191,8 @@ private val TABLE_SEPARATOR = Regex("""^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|
 private fun tableCells(line: String): List<String> =
     line.trim().removePrefix("|").removeSuffix("|").split("|").map { it.replace("**", "").replace("`", "").trim() }
 
-/** The body cut into text, the drawn tables at their `[table N]` lines (any never placed at the end)
- *  and the Markdown tables left as text. */
+/** The body cut into text, the drawn tables at their `[table N]` lines (any never placed at the end),
+ *  the Markdown tables left as text and the quoted posts with their attribution. */
 fun bodyBlocks(body: String, tables: List<String>): List<BodyBlock> {
     val lines = body.lines()
     val blocks = mutableListOf<BodyBlock>()
@@ -213,6 +217,19 @@ fun bodyBlocks(body: String, tables: List<String>): List<BodyBlock> {
             while (end < lines.size && lines[end].trim().startsWith("|")) end++
             blocks += BodyBlock.Table(listOf(tableCells(line)) + (i + 2 until end).map { tableCells(lines[it]) })
             i = end
+        } else if (line.startsWith(">")) {
+            flush()
+            val quoted = mutableListOf<String>()
+            while (i < lines.size && lines[i].trim().startsWith(">")) quoted += lines[i++].trim().removePrefix(">").trim()
+            var next = i
+            while (next < lines.size && lines[next].isBlank()) next++
+            val attribution = lines.getOrNull(next)?.trim()?.let(ATTRIBUTION::matchEntire)
+            if (attribution != null) i = next + 1
+            blocks += BodyBlock.Quote(
+                quoted.joinToString("\n").trim('\n'),
+                attribution?.groupValues?.get(1).orEmpty(),
+                attribution?.groupValues?.get(2).orEmpty()
+            )
         } else {
             text += lines[i]
             i++

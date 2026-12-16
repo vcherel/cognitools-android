@@ -1,5 +1,6 @@
 # Builds the release APK, installs it on the connected phone and compiles it with its baseline
-# profile. Stops before building when no phone is connected. --no-build installs the last build.
+# profile. Stops before building when no phone is connected. --no-build installs the last build,
+# --build-only makes it without a phone.
 # The commit installed is written to build/deployed_commit, "dirty" when the tree had changes.
 # --clean builds HEAD in a temporary worktree, leaving another session's uncommitted edits off the phone.
 import shutil
@@ -53,7 +54,17 @@ def deploy_clean():
         shutil.rmtree(tree.parent, ignore_errors=True)
 
 
+def build():
+    commit = head_commit()
+    gradle("building 1/4", "assembleRelease")
+    BUILT.write_text(commit + "\n")
+
+
 def main():
+    if "--build-only" in sys.argv:
+        build()
+        print("built", flush=True)
+        return
     devices = [line for line in adb("devices").splitlines()[1:] if line.strip().endswith("device")]
     if not devices:
         sys.exit("no phone connected")
@@ -61,9 +72,7 @@ def main():
         deploy_clean()
         return
     if "--no-build" not in sys.argv:
-        commit = head_commit()
-        gradle("building 1/4", "assembleRelease")
-        BUILT.write_text(commit + "\n")
+        build()
     run("installing 2/4", "adb", "install", "-r", str(APK))
     DEPLOYED.parent.mkdir(exist_ok=True)
     DEPLOYED.write_text(BUILT.read_text() if BUILT.exists() else "unknown\n")

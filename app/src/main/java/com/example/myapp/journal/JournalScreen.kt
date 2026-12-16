@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -436,6 +437,48 @@ private fun BodyTable(rows: List<List<String>>) {
     }
 }
 
+/** A quoted post behind an accent bar, its author and like count on one line under it. */
+@Composable
+private fun BodyQuote(quote: BodyBlock.Quote) {
+    Row(Modifier.padding(end = 8.dp).height(IntrinsicSize.Min)) {
+        Box(
+            Modifier
+                .width(3.dp)
+                .fillMaxHeight()
+                .clip(RoundedCornerShape(2.dp))
+                .background(MaterialTheme.colorScheme.primary)
+        )
+        Column(Modifier.padding(start = 10.dp)) {
+            Text(remember(quote.text) { quote.text.formatInline() }, style = MaterialTheme.typography.bodyLarge)
+            if (quote.author.isNotBlank() || quote.count.isNotBlank()) {
+                Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        quote.author,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (quote.count.isNotBlank()) {
+                        Icon(
+                            Icons.Outlined.ThumbUp,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Text(
+                            quote.count,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(start = 4.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun JournalItemCard(
     item: JournalItem,
@@ -516,6 +559,7 @@ private fun JournalItemCard(
                             ContentScale.FillWidth
                         )
                         is BodyBlock.Table -> BodyTable(block.rows)
+                        is BodyBlock.Quote -> BodyQuote(block)
                     }
                 }
             }

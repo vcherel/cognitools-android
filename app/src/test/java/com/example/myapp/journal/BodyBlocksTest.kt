@@ -39,6 +39,26 @@ class BodyBlocksTest {
     }
 
     @Test
+    fun quotedPostsTakeTheirAttributionAndCount() {
+        val body = "Two replies.\n\n> First line\n> second line\n\n— akapadia4 · 412 points\n\n> Bare reply\n\n— bigmatty\n\n> No author\n\nEnd."
+        assertEquals(
+            listOf(
+                BodyBlock.Text("Two replies."),
+                BodyBlock.Quote("First line\nsecond line", "akapadia4", "412 points"),
+                BodyBlock.Quote("Bare reply", "bigmatty"),
+                BodyBlock.Quote("No author"),
+                BodyBlock.Text("End.")
+            ),
+            bodyBlocks(body, emptyList())
+        )
+    }
+
+    @Test
+    fun aDashLineWithoutAQuoteStaysText() {
+        assertEquals(listOf(BodyBlock.Text("— not an attribution")), bodyBlocks("— not an attribution", emptyList()))
+    }
+
+    @Test
     fun aMarkWithoutItsTableStaysText() {
         assertEquals(listOf(BodyBlock.Text("[table 2]")), bodyBlocks("[table 2]", emptyList()))
     }

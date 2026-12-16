@@ -3,7 +3,7 @@
 Personal Android app (Jetpack Compose), sideloaded on Valentin's phone.
 
 ## Workflow
-After implementing a change, check it compiles with `./gradlew compileReleaseKotlin` (no APK: R8 and packaging are the slow part, and `deploy.py` builds the release anyway) and end with a summary of what changed, without installing it: Valentin often batches several changes and deploys once, through /wrapup or an explicit ask. Never commit or push at that point either.
+After implementing a change, deploy it without asking: run `deploy.py` as the deploy method below says (full release build, install, compile), then end with a summary of what changed (Dec 2026: "do that by default now"). Without the phone, prepare it with `deploy.py --build-only` (the same release build, no phone needed), so the deploy once the phone is plugged in is `--no-build`, the install alone. Never commit or push at that point: that stays with /wrapup.
 
 Run `git push` with `run_in_background`: the pre-push hook runs the JVM unit tests through Gradle, and a push touching the mots fléchés generator (`PuzzleGenerator.kt`, `ClueDictionary.kt`, `Puzzle.kt`, its assets or its test) adds the 2 minute generator test, past the 120 s foreground timeout. To check a change before pushing, run `testReleaseUnitTest -PskipPuzzleTests`, as the hook does; run `PuzzleGeneratorTest` only when the generator itself changed.
 
@@ -25,7 +25,7 @@ A layout complaint starts with `adb exec-out screencap -p`, never with the code.
 JSON state is written with `org.json` by hand (or kotlinx `JsonElement` navigation, as in `deezer/`): the build has no kotlinx serialization compiler plugin, so `@Serializable` and `serializer()` do not compile.
 
 ## Deploy method
-At /wrapup, check `adb devices` first. With the phone plugged in, do everything: run `uv run --no-project src/deploy.py` in the background, which builds the release APK, installs it and compiles it (`--no-build` reuses the last build; `--clean` builds HEAD in a temporary worktree, for when another session's uncommitted edits sit in the tree, and is a cold build, so slower). Without the phone, build no APK: `./gradlew compileReleaseKotlin` plus the pre-push tests are enough, and the deploy waits for the next wrapup with the phone. The script runs these steps:
+At /wrapup, check `adb devices` first. With the phone plugged in, do everything: run `uv run --no-project src/deploy.py` in the background, which builds the release APK, installs it and compiles it (`--no-build` reuses the last build, `--build-only` makes one without the phone; `--clean` builds HEAD in a temporary worktree, for when another session's uncommitted edits sit in the tree, and is a cold build, so slower). Without the phone, run `deploy.py --build-only` plus the pre-push tests, and the install waits for the phone (`--no-build`). The script runs these steps:
 
 ```
 ./gradlew assembleRelease
@@ -186,9 +186,9 @@ Root package (shared/misc):
 - `TrimScreen.kt`: video trim editor
 
 `journal/` (the daily newsletter written on the laptop by `~/Documents/Code/daily-journal`, read and rated here):
-- `JournalModels.kt`: the issue and feedback shapes and their org.json (de)serialization, mirroring that repo's `issue.py`, and `bodyBlocks`, an item's body cut into text, the tables the laptop drew (placed by `[table N]` lines) and Markdown tables left as text. Pure, covered by a JVM unit test
+- `JournalModels.kt`: the issue and feedback shapes and their org.json (de)serialization, mirroring that repo's `issue.py`, and `bodyBlocks`, an item's body cut into text, the tables the laptop drew (placed by `[table N]` lines), Markdown tables left as text and the Tendances & shitposts posts quoted as `> ` lines with their `— author · count` line. Pure, covered by a JVM unit test
 - `JournalRepository.kt`: the singleton; issues fetched from the mailbox's Journal folder into `filesDir/journal` only on refresh (14 kept, as on the mailbox; one already on the phone is fetched again when its mail is newer, as when the laptop adds check results), the read marks behind the menu tile's amber unread fill, where each issue was left (scroll only, cards reopen collapsed) and which issue to reopen, the ratings, notes, idea answers and comments, opened sources and items added to the Todo list per issue, sent back as `feedback_<date>.json` a few seconds after the last change (pending dates survive a killed process)
-- `JournalScreen.kt`: one scroll of the day's issue, collapsed cards (tap for the full text, an item's picture as a thumbnail that is shown whole when expanded, its picture or diagram then tapped open whole with pinch zoom, the body's tables as pictures or a sideways scrolling grid), thumbs, note dialog, the add to Todo list button (asks Todo list or Week-end), sources opened in the news article screen, the arrows to older issues, the mark as read check, the header's News button (the news tool has no menu tile of its own)
+- `JournalScreen.kt`: one scroll of the day's issue, collapsed cards (tap for the full text, an item's picture as a thumbnail that is shown whole when expanded, its picture or diagram then tapped open whole with pinch zoom, the body's tables as pictures or a sideways scrolling grid, quoted posts behind an accent bar with their author and like count on one line), thumbs, note dialog, the add to Todo list button (asks Todo list or Week-end), sources opened in the news article screen, the arrows to older issues, the mark as read check, the header's News button (the news tool has no menu tile of its own)
 
 `mail/` (the Yahoo inbox, read and delete only, fetched only when the screen opens or on refresh; no background work; plus the backup upload and the journal files):
 - `MailSettings.kt`: DataStore for the Yahoo address and its app password
