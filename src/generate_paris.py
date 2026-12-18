@@ -240,7 +240,7 @@ def render_place(key, data):
         outline(draw, ext, view.px(ext), PARIS_EDGE, 10)
     paste_water(img, view, data)
     img = img.resize((view.w, view.h), Image.LANCZOS)
-    city_dot(img, view, data["place"][key][1], 9)
+    city_dot(img, view, data["place"][key][1], 4.5)
     return img
 
 

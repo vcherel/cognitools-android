@@ -1,0 +1,913 @@
+{
+ "version": 1,
+ "lists": [
+  {
+   "id": "builtin-satellite-cities-v1",
+   "name": "Villes (satellite)",
+   "order": 24,
+   "fixedSide": true
+  }
+ ],
+ "cards": [
+  {
+   "id": "satcity-abou-dabi",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Abou Dabi",
+   "image": "asset:maps/sat-abou-dabi.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-alger",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Alger",
+   "image": "asset:maps/sat-alger.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-amsterdam",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Amsterdam",
+   "image": "asset:maps/sat-amsterdam.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-athenes",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Athènes",
+   "image": "asset:maps/sat-athenes.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-auckland",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Auckland",
+   "image": "asset:maps/sat-auckland.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-bangkok",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Bangkok",
+   "image": "asset:maps/sat-bangkok.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-barcelone",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Barcelone",
+   "image": "asset:maps/sat-barcelone.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-berlin",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Berlin",
+   "image": "asset:maps/sat-berlin.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-bogota",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Bogotá",
+   "image": "asset:maps/sat-bogota.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-bombay",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Bombay",
+   "image": "asset:maps/sat-bombay.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-boston",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Boston",
+   "image": "asset:maps/sat-boston.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-brasilia",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Brasilia",
+   "image": "asset:maps/sat-brasilia.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-bruxelles",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Bruxelles",
+   "image": "asset:maps/sat-bruxelles.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-budapest",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Budapest",
+   "image": "asset:maps/sat-budapest.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-buenos-aires",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Buenos Aires",
+   "image": "asset:maps/sat-buenos-aires.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-calcutta",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Calcutta",
+   "image": "asset:maps/sat-calcutta.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-cancun",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Cancún",
+   "image": "asset:maps/sat-cancun.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-casablanca",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Casablanca",
+   "image": "asset:maps/sat-casablanca.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-chicago",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Chicago",
+   "image": "asset:maps/sat-chicago.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-copenhague",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Copenhague",
+   "image": "asset:maps/sat-copenhague.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-doha",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Doha",
+   "image": "asset:maps/sat-doha.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-dubai",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Dubaï",
+   "image": "asset:maps/sat-dubai.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-dublin",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Dublin",
+   "image": "asset:maps/sat-dublin.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-dubrovnik",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Dubrovnik",
+   "image": "asset:maps/sat-dubrovnik.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-florence",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Florence",
+   "image": "asset:maps/sat-florence.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-geneve",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Genève",
+   "image": "asset:maps/sat-geneve.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-hanoi",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Hanoï",
+   "image": "asset:maps/sat-hanoi.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-helsinki",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Helsinki",
+   "image": "asset:maps/sat-helsinki.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-hong-kong",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Hong Kong",
+   "image": "asset:maps/sat-hong-kong.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-houston",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Houston",
+   "image": "asset:maps/sat-houston.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-ho-chi-minh",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Hô Chi Minh-Ville",
+   "image": "asset:maps/sat-ho-chi-minh.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-istanbul",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Istanbul",
+   "image": "asset:maps/sat-istanbul.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-jakarta",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Jakarta",
+   "image": "asset:maps/sat-jakarta.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-johannesbourg",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Johannesbourg",
+   "image": "asset:maps/sat-johannesbourg.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-jerusalem",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Jérusalem",
+   "image": "asset:maps/sat-jerusalem.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-kiev",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Kiev",
+   "image": "asset:maps/sat-kiev.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-kuala-lumpur",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Kuala Lumpur",
+   "image": "asset:maps/sat-kuala-lumpur.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-kyoto",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Kyoto",
+   "image": "asset:maps/sat-kyoto.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-la-havane",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "La Havane",
+   "image": "asset:maps/sat-la-havane.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-la-mecque",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "La Mecque",
+   "image": "asset:maps/sat-la-mecque.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-nouvelle-orleans",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "La Nouvelle-Orléans",
+   "image": "asset:maps/sat-nouvelle-orleans.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-lagos",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Lagos",
+   "image": "asset:maps/sat-lagos.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-las-vegas",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Las Vegas",
+   "image": "asset:maps/sat-las-vegas.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-le-caire",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Le Caire",
+   "image": "asset:maps/sat-le-caire.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-le-cap",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Le Cap",
+   "image": "asset:maps/sat-le-cap.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-lima",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Lima",
+   "image": "asset:maps/sat-lima.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-lisbonne",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Lisbonne",
+   "image": "asset:maps/sat-lisbonne.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-londres",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Londres",
+   "image": "asset:maps/sat-londres.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-los-angeles",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Los Angeles",
+   "image": "asset:maps/sat-los-angeles.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-madrid",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Madrid",
+   "image": "asset:maps/sat-madrid.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-manille",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Manille",
+   "image": "asset:maps/sat-manille.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-marrakech",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Marrakech",
+   "image": "asset:maps/sat-marrakech.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-marseille",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Marseille",
+   "image": "asset:maps/sat-marseille.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-melbourne",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Melbourne",
+   "image": "asset:maps/sat-melbourne.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-mexico",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Mexico",
+   "image": "asset:maps/sat-mexico.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-miami",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Miami",
+   "image": "asset:maps/sat-miami.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-milan",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Milan",
+   "image": "asset:maps/sat-milan.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-monaco",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Monaco",
+   "image": "asset:maps/sat-monaco.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-montreal",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Montréal",
+   "image": "asset:maps/sat-montreal.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-moscou",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Moscou",
+   "image": "asset:maps/sat-moscou.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-munich",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Munich",
+   "image": "asset:maps/sat-munich.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-nairobi",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Nairobi",
+   "image": "asset:maps/sat-nairobi.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-naples",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Naples",
+   "image": "asset:maps/sat-naples.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-new-delhi",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "New Delhi",
+   "image": "asset:maps/sat-new-delhi.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-new-york",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "New York",
+   "image": "asset:maps/sat-new-york.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-osaka",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Osaka",
+   "image": "asset:maps/sat-osaka.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-oslo",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Oslo",
+   "image": "asset:maps/sat-oslo.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-panama",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Panama City",
+   "image": "asset:maps/sat-panama.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-paris",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Paris",
+   "image": "asset:maps/sat-paris.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-philadelphie",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Philadelphie",
+   "image": "asset:maps/sat-philadelphie.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-prague",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Prague",
+   "image": "asset:maps/sat-prague.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-pekin",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Pékin",
+   "image": "asset:maps/sat-pekin.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-reykjavik",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Reykjavik",
+   "image": "asset:maps/sat-reykjavik.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-rio",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Rio de Janeiro",
+   "image": "asset:maps/sat-rio.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-rome",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Rome",
+   "image": "asset:maps/sat-rome.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-saint-petersbourg",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Saint-Pétersbourg",
+   "image": "asset:maps/sat-saint-petersbourg.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-san-francisco",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "San Francisco",
+   "image": "asset:maps/sat-san-francisco.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-santiago",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Santiago",
+   "image": "asset:maps/sat-santiago.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-seattle",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Seattle",
+   "image": "asset:maps/sat-seattle.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-shanghai",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Shanghai",
+   "image": "asset:maps/sat-shanghai.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-shenzhen",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Shenzhen",
+   "image": "asset:maps/sat-shenzhen.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-singapour",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Singapour",
+   "image": "asset:maps/sat-singapour.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-stockholm",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Stockholm",
+   "image": "asset:maps/sat-stockholm.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-sydney",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Sydney",
+   "image": "asset:maps/sat-sydney.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-sao-paulo",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "São Paulo",
+   "image": "asset:maps/sat-sao-paulo.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-seoul",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Séoul",
+   "image": "asset:maps/sat-seoul.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-seville",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Séville",
+   "image": "asset:maps/sat-seville.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-taipei",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Taipei",
+   "image": "asset:maps/sat-taipei.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-tel-aviv",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Tel Aviv",
+   "image": "asset:maps/sat-tel-aviv.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-tokyo",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Tokyo",
+   "image": "asset:maps/sat-tokyo.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-toronto",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Toronto",
+   "image": "asset:maps/sat-toronto.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-tunis",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Tunis",
+   "image": "asset:maps/sat-tunis.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-teheran",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Téhéran",
+   "image": "asset:maps/sat-teheran.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-vancouver",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Vancouver",
+   "image": "asset:maps/sat-vancouver.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-varsovie",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Varsovie",
+   "image": "asset:maps/sat-varsovie.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-venise",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Venise",
+   "image": "asset:maps/sat-venise.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-vienne",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Vienne",
+   "image": "asset:maps/sat-vienne.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-washington",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Washington D.C.",
+   "image": "asset:maps/sat-washington.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-zurich",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Zurich",
+   "image": "asset:maps/sat-zurich.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "satcity-edimbourg",
+   "listId": "builtin-satellite-cities-v1",
+   "name": "",
+   "definition": "Édimbourg",
+   "image": "asset:maps/sat-edimbourg.webp",
+   "lastReview": 0,
+   "randomSide": false
+  }
+ ]
+}

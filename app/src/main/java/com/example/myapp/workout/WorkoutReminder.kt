@@ -187,7 +187,7 @@ object WorkoutReminder {
             )
         )
         val open = PendingIntent.getActivity(
-            context, 0,
+            context, NOTIFICATION_ID,
             Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_OPEN_ROUTE, "workout?pickDay=true"),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )

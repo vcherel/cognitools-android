@@ -86,7 +86,7 @@ class PodcastDownloadService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val openIntent = PendingIntent.getActivity(
-            this, 0,
+            this, NOTIFICATION_ID,
             Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_OPEN_ROUTE, "deezer"),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )

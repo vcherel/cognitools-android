@@ -91,8 +91,9 @@ TINY_PX = 16
 PARIS_INSET_PX = 22
 # The radius of the dot on an island too small to draw, kept near the island's true size.
 SPECK = 2.5
-CITY_DOT = 8
-LENS_CITY_DOT = 7
+CITY_DOT = 4.5
+LENS_CITY_DOT = 4
+PARIS_INSET_CITY_DOT = 4
 # The span of the lens around a world city, wide enough to hold a coast or a river bend.
 CITY_LENS_KM = 700
 # The rivers drawn in it, Natural Earth's scalerank up to this.
@@ -491,7 +492,7 @@ def city_dot(img, view, lonlat, radius=CITY_DOT):
     """A red dot on the city at (lon, lat)."""
     ((x, y),) = view.km_to_px(view.proj.forward(np.array([lonlat]))) / SUPERSAMPLE
     ImageDraw.Draw(img).ellipse(
-        (x - radius, y - radius, x + radius, y + radius), fill=TARGET, outline=TARGET_EDGE, width=3
+        (x - radius, y - radius, x + radius, y + radius), fill=TARGET, outline=TARGET_EDGE, width=1
     )
 
 
@@ -689,7 +690,7 @@ def paris_inset(img, view, target, metro, data, point=None):
         (zoom.w, zoom.h), Image.LANCZOS
     )
     if point is not None:
-        city_dot(inset, zoom, point, 6)
+        city_dot(inset, zoom, point, PARIS_INSET_CITY_DOT)
     half = zoom.w * zoom.s / 2
     (ax, ay), (bx, by) = (
         view.km_to_px(np.array([[paris[0] - half, paris[1] + half], [paris[0] + half, paris[1] - half]]))

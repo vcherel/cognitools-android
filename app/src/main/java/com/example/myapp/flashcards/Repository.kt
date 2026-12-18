@@ -389,7 +389,8 @@ class FlashcardRepository(private val context: Context) {
             15 to "seed_paris_places.json",
             15 to "seed_autoroute_maps.json",
             15 to "seed_dept_regions.json",
-            16 to "seed_element_numbers.json"
+            16 to "seed_element_numbers.json",
+            17 to "seed_satellite_cities.json"
         )
         // Where a builtin list shipped after the first sort lands in the dragged order: next to this
         // list, after it when true. Seeded in SEEDS order, so an anchor shipped alongside comes first.
@@ -399,7 +400,8 @@ class FlashcardRepository(private val context: Context) {
             "builtin-paris-places-v1" to ("builtin-capital-maps-v1" to true),
             "builtin-autoroute-maps-v1" to ("builtin-elements-v1" to false),
             "builtin-dept-regions-v1" to ("builtin-autoroute-maps-v1" to true),
-            "builtin-element-numbers-v1" to ("builtin-elements-v1" to true)
+            "builtin-element-numbers-v1" to ("builtin-elements-v1" to true),
+            "builtin-satellite-cities-v1" to ("builtin-capital-maps-v1" to true)
         )
         private val hidePersonalKey = booleanPreferencesKey("hide_personal")
         // Set once the lists were sorted into DEFAULT_PRIORITY; from then on the dragged order rules.
@@ -422,6 +424,7 @@ class FlashcardRepository(private val context: Context) {
             "builtin-state-maps-v1",
             "builtin-state-capitals-v1",
             "builtin-capital-maps-v1",
+            "builtin-satellite-cities-v1",
             "builtin-paris-places-v1",
             "builtin-state-flags-v1",
             "builtin-autoroute-maps-v1",
@@ -584,7 +587,10 @@ class FlashcardRepository(private val context: Context) {
         ) + listOf(
             // The elements split in two: the symbol here, the atomic number in a list of its own.
             19 to "builtin-elements-v1"
-        )
+        ) + listOf(
+            // Smaller city dots, so cities close to each other read apart.
+            "builtin-capital-maps-v1", "builtin-prefecture-maps-v1", "builtin-paris-places-v1"
+        ).map { 20 to it }
         private const val BIRTHDAYS_LIST_ID = "builtin-birthdays-v1"
         private val birthdayFormat = DateTimeFormatter.ofPattern("d MMMM", Locale.FRENCH)
         private val builtinListIds = DEFAULT_PRIORITY + BIRTHDAYS_LIST_ID

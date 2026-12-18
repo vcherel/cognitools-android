@@ -123,6 +123,14 @@ uv run --only-group maps src/generate_seas.py
 
 `--list` prints every card, `--sheet atlantique north-sea` renders those into `mockups/seas_sheet.png`.
 
+The Villes (satellite) list, 100 famous cities seen from above, all 15 km wide, from EOX's Sentinel 2 cloudless mosaic (tiles cached in `data/maps/satellite/`):
+
+```bash
+uv run --only-group maps src/generate_satellite.py
+```
+
+`--list` prints every card, `--sheet paris new-york` renders those into `mockups/satellite_sheet.png`, `--write <keys>` writes only their pictures.
+
 The Autoroutes (carte) and Fleuves et rivières (carte) lists, each autoroute or river in red on France, from OpenStreetMap through Overpass, plus the Départements (région) text list:
 
 ```bash

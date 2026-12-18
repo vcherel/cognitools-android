@@ -203,7 +203,7 @@ class DeezerPlaybackService : MediaSessionService() {
         val intent = Intent(this, MainActivity::class.java)
             .putExtra(MainActivity.EXTRA_OPEN_ROUTE, MainActivity.ROUTE_DEEZER_NOW_PLAYING)
         return PendingIntent.getActivity(
-            this, 0, intent,
+            this, NOTIFICATION_ID, intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
     }
