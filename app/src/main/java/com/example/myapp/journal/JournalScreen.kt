@@ -338,7 +338,10 @@ fun JournalScreen(onBack: () -> Unit, onOpenArticle: (String) -> Unit, onOpenNew
                     height = 56.dp,
                     secondary = isRead,
                     modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp),
-                    onClick = { repo.toggleRead(issue.date) }
+                    onClick = {
+                        repo.toggleRead(issue.date)
+                        if (!isRead) scope.launch { listState.scrollToItem(0) }
+                    }
                 )
             }
         }

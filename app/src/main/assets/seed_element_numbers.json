@@ -1,0 +1,957 @@
+{
+ "version": 1,
+ "lists": [
+  {
+   "id": "builtin-element-numbers-v1",
+   "name": "Éléments chimiques (numéro)",
+   "order": 17,
+   "fixedSide": false
+  }
+ ],
+ "cards": [
+  {
+   "id": "elementnum-001",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Hydrogène",
+   "definition": "1",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-002",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Hélium",
+   "definition": "2",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-003",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Lithium",
+   "definition": "3",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-004",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Béryllium",
+   "definition": "4",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-005",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Bore",
+   "definition": "5",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-006",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Carbone",
+   "definition": "6",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-007",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Azote",
+   "definition": "7",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-008",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Oxygène",
+   "definition": "8",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-009",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Fluor",
+   "definition": "9",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-010",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Néon",
+   "definition": "10",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-011",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Sodium",
+   "definition": "11",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-012",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Magnésium",
+   "definition": "12",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-013",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Aluminium",
+   "definition": "13",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-014",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Silicium",
+   "definition": "14",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-015",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Phosphore",
+   "definition": "15",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-016",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Soufre",
+   "definition": "16",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-017",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Chlore",
+   "definition": "17",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-018",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Argon",
+   "definition": "18",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-019",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Potassium",
+   "definition": "19",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-020",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Calcium",
+   "definition": "20",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-021",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Scandium",
+   "definition": "21",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-022",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Titane",
+   "definition": "22",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-023",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Vanadium",
+   "definition": "23",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-024",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Chrome",
+   "definition": "24",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-025",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Manganèse",
+   "definition": "25",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-026",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Fer",
+   "definition": "26",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-027",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Cobalt",
+   "definition": "27",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-028",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Nickel",
+   "definition": "28",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-029",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Cuivre",
+   "definition": "29",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-030",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Zinc",
+   "definition": "30",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-031",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Gallium",
+   "definition": "31",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-032",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Germanium",
+   "definition": "32",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-033",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Arsenic",
+   "definition": "33",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-034",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Sélénium",
+   "definition": "34",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-035",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Brome",
+   "definition": "35",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-036",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Krypton",
+   "definition": "36",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-037",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Rubidium",
+   "definition": "37",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-038",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Strontium",
+   "definition": "38",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-039",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Yttrium",
+   "definition": "39",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-040",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Zirconium",
+   "definition": "40",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-041",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Niobium",
+   "definition": "41",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-042",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Molybdène",
+   "definition": "42",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-043",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Technétium",
+   "definition": "43",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-044",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Ruthénium",
+   "definition": "44",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-045",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Rhodium",
+   "definition": "45",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-046",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Palladium",
+   "definition": "46",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-047",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Argent",
+   "definition": "47",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-048",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Cadmium",
+   "definition": "48",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-049",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Indium",
+   "definition": "49",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-050",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Étain",
+   "definition": "50",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-051",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Antimoine",
+   "definition": "51",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-052",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Tellure",
+   "definition": "52",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-053",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Iode",
+   "definition": "53",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-054",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Xénon",
+   "definition": "54",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-055",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Césium",
+   "definition": "55",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-056",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Baryum",
+   "definition": "56",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-057",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Lanthane",
+   "definition": "57",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-058",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Cérium",
+   "definition": "58",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-059",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Praséodyme",
+   "definition": "59",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-060",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Néodyme",
+   "definition": "60",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-061",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Prométhium",
+   "definition": "61",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-062",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Samarium",
+   "definition": "62",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-063",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Europium",
+   "definition": "63",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-064",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Gadolinium",
+   "definition": "64",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-065",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Terbium",
+   "definition": "65",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-066",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Dysprosium",
+   "definition": "66",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-067",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Holmium",
+   "definition": "67",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-068",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Erbium",
+   "definition": "68",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-069",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Thulium",
+   "definition": "69",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-070",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Ytterbium",
+   "definition": "70",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-071",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Lutécium",
+   "definition": "71",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-072",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Hafnium",
+   "definition": "72",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-073",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Tantale",
+   "definition": "73",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-074",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Tungstène",
+   "definition": "74",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-075",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Rhénium",
+   "definition": "75",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-076",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Osmium",
+   "definition": "76",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-077",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Iridium",
+   "definition": "77",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-078",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Platine",
+   "definition": "78",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-079",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Or",
+   "definition": "79",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-080",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Mercure",
+   "definition": "80",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-081",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Thallium",
+   "definition": "81",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-082",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Plomb",
+   "definition": "82",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-083",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Bismuth",
+   "definition": "83",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-084",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Polonium",
+   "definition": "84",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-085",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Astate",
+   "definition": "85",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-086",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Radon",
+   "definition": "86",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-087",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Francium",
+   "definition": "87",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-088",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Radium",
+   "definition": "88",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-089",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Actinium",
+   "definition": "89",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-090",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Thorium",
+   "definition": "90",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-091",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Protactinium",
+   "definition": "91",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-092",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Uranium",
+   "definition": "92",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-093",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Neptunium",
+   "definition": "93",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-094",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Plutonium",
+   "definition": "94",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-095",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Américium",
+   "definition": "95",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-096",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Curium",
+   "definition": "96",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-097",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Berkélium",
+   "definition": "97",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-098",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Californium",
+   "definition": "98",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-099",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Einsteinium",
+   "definition": "99",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-100",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Fermium",
+   "definition": "100",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-101",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Mendélévium",
+   "definition": "101",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-102",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Nobélium",
+   "definition": "102",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-103",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Lawrencium",
+   "definition": "103",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-104",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Rutherfordium",
+   "definition": "104",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-105",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Dubnium",
+   "definition": "105",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-106",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Seaborgium",
+   "definition": "106",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-107",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Bohrium",
+   "definition": "107",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-108",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Hassium",
+   "definition": "108",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-109",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Meitnérium",
+   "definition": "109",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-110",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Darmstadtium",
+   "definition": "110",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-111",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Roentgenium",
+   "definition": "111",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-112",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Copernicium",
+   "definition": "112",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-113",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Nihonium",
+   "definition": "113",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-114",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Flérovium",
+   "definition": "114",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-115",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Moscovium",
+   "definition": "115",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-116",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Livermorium",
+   "definition": "116",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-117",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Tennesse",
+   "definition": "117",
+   "lastReview": 0,
+   "randomSide": true
+  },
+  {
+   "id": "elementnum-118",
+   "listId": "builtin-element-numbers-v1",
+   "name": "Oganesson",
+   "definition": "118",
+   "lastReview": 0,
+   "randomSide": true
+  }
+ ]
+}

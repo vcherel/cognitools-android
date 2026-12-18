@@ -3,7 +3,7 @@
  "lists": [
   {
    "id": "builtin-elements-v1",
-   "name": "Éléments chimiques",
+   "name": "Éléments chimiques (symbole)",
    "order": 16,
    "fixedSide": false
   }
@@ -13,7 +13,7 @@
    "id": "element-001",
    "listId": "builtin-elements-v1",
    "name": "Hydrogène",
-   "definition": "H (1)",
+   "definition": "H",
    "lastReview": 0,
    "randomSide": true
   },
@@ -21,7 +21,7 @@
    "id": "element-002",
    "listId": "builtin-elements-v1",
    "name": "Hélium",
-   "definition": "He (2)",
+   "definition": "He",
    "lastReview": 0,
    "randomSide": true
   },
@@ -29,7 +29,7 @@
    "id": "element-003",
    "listId": "builtin-elements-v1",
    "name": "Lithium",
-   "definition": "Li (3)",
+   "definition": "Li",
    "lastReview": 0,
    "randomSide": true
   },
@@ -37,7 +37,7 @@
    "id": "element-004",
    "listId": "builtin-elements-v1",
    "name": "Béryllium",
-   "definition": "Be (4)",
+   "definition": "Be",
    "lastReview": 0,
    "randomSide": true
   },
@@ -45,7 +45,7 @@
    "id": "element-005",
    "listId": "builtin-elements-v1",
    "name": "Bore",
-   "definition": "B (5)",
+   "definition": "B",
    "lastReview": 0,
    "randomSide": true
   },
@@ -53,7 +53,7 @@
    "id": "element-006",
    "listId": "builtin-elements-v1",
    "name": "Carbone",
-   "definition": "C (6)",
+   "definition": "C",
    "lastReview": 0,
    "randomSide": true
   },
@@ -61,7 +61,7 @@
    "id": "element-007",
    "listId": "builtin-elements-v1",
    "name": "Azote",
-   "definition": "N (7)",
+   "definition": "N",
    "lastReview": 0,
    "randomSide": true
   },
@@ -69,7 +69,7 @@
    "id": "element-008",
    "listId": "builtin-elements-v1",
    "name": "Oxygène",
-   "definition": "O (8)",
+   "definition": "O",
    "lastReview": 0,
    "randomSide": true
   },
@@ -77,7 +77,7 @@
    "id": "element-009",
    "listId": "builtin-elements-v1",
    "name": "Fluor",
-   "definition": "F (9)",
+   "definition": "F",
    "lastReview": 0,
    "randomSide": true
   },
@@ -85,7 +85,7 @@
    "id": "element-010",
    "listId": "builtin-elements-v1",
    "name": "Néon",
-   "definition": "Ne (10)",
+   "definition": "Ne",
    "lastReview": 0,
    "randomSide": true
   },
@@ -93,7 +93,7 @@
    "id": "element-011",
    "listId": "builtin-elements-v1",
    "name": "Sodium",
-   "definition": "Na (11)",
+   "definition": "Na",
    "lastReview": 0,
    "randomSide": true
   },
@@ -101,7 +101,7 @@
    "id": "element-012",
    "listId": "builtin-elements-v1",
    "name": "Magnésium",
-   "definition": "Mg (12)",
+   "definition": "Mg",
    "lastReview": 0,
    "randomSide": true
   },
@@ -109,7 +109,7 @@
    "id": "element-013",
    "listId": "builtin-elements-v1",
    "name": "Aluminium",
-   "definition": "Al (13)",
+   "definition": "Al",
    "lastReview": 0,
    "randomSide": true
   },
@@ -117,7 +117,7 @@
    "id": "element-014",
    "listId": "builtin-elements-v1",
    "name": "Silicium",
-   "definition": "Si (14)",
+   "definition": "Si",
    "lastReview": 0,
    "randomSide": true
   },
@@ -125,7 +125,7 @@
    "id": "element-015",
    "listId": "builtin-elements-v1",
    "name": "Phosphore",
-   "definition": "P (15)",
+   "definition": "P",
    "lastReview": 0,
    "randomSide": true
   },
@@ -133,7 +133,7 @@
    "id": "element-016",
    "listId": "builtin-elements-v1",
    "name": "Soufre",
-   "definition": "S (16)",
+   "definition": "S",
    "lastReview": 0,
    "randomSide": true
   },
@@ -141,7 +141,7 @@
    "id": "element-017",
    "listId": "builtin-elements-v1",
    "name": "Chlore",
-   "definition": "Cl (17)",
+   "definition": "Cl",
    "lastReview": 0,
    "randomSide": true
   },
@@ -149,7 +149,7 @@
    "id": "element-018",
    "listId": "builtin-elements-v1",
    "name": "Argon",
-   "definition": "Ar (18)",
+   "definition": "Ar",
    "lastReview": 0,
    "randomSide": true
   },
@@ -157,7 +157,7 @@
    "id": "element-019",
    "listId": "builtin-elements-v1",
    "name": "Potassium",
-   "definition": "K (19)",
+   "definition": "K",
    "lastReview": 0,
    "randomSide": true
   },
@@ -165,7 +165,7 @@
    "id": "element-020",
    "listId": "builtin-elements-v1",
    "name": "Calcium",
-   "definition": "Ca (20)",
+   "definition": "Ca",
    "lastReview": 0,
    "randomSide": true
   },
@@ -173,7 +173,7 @@
    "id": "element-021",
    "listId": "builtin-elements-v1",
    "name": "Scandium",
-   "definition": "Sc (21)",
+   "definition": "Sc",
    "lastReview": 0,
    "randomSide": true
   },
@@ -181,7 +181,7 @@
    "id": "element-022",
    "listId": "builtin-elements-v1",
    "name": "Titane",
-   "definition": "Ti (22)",
+   "definition": "Ti",
    "lastReview": 0,
    "randomSide": true
   },
@@ -189,7 +189,7 @@
    "id": "element-023",
    "listId": "builtin-elements-v1",
    "name": "Vanadium",
-   "definition": "V (23)",
+   "definition": "V",
    "lastReview": 0,
    "randomSide": true
   },
@@ -197,7 +197,7 @@
    "id": "element-024",
    "listId": "builtin-elements-v1",
    "name": "Chrome",
-   "definition": "Cr (24)",
+   "definition": "Cr",
    "lastReview": 0,
    "randomSide": true
   },
@@ -205,7 +205,7 @@
    "id": "element-025",
    "listId": "builtin-elements-v1",
    "name": "Manganèse",
-   "definition": "Mn (25)",
+   "definition": "Mn",
    "lastReview": 0,
    "randomSide": true
   },
@@ -213,7 +213,7 @@
    "id": "element-026",
    "listId": "builtin-elements-v1",
    "name": "Fer",
-   "definition": "Fe (26)",
+   "definition": "Fe",
    "lastReview": 0,
    "randomSide": true
   },
@@ -221,7 +221,7 @@
    "id": "element-027",
    "listId": "builtin-elements-v1",
    "name": "Cobalt",
-   "definition": "Co (27)",
+   "definition": "Co",
    "lastReview": 0,
    "randomSide": true
   },
@@ -229,7 +229,7 @@
    "id": "element-028",
    "listId": "builtin-elements-v1",
    "name": "Nickel",
-   "definition": "Ni (28)",
+   "definition": "Ni",
    "lastReview": 0,
    "randomSide": true
   },
@@ -237,7 +237,7 @@
    "id": "element-029",
    "listId": "builtin-elements-v1",
    "name": "Cuivre",
-   "definition": "Cu (29)",
+   "definition": "Cu",
    "lastReview": 0,
    "randomSide": true
   },
@@ -245,7 +245,7 @@
    "id": "element-030",
    "listId": "builtin-elements-v1",
    "name": "Zinc",
-   "definition": "Zn (30)",
+   "definition": "Zn",
    "lastReview": 0,
    "randomSide": true
   },
@@ -253,7 +253,7 @@
    "id": "element-031",
    "listId": "builtin-elements-v1",
    "name": "Gallium",
-   "definition": "Ga (31)",
+   "definition": "Ga",
    "lastReview": 0,
    "randomSide": true
   },
@@ -261,7 +261,7 @@
    "id": "element-032",
    "listId": "builtin-elements-v1",
    "name": "Germanium",
-   "definition": "Ge (32)",
+   "definition": "Ge",
    "lastReview": 0,
    "randomSide": true
   },
@@ -269,7 +269,7 @@
    "id": "element-033",
    "listId": "builtin-elements-v1",
    "name": "Arsenic",
-   "definition": "As (33)",
+   "definition": "As",
    "lastReview": 0,
    "randomSide": true
   },
@@ -277,7 +277,7 @@
    "id": "element-034",
    "listId": "builtin-elements-v1",
    "name": "Sélénium",
-   "definition": "Se (34)",
+   "definition": "Se",
    "lastReview": 0,
    "randomSide": true
   },
@@ -285,7 +285,7 @@
    "id": "element-035",
    "listId": "builtin-elements-v1",
    "name": "Brome",
-   "definition": "Br (35)",
+   "definition": "Br",
    "lastReview": 0,
    "randomSide": true
   },
@@ -293,7 +293,7 @@
    "id": "element-036",
    "listId": "builtin-elements-v1",
    "name": "Krypton",
-   "definition": "Kr (36)",
+   "definition": "Kr",
    "lastReview": 0,
    "randomSide": true
   },
@@ -301,7 +301,7 @@
    "id": "element-037",
    "listId": "builtin-elements-v1",
    "name": "Rubidium",
-   "definition": "Rb (37)",
+   "definition": "Rb",
    "lastReview": 0,
    "randomSide": true
   },
@@ -309,7 +309,7 @@
    "id": "element-038",
    "listId": "builtin-elements-v1",
    "name": "Strontium",
-   "definition": "Sr (38)",
+   "definition": "Sr",
    "lastReview": 0,
    "randomSide": true
   },
@@ -317,7 +317,7 @@
    "id": "element-039",
    "listId": "builtin-elements-v1",
    "name": "Yttrium",
-   "definition": "Y (39)",
+   "definition": "Y",
    "lastReview": 0,
    "randomSide": true
   },
@@ -325,7 +325,7 @@
    "id": "element-040",
    "listId": "builtin-elements-v1",
    "name": "Zirconium",
-   "definition": "Zr (40)",
+   "definition": "Zr",
    "lastReview": 0,
    "randomSide": true
   },
@@ -333,7 +333,7 @@
    "id": "element-041",
    "listId": "builtin-elements-v1",
    "name": "Niobium",
-   "definition": "Nb (41)",
+   "definition": "Nb",
    "lastReview": 0,
    "randomSide": true
   },
@@ -341,7 +341,7 @@
    "id": "element-042",
    "listId": "builtin-elements-v1",
    "name": "Molybdène",
-   "definition": "Mo (42)",
+   "definition": "Mo",
    "lastReview": 0,
    "randomSide": true
   },
@@ -349,7 +349,7 @@
    "id": "element-043",
    "listId": "builtin-elements-v1",
    "name": "Technétium",
-   "definition": "Tc (43)",
+   "definition": "Tc",
    "lastReview": 0,
    "randomSide": true
   },
@@ -357,7 +357,7 @@
    "id": "element-044",
    "listId": "builtin-elements-v1",
    "name": "Ruthénium",
-   "definition": "Ru (44)",
+   "definition": "Ru",
    "lastReview": 0,
    "randomSide": true
   },
@@ -365,7 +365,7 @@
    "id": "element-045",
    "listId": "builtin-elements-v1",
    "name": "Rhodium",
-   "definition": "Rh (45)",
+   "definition": "Rh",
    "lastReview": 0,
    "randomSide": true
   },
@@ -373,7 +373,7 @@
    "id": "element-046",
    "listId": "builtin-elements-v1",
    "name": "Palladium",
-   "definition": "Pd (46)",
+   "definition": "Pd",
    "lastReview": 0,
    "randomSide": true
   },
@@ -381,7 +381,7 @@
    "id": "element-047",
    "listId": "builtin-elements-v1",
    "name": "Argent",
-   "definition": "Ag (47)",
+   "definition": "Ag",
    "lastReview": 0,
    "randomSide": true
   },
@@ -389,7 +389,7 @@
    "id": "element-048",
    "listId": "builtin-elements-v1",
    "name": "Cadmium",
-   "definition": "Cd (48)",
+   "definition": "Cd",
    "lastReview": 0,
    "randomSide": true
   },
@@ -397,7 +397,7 @@
    "id": "element-049",
    "listId": "builtin-elements-v1",
    "name": "Indium",
-   "definition": "In (49)",
+   "definition": "In",
    "lastReview": 0,
    "randomSide": true
   },
@@ -405,7 +405,7 @@
    "id": "element-050",
    "listId": "builtin-elements-v1",
    "name": "Étain",
-   "definition": "Sn (50)",
+   "definition": "Sn",
    "lastReview": 0,
    "randomSide": true
   },
@@ -413,7 +413,7 @@
    "id": "element-051",
    "listId": "builtin-elements-v1",
    "name": "Antimoine",
-   "definition": "Sb (51)",
+   "definition": "Sb",
    "lastReview": 0,
    "randomSide": true
   },
@@ -421,7 +421,7 @@
    "id": "element-052",
    "listId": "builtin-elements-v1",
    "name": "Tellure",
-   "definition": "Te (52)",
+   "definition": "Te",
    "lastReview": 0,
    "randomSide": true
   },
@@ -429,7 +429,7 @@
    "id": "element-053",
    "listId": "builtin-elements-v1",
    "name": "Iode",
-   "definition": "I (53)",
+   "definition": "I",
    "lastReview": 0,
    "randomSide": true
   },
@@ -437,7 +437,7 @@
    "id": "element-054",
    "listId": "builtin-elements-v1",
    "name": "Xénon",
-   "definition": "Xe (54)",
+   "definition": "Xe",
    "lastReview": 0,
    "randomSide": true
   },
@@ -445,7 +445,7 @@
    "id": "element-055",
    "listId": "builtin-elements-v1",
    "name": "Césium",
-   "definition": "Cs (55)",
+   "definition": "Cs",
    "lastReview": 0,
    "randomSide": true
   },
@@ -453,7 +453,7 @@
    "id": "element-056",
    "listId": "builtin-elements-v1",
    "name": "Baryum",
-   "definition": "Ba (56)",
+   "definition": "Ba",
    "lastReview": 0,
    "randomSide": true
   },
@@ -461,7 +461,7 @@
    "id": "element-057",
    "listId": "builtin-elements-v1",
    "name": "Lanthane",
-   "definition": "La (57)",
+   "definition": "La",
    "lastReview": 0,
    "randomSide": true
   },
@@ -469,7 +469,7 @@
    "id": "element-058",
    "listId": "builtin-elements-v1",
    "name": "Cérium",
-   "definition": "Ce (58)",
+   "definition": "Ce",
    "lastReview": 0,
    "randomSide": true
   },
@@ -477,7 +477,7 @@
    "id": "element-059",
    "listId": "builtin-elements-v1",
    "name": "Praséodyme",
-   "definition": "Pr (59)",
+   "definition": "Pr",
    "lastReview": 0,
    "randomSide": true
   },
@@ -485,7 +485,7 @@
    "id": "element-060",
    "listId": "builtin-elements-v1",
    "name": "Néodyme",
-   "definition": "Nd (60)",
+   "definition": "Nd",
    "lastReview": 0,
    "randomSide": true
   },
@@ -493,7 +493,7 @@
    "id": "element-061",
    "listId": "builtin-elements-v1",
    "name": "Prométhium",
-   "definition": "Pm (61)",
+   "definition": "Pm",
    "lastReview": 0,
    "randomSide": true
   },
@@ -501,7 +501,7 @@
    "id": "element-062",
    "listId": "builtin-elements-v1",
    "name": "Samarium",
-   "definition": "Sm (62)",
+   "definition": "Sm",
    "lastReview": 0,
    "randomSide": true
   },
@@ -509,7 +509,7 @@
    "id": "element-063",
    "listId": "builtin-elements-v1",
    "name": "Europium",
-   "definition": "Eu (63)",
+   "definition": "Eu",
    "lastReview": 0,
    "randomSide": true
   },
@@ -517,7 +517,7 @@
    "id": "element-064",
    "listId": "builtin-elements-v1",
    "name": "Gadolinium",
-   "definition": "Gd (64)",
+   "definition": "Gd",
    "lastReview": 0,
    "randomSide": true
   },
@@ -525,7 +525,7 @@
    "id": "element-065",
    "listId": "builtin-elements-v1",
    "name": "Terbium",
-   "definition": "Tb (65)",
+   "definition": "Tb",
    "lastReview": 0,
    "randomSide": true
   },
@@ -533,7 +533,7 @@
    "id": "element-066",
    "listId": "builtin-elements-v1",
    "name": "Dysprosium",
-   "definition": "Dy (66)",
+   "definition": "Dy",
    "lastReview": 0,
    "randomSide": true
   },
@@ -541,7 +541,7 @@
    "id": "element-067",
    "listId": "builtin-elements-v1",
    "name": "Holmium",
-   "definition": "Ho (67)",
+   "definition": "Ho",
    "lastReview": 0,
    "randomSide": true
   },
@@ -549,7 +549,7 @@
    "id": "element-068",
    "listId": "builtin-elements-v1",
    "name": "Erbium",
-   "definition": "Er (68)",
+   "definition": "Er",
    "lastReview": 0,
    "randomSide": true
   },
@@ -557,7 +557,7 @@
    "id": "element-069",
    "listId": "builtin-elements-v1",
    "name": "Thulium",
-   "definition": "Tm (69)",
+   "definition": "Tm",
    "lastReview": 0,
    "randomSide": true
   },
@@ -565,7 +565,7 @@
    "id": "element-070",
    "listId": "builtin-elements-v1",
    "name": "Ytterbium",
-   "definition": "Yb (70)",
+   "definition": "Yb",
    "lastReview": 0,
    "randomSide": true
   },
@@ -573,7 +573,7 @@
    "id": "element-071",
    "listId": "builtin-elements-v1",
    "name": "Lutécium",
-   "definition": "Lu (71)",
+   "definition": "Lu",
    "lastReview": 0,
    "randomSide": true
   },
@@ -581,7 +581,7 @@
    "id": "element-072",
    "listId": "builtin-elements-v1",
    "name": "Hafnium",
-   "definition": "Hf (72)",
+   "definition": "Hf",
    "lastReview": 0,
    "randomSide": true
   },
@@ -589,7 +589,7 @@
    "id": "element-073",
    "listId": "builtin-elements-v1",
    "name": "Tantale",
-   "definition": "Ta (73)",
+   "definition": "Ta",
    "lastReview": 0,
    "randomSide": true
   },
@@ -597,7 +597,7 @@
    "id": "element-074",
    "listId": "builtin-elements-v1",
    "name": "Tungstène",
-   "definition": "W (74)",
+   "definition": "W",
    "lastReview": 0,
    "randomSide": true
   },
@@ -605,7 +605,7 @@
    "id": "element-075",
    "listId": "builtin-elements-v1",
    "name": "Rhénium",
-   "definition": "Re (75)",
+   "definition": "Re",
    "lastReview": 0,
    "randomSide": true
   },
@@ -613,7 +613,7 @@
    "id": "element-076",
    "listId": "builtin-elements-v1",
    "name": "Osmium",
-   "definition": "Os (76)",
+   "definition": "Os",
    "lastReview": 0,
    "randomSide": true
   },
@@ -621,7 +621,7 @@
    "id": "element-077",
    "listId": "builtin-elements-v1",
    "name": "Iridium",
-   "definition": "Ir (77)",
+   "definition": "Ir",
    "lastReview": 0,
    "randomSide": true
   },
@@ -629,7 +629,7 @@
    "id": "element-078",
    "listId": "builtin-elements-v1",
    "name": "Platine",
-   "definition": "Pt (78)",
+   "definition": "Pt",
    "lastReview": 0,
    "randomSide": true
   },
@@ -637,7 +637,7 @@
    "id": "element-079",
    "listId": "builtin-elements-v1",
    "name": "Or",
-   "definition": "Au (79)",
+   "definition": "Au",
    "lastReview": 0,
    "randomSide": true
   },
@@ -645,7 +645,7 @@
    "id": "element-080",
    "listId": "builtin-elements-v1",
    "name": "Mercure",
-   "definition": "Hg (80)",
+   "definition": "Hg",
    "lastReview": 0,
    "randomSide": true
   },
@@ -653,7 +653,7 @@
    "id": "element-081",
    "listId": "builtin-elements-v1",
    "name": "Thallium",
-   "definition": "Tl (81)",
+   "definition": "Tl",
    "lastReview": 0,
    "randomSide": true
   },
@@ -661,7 +661,7 @@
    "id": "element-082",
    "listId": "builtin-elements-v1",
    "name": "Plomb",
-   "definition": "Pb (82)",
+   "definition": "Pb",
    "lastReview": 0,
    "randomSide": true
   },
@@ -669,7 +669,7 @@
    "id": "element-083",
    "listId": "builtin-elements-v1",
    "name": "Bismuth",
-   "definition": "Bi (83)",
+   "definition": "Bi",
    "lastReview": 0,
    "randomSide": true
   },
@@ -677,7 +677,7 @@
    "id": "element-084",
    "listId": "builtin-elements-v1",
    "name": "Polonium",
-   "definition": "Po (84)",
+   "definition": "Po",
    "lastReview": 0,
    "randomSide": true
   },
@@ -685,7 +685,7 @@
    "id": "element-085",
    "listId": "builtin-elements-v1",
    "name": "Astate",
-   "definition": "At (85)",
+   "definition": "At",
    "lastReview": 0,
    "randomSide": true
   },
@@ -693,7 +693,7 @@
    "id": "element-086",
    "listId": "builtin-elements-v1",
    "name": "Radon",
-   "definition": "Rn (86)",
+   "definition": "Rn",
    "lastReview": 0,
    "randomSide": true
   },
@@ -701,7 +701,7 @@
    "id": "element-087",
    "listId": "builtin-elements-v1",
    "name": "Francium",
-   "definition": "Fr (87)",
+   "definition": "Fr",
    "lastReview": 0,
    "randomSide": true
   },
@@ -709,7 +709,7 @@
    "id": "element-088",
    "listId": "builtin-elements-v1",
    "name": "Radium",
-   "definition": "Ra (88)",
+   "definition": "Ra",
    "lastReview": 0,
    "randomSide": true
   },
@@ -717,7 +717,7 @@
    "id": "element-089",
    "listId": "builtin-elements-v1",
    "name": "Actinium",
-   "definition": "Ac (89)",
+   "definition": "Ac",
    "lastReview": 0,
    "randomSide": true
   },
@@ -725,7 +725,7 @@
    "id": "element-090",
    "listId": "builtin-elements-v1",
    "name": "Thorium",
-   "definition": "Th (90)",
+   "definition": "Th",
    "lastReview": 0,
    "randomSide": true
   },
@@ -733,7 +733,7 @@
    "id": "element-091",
    "listId": "builtin-elements-v1",
    "name": "Protactinium",
-   "definition": "Pa (91)",
+   "definition": "Pa",
    "lastReview": 0,
    "randomSide": true
   },
@@ -741,7 +741,7 @@
    "id": "element-092",
    "listId": "builtin-elements-v1",
    "name": "Uranium",
-   "definition": "U (92)",
+   "definition": "U",
    "lastReview": 0,
    "randomSide": true
   },
@@ -749,7 +749,7 @@
    "id": "element-093",
    "listId": "builtin-elements-v1",
    "name": "Neptunium",
-   "definition": "Np (93)",
+   "definition": "Np",
    "lastReview": 0,
    "randomSide": true
   },
@@ -757,7 +757,7 @@
    "id": "element-094",
    "listId": "builtin-elements-v1",
    "name": "Plutonium",
-   "definition": "Pu (94)",
+   "definition": "Pu",
    "lastReview": 0,
    "randomSide": true
   },
@@ -765,7 +765,7 @@
    "id": "element-095",
    "listId": "builtin-elements-v1",
    "name": "Américium",
-   "definition": "Am (95)",
+   "definition": "Am",
    "lastReview": 0,
    "randomSide": true
   },
@@ -773,7 +773,7 @@
    "id": "element-096",
    "listId": "builtin-elements-v1",
    "name": "Curium",
-   "definition": "Cm (96)",
+   "definition": "Cm",
    "lastReview": 0,
    "randomSide": true
   },
@@ -781,7 +781,7 @@
    "id": "element-097",
    "listId": "builtin-elements-v1",
    "name": "Berkélium",
-   "definition": "Bk (97)",
+   "definition": "Bk",
    "lastReview": 0,
    "randomSide": true
   },
@@ -789,7 +789,7 @@
    "id": "element-098",
    "listId": "builtin-elements-v1",
    "name": "Californium",
-   "definition": "Cf (98)",
+   "definition": "Cf",
    "lastReview": 0,
    "randomSide": true
   },
@@ -797,7 +797,7 @@
    "id": "element-099",
    "listId": "builtin-elements-v1",
    "name": "Einsteinium",
-   "definition": "Es (99)",
+   "definition": "Es",
    "lastReview": 0,
    "randomSide": true
   },
@@ -805,7 +805,7 @@
    "id": "element-100",
    "listId": "builtin-elements-v1",
    "name": "Fermium",
-   "definition": "Fm (100)",
+   "definition": "Fm",
    "lastReview": 0,
    "randomSide": true
   },
@@ -813,7 +813,7 @@
    "id": "element-101",
    "listId": "builtin-elements-v1",
    "name": "Mendélévium",
-   "definition": "Md (101)",
+   "definition": "Md",
    "lastReview": 0,
    "randomSide": true
   },
@@ -821,7 +821,7 @@
    "id": "element-102",
    "listId": "builtin-elements-v1",
    "name": "Nobélium",
-   "definition": "No (102)",
+   "definition": "No",
    "lastReview": 0,
    "randomSide": true
   },
@@ -829,7 +829,7 @@
    "id": "element-103",
    "listId": "builtin-elements-v1",
    "name": "Lawrencium",
-   "definition": "Lr (103)",
+   "definition": "Lr",
    "lastReview": 0,
    "randomSide": true
   },
@@ -837,7 +837,7 @@
    "id": "element-104",
    "listId": "builtin-elements-v1",
    "name": "Rutherfordium",
-   "definition": "Rf (104)",
+   "definition": "Rf",
    "lastReview": 0,
    "randomSide": true
   },
@@ -845,7 +845,7 @@
    "id": "element-105",
    "listId": "builtin-elements-v1",
    "name": "Dubnium",
-   "definition": "Db (105)",
+   "definition": "Db",
    "lastReview": 0,
    "randomSide": true
   },
@@ -853,7 +853,7 @@
    "id": "element-106",
    "listId": "builtin-elements-v1",
    "name": "Seaborgium",
-   "definition": "Sg (106)",
+   "definition": "Sg",
    "lastReview": 0,
    "randomSide": true
   },
@@ -861,7 +861,7 @@
    "id": "element-107",
    "listId": "builtin-elements-v1",
    "name": "Bohrium",
-   "definition": "Bh (107)",
+   "definition": "Bh",
    "lastReview": 0,
    "randomSide": true
   },
@@ -869,7 +869,7 @@
    "id": "element-108",
    "listId": "builtin-elements-v1",
    "name": "Hassium",
-   "definition": "Hs (108)",
+   "definition": "Hs",
    "lastReview": 0,
    "randomSide": true
   },
@@ -877,7 +877,7 @@
    "id": "element-109",
    "listId": "builtin-elements-v1",
    "name": "Meitnérium",
-   "definition": "Mt (109)",
+   "definition": "Mt",
    "lastReview": 0,
    "randomSide": true
   },
@@ -885,7 +885,7 @@
    "id": "element-110",
    "listId": "builtin-elements-v1",
    "name": "Darmstadtium",
-   "definition": "Ds (110)",
+   "definition": "Ds",
    "lastReview": 0,
    "randomSide": true
   },
@@ -893,7 +893,7 @@
    "id": "element-111",
    "listId": "builtin-elements-v1",
    "name": "Roentgenium",
-   "definition": "Rg (111)",
+   "definition": "Rg",
    "lastReview": 0,
    "randomSide": true
   },
@@ -901,7 +901,7 @@
    "id": "element-112",
    "listId": "builtin-elements-v1",
    "name": "Copernicium",
-   "definition": "Cn (112)",
+   "definition": "Cn",
    "lastReview": 0,
    "randomSide": true
   },
@@ -909,7 +909,7 @@
    "id": "element-113",
    "listId": "builtin-elements-v1",
    "name": "Nihonium",
-   "definition": "Nh (113)",
+   "definition": "Nh",
    "lastReview": 0,
    "randomSide": true
   },
@@ -917,7 +917,7 @@
    "id": "element-114",
    "listId": "builtin-elements-v1",
    "name": "Flérovium",
-   "definition": "Fl (114)",
+   "definition": "Fl",
    "lastReview": 0,
    "randomSide": true
   },
@@ -925,7 +925,7 @@
    "id": "element-115",
    "listId": "builtin-elements-v1",
    "name": "Moscovium",
-   "definition": "Mc (115)",
+   "definition": "Mc",
    "lastReview": 0,
    "randomSide": true
   },
@@ -933,7 +933,7 @@
    "id": "element-116",
    "listId": "builtin-elements-v1",
    "name": "Livermorium",
-   "definition": "Lv (116)",
+   "definition": "Lv",
    "lastReview": 0,
    "randomSide": true
   },
@@ -941,7 +941,7 @@
    "id": "element-117",
    "listId": "builtin-elements-v1",
    "name": "Tennesse",
-   "definition": "Ts (117)",
+   "definition": "Ts",
    "lastReview": 0,
    "randomSide": true
   },
@@ -949,7 +949,7 @@
    "id": "element-118",
    "listId": "builtin-elements-v1",
    "name": "Oganesson",
-   "definition": "Og (118)",
+   "definition": "Og",
    "lastReview": 0,
    "randomSide": true
   }

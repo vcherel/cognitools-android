@@ -388,7 +388,8 @@ class FlashcardRepository(private val context: Context) {
             15 to "seed_suburb_maps.json",
             15 to "seed_paris_places.json",
             15 to "seed_autoroute_maps.json",
-            15 to "seed_dept_regions.json"
+            15 to "seed_dept_regions.json",
+            16 to "seed_element_numbers.json"
         )
         // Where a builtin list shipped after the first sort lands in the dragged order: next to this
         // list, after it when true. Seeded in SEEDS order, so an anchor shipped alongside comes first.
@@ -397,7 +398,8 @@ class FlashcardRepository(private val context: Context) {
             "builtin-suburb-maps-v1" to ("builtin-prefecture-maps-v1" to false),
             "builtin-paris-places-v1" to ("builtin-capital-maps-v1" to true),
             "builtin-autoroute-maps-v1" to ("builtin-elements-v1" to false),
-            "builtin-dept-regions-v1" to ("builtin-autoroute-maps-v1" to true)
+            "builtin-dept-regions-v1" to ("builtin-autoroute-maps-v1" to true),
+            "builtin-element-numbers-v1" to ("builtin-elements-v1" to true)
         )
         private val hidePersonalKey = booleanPreferencesKey("hide_personal")
         // Set once the lists were sorted into DEFAULT_PRIORITY; from then on the dragged order rules.
@@ -424,7 +426,8 @@ class FlashcardRepository(private val context: Context) {
             "builtin-state-flags-v1",
             "builtin-autoroute-maps-v1",
             "builtin-dept-regions-v1",
-            "builtin-elements-v1"
+            "builtin-elements-v1",
+            "builtin-element-numbers-v1"
         )
         // Lists merged into another, so a list's name never tells which kind of city a card shows.
         private val MERGED_LISTS = listOf(
@@ -578,6 +581,9 @@ class FlashcardRepository(private val context: Context) {
         ).map { 18 to "seamap-$it" } + listOf(
             // A thinner red line, on a map zoomed closer to Paris.
             18 to "builtin-transit-lines-v1"
+        ) + listOf(
+            // The elements split in two: the symbol here, the atomic number in a list of its own.
+            19 to "builtin-elements-v1"
         )
         private const val BIRTHDAYS_LIST_ID = "builtin-birthdays-v1"
         private val birthdayFormat = DateTimeFormatter.ofPattern("d MMMM", Locale.FRENCH)
