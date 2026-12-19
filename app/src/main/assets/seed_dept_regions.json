@@ -12,7 +12,7 @@
   {
    "id": "deptregion-01",
    "listId": "builtin-dept-regions-v1",
-   "name": "Ain",
+   "name": "Ain (R)",
    "definition": "Auvergne-Rhône-Alpes",
    "lastReview": 0,
    "randomSide": false
@@ -20,7 +20,7 @@
   {
    "id": "deptregion-02",
    "listId": "builtin-dept-regions-v1",
-   "name": "Aisne",
+   "name": "Aisne (R)",
    "definition": "Hauts-de-France",
    "lastReview": 0,
    "randomSide": false
@@ -28,7 +28,7 @@
   {
    "id": "deptregion-03",
    "listId": "builtin-dept-regions-v1",
-   "name": "Allier",
+   "name": "Allier (R)",
    "definition": "Auvergne-Rhône-Alpes",
    "lastReview": 0,
    "randomSide": false
@@ -36,7 +36,7 @@
   {
    "id": "deptregion-04",
    "listId": "builtin-dept-regions-v1",
-   "name": "Alpes-de-Haute-Provence",
+   "name": "Alpes-de-Haute-Provence (R)",
    "definition": "Provence-Alpes-Côte d'Azur",
    "lastReview": 0,
    "randomSide": false
@@ -44,7 +44,7 @@
   {
    "id": "deptregion-05",
    "listId": "builtin-dept-regions-v1",
-   "name": "Hautes-Alpes",
+   "name": "Hautes-Alpes (R)",
    "definition": "Provence-Alpes-Côte d'Azur",
    "lastReview": 0,
    "randomSide": false
@@ -52,7 +52,7 @@
   {
    "id": "deptregion-06",
    "listId": "builtin-dept-regions-v1",
-   "name": "Alpes-Maritimes",
+   "name": "Alpes-Maritimes (R)",
    "definition": "Provence-Alpes-Côte d'Azur",
    "lastReview": 0,
    "randomSide": false
@@ -60,7 +60,7 @@
   {
    "id": "deptregion-07",
    "listId": "builtin-dept-regions-v1",
-   "name": "Ardèche",
+   "name": "Ardèche (R)",
    "definition": "Auvergne-Rhône-Alpes",
    "lastReview": 0,
    "randomSide": false
@@ -68,7 +68,7 @@
   {
    "id": "deptregion-08",
    "listId": "builtin-dept-regions-v1",
-   "name": "Ardennes",
+   "name": "Ardennes (R)",
    "definition": "Grand Est",
    "lastReview": 0,
    "randomSide": false
@@ -76,7 +76,7 @@
   {
    "id": "deptregion-09",
    "listId": "builtin-dept-regions-v1",
-   "name": "Ariège",
+   "name": "Ariège (R)",
    "definition": "Occitanie",
    "lastReview": 0,
    "randomSide": false
@@ -84,7 +84,7 @@
   {
    "id": "deptregion-10",
    "listId": "builtin-dept-regions-v1",
-   "name": "Aube",
+   "name": "Aube (R)",
    "definition": "Grand Est",
    "lastReview": 0,
    "randomSide": false
@@ -92,7 +92,7 @@
   {
    "id": "deptregion-11",
    "listId": "builtin-dept-regions-v1",
-   "name": "Aude",
+   "name": "Aude (R)",
    "definition": "Occitanie",
    "lastReview": 0,
    "randomSide": false
@@ -100,7 +100,7 @@
   {
    "id": "deptregion-12",
    "listId": "builtin-dept-regions-v1",
-   "name": "Aveyron",
+   "name": "Aveyron (R)",
    "definition": "Occitanie",
    "lastReview": 0,
    "randomSide": false
@@ -108,7 +108,7 @@
   {
    "id": "deptregion-13",
    "listId": "builtin-dept-regions-v1",
-   "name": "Bouches-du-Rhône",
+   "name": "Bouches-du-Rhône (R)",
    "definition": "Provence-Alpes-Côte d'Azur",
    "lastReview": 0,
    "randomSide": false
@@ -116,7 +116,7 @@
   {
    "id": "deptregion-14",
    "listId": "builtin-dept-regions-v1",
-   "name": "Calvados",
+   "name": "Calvados (R)",
    "definition": "Normandie",
    "lastReview": 0,
    "randomSide": false
@@ -124,7 +124,7 @@
   {
    "id": "deptregion-15",
    "listId": "builtin-dept-regions-v1",
-   "name": "Cantal",
+   "name": "Cantal (R)",
    "definition": "Auvergne-Rhône-Alpes",
    "lastReview": 0,
    "randomSide": false
@@ -132,7 +132,7 @@
   {
    "id": "deptregion-16",
    "listId": "builtin-dept-regions-v1",
-   "name": "Charente",
+   "name": "Charente (R)",
    "definition": "Nouvelle-Aquitaine",
    "lastReview": 0,
    "randomSide": false
@@ -140,7 +140,7 @@
   {
    "id": "deptregion-17",
    "listId": "builtin-dept-regions-v1",
-   "name": "Charente-Maritime",
+   "name": "Charente-Maritime (R)",
    "definition": "Nouvelle-Aquitaine",
    "lastReview": 0,
    "randomSide": false
@@ -148,7 +148,7 @@
   {
    "id": "deptregion-18",
    "listId": "builtin-dept-regions-v1",
-   "name": "Cher",
+   "name": "Cher (R)",
    "definition": "Centre-Val de Loire",
    "lastReview": 0,
    "randomSide": false
@@ -156,7 +156,7 @@
   {
    "id": "deptregion-19",
    "listId": "builtin-dept-regions-v1",
-   "name": "Corrèze",
+   "name": "Corrèze (R)",
    "definition": "Nouvelle-Aquitaine",
    "lastReview": 0,
    "randomSide": false
@@ -164,7 +164,7 @@
   {
    "id": "deptregion-21",
    "listId": "builtin-dept-regions-v1",
-   "name": "Côte-d'Or",
+   "name": "Côte-d'Or (R)",
    "definition": "Bourgogne-Franche-Comté",
    "lastReview": 0,
    "randomSide": false
@@ -172,7 +172,7 @@
   {
    "id": "deptregion-22",
    "listId": "builtin-dept-regions-v1",
-   "name": "Côtes-d'Armor",
+   "name": "Côtes-d'Armor (R)",
    "definition": "Bretagne",
    "lastReview": 0,
    "randomSide": false
@@ -180,7 +180,7 @@
   {
    "id": "deptregion-23",
    "listId": "builtin-dept-regions-v1",
-   "name": "Creuse",
+   "name": "Creuse (R)",
    "definition": "Nouvelle-Aquitaine",
    "lastReview": 0,
    "randomSide": false
@@ -188,7 +188,7 @@
   {
    "id": "deptregion-24",
    "listId": "builtin-dept-regions-v1",
-   "name": "Dordogne",
+   "name": "Dordogne (R)",
    "definition": "Nouvelle-Aquitaine",
    "lastReview": 0,
    "randomSide": false
@@ -196,7 +196,7 @@
   {
    "id": "deptregion-25",
    "listId": "builtin-dept-regions-v1",
-   "name": "Doubs",
+   "name": "Doubs (R)",
    "definition": "Bourgogne-Franche-Comté",
    "lastReview": 0,
    "randomSide": false
@@ -204,7 +204,7 @@
   {
    "id": "deptregion-26",
    "listId": "builtin-dept-regions-v1",
-   "name": "Drôme",
+   "name": "Drôme (R)",
    "definition": "Auvergne-Rhône-Alpes",
    "lastReview": 0,
    "randomSide": false
@@ -212,7 +212,7 @@
   {
    "id": "deptregion-27",
    "listId": "builtin-dept-regions-v1",
-   "name": "Eure",
+   "name": "Eure (R)",
    "definition": "Normandie",
    "lastReview": 0,
    "randomSide": false
@@ -220,7 +220,7 @@
   {
    "id": "deptregion-28",
    "listId": "builtin-dept-regions-v1",
-   "name": "Eure-et-Loir",
+   "name": "Eure-et-Loir (R)",
    "definition": "Centre-Val de Loire",
    "lastReview": 0,
    "randomSide": false
@@ -228,7 +228,7 @@
   {
    "id": "deptregion-29",
    "listId": "builtin-dept-regions-v1",
-   "name": "Finistère",
+   "name": "Finistère (R)",
    "definition": "Bretagne",
    "lastReview": 0,
    "randomSide": false
@@ -236,7 +236,7 @@
   {
    "id": "deptregion-2a",
    "listId": "builtin-dept-regions-v1",
-   "name": "Corse-du-Sud",
+   "name": "Corse-du-Sud (R)",
    "definition": "Corse",
    "lastReview": 0,
    "randomSide": false
@@ -244,7 +244,7 @@
   {
    "id": "deptregion-2b",
    "listId": "builtin-dept-regions-v1",
-   "name": "Haute-Corse",
+   "name": "Haute-Corse (R)",
    "definition": "Corse",
    "lastReview": 0,
    "randomSide": false
@@ -252,7 +252,7 @@
   {
    "id": "deptregion-30",
    "listId": "builtin-dept-regions-v1",
-   "name": "Gard",
+   "name": "Gard (R)",
    "definition": "Occitanie",
    "lastReview": 0,
    "randomSide": false
@@ -260,7 +260,7 @@
   {
    "id": "deptregion-31",
    "listId": "builtin-dept-regions-v1",
-   "name": "Haute-Garonne",
+   "name": "Haute-Garonne (R)",
    "definition": "Occitanie",
    "lastReview": 0,
    "randomSide": false
@@ -268,7 +268,7 @@
   {
    "id": "deptregion-32",
    "listId": "builtin-dept-regions-v1",
-   "name": "Gers",
+   "name": "Gers (R)",
    "definition": "Occitanie",
    "lastReview": 0,
    "randomSide": false
@@ -276,7 +276,7 @@
   {
    "id": "deptregion-33",
    "listId": "builtin-dept-regions-v1",
-   "name": "Gironde",
+   "name": "Gironde (R)",
    "definition": "Nouvelle-Aquitaine",
    "lastReview": 0,
    "randomSide": false
@@ -284,7 +284,7 @@
   {
    "id": "deptregion-34",
    "listId": "builtin-dept-regions-v1",
-   "name": "Hérault",
+   "name": "Hérault (R)",
    "definition": "Occitanie",
    "lastReview": 0,
    "randomSide": false
@@ -292,7 +292,7 @@
   {
    "id": "deptregion-35",
    "listId": "builtin-dept-regions-v1",
-   "name": "Ille-et-Vilaine",
+   "name": "Ille-et-Vilaine (R)",
    "definition": "Bretagne",
    "lastReview": 0,
    "randomSide": false
@@ -300,7 +300,7 @@
   {
    "id": "deptregion-36",
    "listId": "builtin-dept-regions-v1",
-   "name": "Indre",
+   "name": "Indre (R)",
    "definition": "Centre-Val de Loire",
    "lastReview": 0,
    "randomSide": false
@@ -308,7 +308,7 @@
   {
    "id": "deptregion-37",
    "listId": "builtin-dept-regions-v1",
-   "name": "Indre-et-Loire",
+   "name": "Indre-et-Loire (R)",
    "definition": "Centre-Val de Loire",
    "lastReview": 0,
    "randomSide": false
@@ -316,7 +316,7 @@
   {
    "id": "deptregion-38",
    "listId": "builtin-dept-regions-v1",
-   "name": "Isère",
+   "name": "Isère (R)",
    "definition": "Auvergne-Rhône-Alpes",
    "lastReview": 0,
    "randomSide": false
@@ -324,7 +324,7 @@
   {
    "id": "deptregion-39",
    "listId": "builtin-dept-regions-v1",
-   "name": "Jura",
+   "name": "Jura (R)",
    "definition": "Bourgogne-Franche-Comté",
    "lastReview": 0,
    "randomSide": false
@@ -332,7 +332,7 @@
   {
    "id": "deptregion-40",
    "listId": "builtin-dept-regions-v1",
-   "name": "Landes",
+   "name": "Landes (R)",
    "definition": "Nouvelle-Aquitaine",
    "lastReview": 0,
    "randomSide": false
@@ -340,7 +340,7 @@
   {
    "id": "deptregion-41",
    "listId": "builtin-dept-regions-v1",
-   "name": "Loir-et-Cher",
+   "name": "Loir-et-Cher (R)",
    "definition": "Centre-Val de Loire",
    "lastReview": 0,
    "randomSide": false
@@ -348,7 +348,7 @@
   {
    "id": "deptregion-42",
    "listId": "builtin-dept-regions-v1",
-   "name": "Loire",
+   "name": "Loire (R)",
    "definition": "Auvergne-Rhône-Alpes",
    "lastReview": 0,
    "randomSide": false
@@ -356,7 +356,7 @@
   {
    "id": "deptregion-43",
    "listId": "builtin-dept-regions-v1",
-   "name": "Haute-Loire",
+   "name": "Haute-Loire (R)",
    "definition": "Auvergne-Rhône-Alpes",
    "lastReview": 0,
    "randomSide": false
@@ -364,7 +364,7 @@
   {
    "id": "deptregion-44",
    "listId": "builtin-dept-regions-v1",
-   "name": "Loire-Atlantique",
+   "name": "Loire-Atlantique (R)",
    "definition": "Pays de la Loire",
    "lastReview": 0,
    "randomSide": false
@@ -372,7 +372,7 @@
   {
    "id": "deptregion-45",
    "listId": "builtin-dept-regions-v1",
-   "name": "Loiret",
+   "name": "Loiret (R)",
    "definition": "Centre-Val de Loire",
    "lastReview": 0,
    "randomSide": false
@@ -380,7 +380,7 @@
   {
    "id": "deptregion-46",
    "listId": "builtin-dept-regions-v1",
-   "name": "Lot",
+   "name": "Lot (R)",
    "definition": "Occitanie",
    "lastReview": 0,
    "randomSide": false
@@ -388,7 +388,7 @@
   {
    "id": "deptregion-47",
    "listId": "builtin-dept-regions-v1",
-   "name": "Lot-et-Garonne",
+   "name": "Lot-et-Garonne (R)",
    "definition": "Nouvelle-Aquitaine",
    "lastReview": 0,
    "randomSide": false
@@ -396,7 +396,7 @@
   {
    "id": "deptregion-48",
    "listId": "builtin-dept-regions-v1",
-   "name": "Lozère",
+   "name": "Lozère (R)",
    "definition": "Occitanie",
    "lastReview": 0,
    "randomSide": false
@@ -404,7 +404,7 @@
   {
    "id": "deptregion-49",
    "listId": "builtin-dept-regions-v1",
-   "name": "Maine-et-Loire",
+   "name": "Maine-et-Loire (R)",
    "definition": "Pays de la Loire",
    "lastReview": 0,
    "randomSide": false
@@ -412,7 +412,7 @@
   {
    "id": "deptregion-50",
    "listId": "builtin-dept-regions-v1",
-   "name": "Manche",
+   "name": "Manche (R)",
    "definition": "Normandie",
    "lastReview": 0,
    "randomSide": false
@@ -420,7 +420,7 @@
   {
    "id": "deptregion-51",
    "listId": "builtin-dept-regions-v1",
-   "name": "Marne",
+   "name": "Marne (R)",
    "definition": "Grand Est",
    "lastReview": 0,
    "randomSide": false
@@ -428,7 +428,7 @@
   {
    "id": "deptregion-52",
    "listId": "builtin-dept-regions-v1",
-   "name": "Haute-Marne",
+   "name": "Haute-Marne (R)",
    "definition": "Grand Est",
    "lastReview": 0,
    "randomSide": false
@@ -436,7 +436,7 @@
   {
    "id": "deptregion-53",
    "listId": "builtin-dept-regions-v1",
-   "name": "Mayenne",
+   "name": "Mayenne (R)",
    "definition": "Pays de la Loire",
    "lastReview": 0,
    "randomSide": false
@@ -444,7 +444,7 @@
   {
    "id": "deptregion-54",
    "listId": "builtin-dept-regions-v1",
-   "name": "Meurthe-et-Moselle",
+   "name": "Meurthe-et-Moselle (R)",
    "definition": "Grand Est",
    "lastReview": 0,
    "randomSide": false
@@ -452,7 +452,7 @@
   {
    "id": "deptregion-55",
    "listId": "builtin-dept-regions-v1",
-   "name": "Meuse",
+   "name": "Meuse (R)",
    "definition": "Grand Est",
    "lastReview": 0,
    "randomSide": false
@@ -460,7 +460,7 @@
   {
    "id": "deptregion-56",
    "listId": "builtin-dept-regions-v1",
-   "name": "Morbihan",
+   "name": "Morbihan (R)",
    "definition": "Bretagne",
    "lastReview": 0,
    "randomSide": false
@@ -468,7 +468,7 @@
   {
    "id": "deptregion-57",
    "listId": "builtin-dept-regions-v1",
-   "name": "Moselle",
+   "name": "Moselle (R)",
    "definition": "Grand Est",
    "lastReview": 0,
    "randomSide": false
@@ -476,7 +476,7 @@
   {
    "id": "deptregion-58",
    "listId": "builtin-dept-regions-v1",
-   "name": "Nièvre",
+   "name": "Nièvre (R)",
    "definition": "Bourgogne-Franche-Comté",
    "lastReview": 0,
    "randomSide": false
@@ -484,7 +484,7 @@
   {
    "id": "deptregion-59",
    "listId": "builtin-dept-regions-v1",
-   "name": "Nord",
+   "name": "Nord (R)",
    "definition": "Hauts-de-France",
    "lastReview": 0,
    "randomSide": false
@@ -492,7 +492,7 @@
   {
    "id": "deptregion-60",
    "listId": "builtin-dept-regions-v1",
-   "name": "Oise",
+   "name": "Oise (R)",
    "definition": "Hauts-de-France",
    "lastReview": 0,
    "randomSide": false
@@ -500,7 +500,7 @@
   {
    "id": "deptregion-61",
    "listId": "builtin-dept-regions-v1",
-   "name": "Orne",
+   "name": "Orne (R)",
    "definition": "Normandie",
    "lastReview": 0,
    "randomSide": false
@@ -508,7 +508,7 @@
   {
    "id": "deptregion-62",
    "listId": "builtin-dept-regions-v1",
-   "name": "Pas-de-Calais",
+   "name": "Pas-de-Calais (R)",
    "definition": "Hauts-de-France",
    "lastReview": 0,
    "randomSide": false
@@ -516,7 +516,7 @@
   {
    "id": "deptregion-63",
    "listId": "builtin-dept-regions-v1",
-   "name": "Puy-de-Dôme",
+   "name": "Puy-de-Dôme (R)",
    "definition": "Auvergne-Rhône-Alpes",
    "lastReview": 0,
    "randomSide": false
@@ -524,7 +524,7 @@
   {
    "id": "deptregion-64",
    "listId": "builtin-dept-regions-v1",
-   "name": "Pyrénées-Atlantiques",
+   "name": "Pyrénées-Atlantiques (R)",
    "definition": "Nouvelle-Aquitaine",
    "lastReview": 0,
    "randomSide": false
@@ -532,7 +532,7 @@
   {
    "id": "deptregion-65",
    "listId": "builtin-dept-regions-v1",
-   "name": "Hautes-Pyrénées",
+   "name": "Hautes-Pyrénées (R)",
    "definition": "Occitanie",
    "lastReview": 0,
    "randomSide": false
@@ -540,7 +540,7 @@
   {
    "id": "deptregion-66",
    "listId": "builtin-dept-regions-v1",
-   "name": "Pyrénées-Orientales",
+   "name": "Pyrénées-Orientales (R)",
    "definition": "Occitanie",
    "lastReview": 0,
    "randomSide": false
@@ -548,7 +548,7 @@
   {
    "id": "deptregion-67",
    "listId": "builtin-dept-regions-v1",
-   "name": "Bas-Rhin",
+   "name": "Bas-Rhin (R)",
    "definition": "Grand Est",
    "lastReview": 0,
    "randomSide": false
@@ -556,7 +556,7 @@
   {
    "id": "deptregion-68",
    "listId": "builtin-dept-regions-v1",
-   "name": "Haut-Rhin",
+   "name": "Haut-Rhin (R)",
    "definition": "Grand Est",
    "lastReview": 0,
    "randomSide": false
@@ -564,7 +564,7 @@
   {
    "id": "deptregion-69",
    "listId": "builtin-dept-regions-v1",
-   "name": "Rhône",
+   "name": "Rhône (R)",
    "definition": "Auvergne-Rhône-Alpes",
    "lastReview": 0,
    "randomSide": false
@@ -572,7 +572,7 @@
   {
    "id": "deptregion-70",
    "listId": "builtin-dept-regions-v1",
-   "name": "Haute-Saône",
+   "name": "Haute-Saône (R)",
    "definition": "Bourgogne-Franche-Comté",
    "lastReview": 0,
    "randomSide": false
@@ -580,7 +580,7 @@
   {
    "id": "deptregion-71",
    "listId": "builtin-dept-regions-v1",
-   "name": "Saône-et-Loire",
+   "name": "Saône-et-Loire (R)",
    "definition": "Bourgogne-Franche-Comté",
    "lastReview": 0,
    "randomSide": false
@@ -588,7 +588,7 @@
   {
    "id": "deptregion-72",
    "listId": "builtin-dept-regions-v1",
-   "name": "Sarthe",
+   "name": "Sarthe (R)",
    "definition": "Pays de la Loire",
    "lastReview": 0,
    "randomSide": false
@@ -596,7 +596,7 @@
   {
    "id": "deptregion-73",
    "listId": "builtin-dept-regions-v1",
-   "name": "Savoie",
+   "name": "Savoie (R)",
    "definition": "Auvergne-Rhône-Alpes",
    "lastReview": 0,
    "randomSide": false
@@ -604,7 +604,7 @@
   {
    "id": "deptregion-74",
    "listId": "builtin-dept-regions-v1",
-   "name": "Haute-Savoie",
+   "name": "Haute-Savoie (R)",
    "definition": "Auvergne-Rhône-Alpes",
    "lastReview": 0,
    "randomSide": false
@@ -612,7 +612,7 @@
   {
    "id": "deptregion-75",
    "listId": "builtin-dept-regions-v1",
-   "name": "Paris",
+   "name": "Paris (R)",
    "definition": "Île-de-France",
    "lastReview": 0,
    "randomSide": false
@@ -620,7 +620,7 @@
   {
    "id": "deptregion-76",
    "listId": "builtin-dept-regions-v1",
-   "name": "Seine-Maritime",
+   "name": "Seine-Maritime (R)",
    "definition": "Normandie",
    "lastReview": 0,
    "randomSide": false
@@ -628,7 +628,7 @@
   {
    "id": "deptregion-77",
    "listId": "builtin-dept-regions-v1",
-   "name": "Seine-et-Marne",
+   "name": "Seine-et-Marne (R)",
    "definition": "Île-de-France",
    "lastReview": 0,
    "randomSide": false
@@ -636,7 +636,7 @@
   {
    "id": "deptregion-78",
    "listId": "builtin-dept-regions-v1",
-   "name": "Yvelines",
+   "name": "Yvelines (R)",
    "definition": "Île-de-France",
    "lastReview": 0,
    "randomSide": false
@@ -644,7 +644,7 @@
   {
    "id": "deptregion-79",
    "listId": "builtin-dept-regions-v1",
-   "name": "Deux-Sèvres",
+   "name": "Deux-Sèvres (R)",
    "definition": "Nouvelle-Aquitaine",
    "lastReview": 0,
    "randomSide": false
@@ -652,7 +652,7 @@
   {
    "id": "deptregion-80",
    "listId": "builtin-dept-regions-v1",
-   "name": "Somme",
+   "name": "Somme (R)",
    "definition": "Hauts-de-France",
    "lastReview": 0,
    "randomSide": false
@@ -660,7 +660,7 @@
   {
    "id": "deptregion-81",
    "listId": "builtin-dept-regions-v1",
-   "name": "Tarn",
+   "name": "Tarn (R)",
    "definition": "Occitanie",
    "lastReview": 0,
    "randomSide": false
@@ -668,7 +668,7 @@
   {
    "id": "deptregion-82",
    "listId": "builtin-dept-regions-v1",
-   "name": "Tarn-et-Garonne",
+   "name": "Tarn-et-Garonne (R)",
    "definition": "Occitanie",
    "lastReview": 0,
    "randomSide": false
@@ -676,7 +676,7 @@
   {
    "id": "deptregion-83",
    "listId": "builtin-dept-regions-v1",
-   "name": "Var",
+   "name": "Var (R)",
    "definition": "Provence-Alpes-Côte d'Azur",
    "lastReview": 0,
    "randomSide": false
@@ -684,7 +684,7 @@
   {
    "id": "deptregion-84",
    "listId": "builtin-dept-regions-v1",
-   "name": "Vaucluse",
+   "name": "Vaucluse (R)",
    "definition": "Provence-Alpes-Côte d'Azur",
    "lastReview": 0,
    "randomSide": false
@@ -692,7 +692,7 @@
   {
    "id": "deptregion-85",
    "listId": "builtin-dept-regions-v1",
-   "name": "Vendée",
+   "name": "Vendée (R)",
    "definition": "Pays de la Loire",
    "lastReview": 0,
    "randomSide": false
@@ -700,7 +700,7 @@
   {
    "id": "deptregion-86",
    "listId": "builtin-dept-regions-v1",
-   "name": "Vienne",
+   "name": "Vienne (R)",
    "definition": "Nouvelle-Aquitaine",
    "lastReview": 0,
    "randomSide": false
@@ -708,7 +708,7 @@
   {
    "id": "deptregion-87",
    "listId": "builtin-dept-regions-v1",
-   "name": "Haute-Vienne",
+   "name": "Haute-Vienne (R)",
    "definition": "Nouvelle-Aquitaine",
    "lastReview": 0,
    "randomSide": false
@@ -716,7 +716,7 @@
   {
    "id": "deptregion-88",
    "listId": "builtin-dept-regions-v1",
-   "name": "Vosges",
+   "name": "Vosges (R)",
    "definition": "Grand Est",
    "lastReview": 0,
    "randomSide": false
@@ -724,7 +724,7 @@
   {
    "id": "deptregion-89",
    "listId": "builtin-dept-regions-v1",
-   "name": "Yonne",
+   "name": "Yonne (R)",
    "definition": "Bourgogne-Franche-Comté",
    "lastReview": 0,
    "randomSide": false
@@ -732,7 +732,7 @@
   {
    "id": "deptregion-90",
    "listId": "builtin-dept-regions-v1",
-   "name": "Territoire de Belfort",
+   "name": "Territoire de Belfort (R)",
    "definition": "Bourgogne-Franche-Comté",
    "lastReview": 0,
    "randomSide": false
@@ -740,7 +740,7 @@
   {
    "id": "deptregion-91",
    "listId": "builtin-dept-regions-v1",
-   "name": "Essonne",
+   "name": "Essonne (R)",
    "definition": "Île-de-France",
    "lastReview": 0,
    "randomSide": false
@@ -748,7 +748,7 @@
   {
    "id": "deptregion-92",
    "listId": "builtin-dept-regions-v1",
-   "name": "Hauts-de-Seine",
+   "name": "Hauts-de-Seine (R)",
    "definition": "Île-de-France",
    "lastReview": 0,
    "randomSide": false
@@ -756,7 +756,7 @@
   {
    "id": "deptregion-93",
    "listId": "builtin-dept-regions-v1",
-   "name": "Seine-Saint-Denis",
+   "name": "Seine-Saint-Denis (R)",
    "definition": "Île-de-France",
    "lastReview": 0,
    "randomSide": false
@@ -764,7 +764,7 @@
   {
    "id": "deptregion-94",
    "listId": "builtin-dept-regions-v1",
-   "name": "Val-de-Marne",
+   "name": "Val-de-Marne (R)",
    "definition": "Île-de-France",
    "lastReview": 0,
    "randomSide": false
@@ -772,7 +772,7 @@
   {
    "id": "deptregion-95",
    "listId": "builtin-dept-regions-v1",
-   "name": "Val-d'Oise",
+   "name": "Val-d'Oise (R)",
    "definition": "Île-de-France",
    "lastReview": 0,
    "randomSide": false

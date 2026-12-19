@@ -590,7 +590,10 @@ class FlashcardRepository(private val context: Context) {
         ) + listOf(
             // Smaller city dots, so cities close to each other read apart.
             "builtin-capital-maps-v1", "builtin-prefecture-maps-v1", "builtin-paris-places-v1"
-        ).map { 20 to it }
+        ).map { 20 to it } + listOf(
+            // "(R)" after each department, so it never reads as the department number list.
+            21 to "builtin-dept-regions-v1"
+        )
         private const val BIRTHDAYS_LIST_ID = "builtin-birthdays-v1"
         private val birthdayFormat = DateTimeFormatter.ofPattern("d MMMM", Locale.FRENCH)
         private val builtinListIds = DEFAULT_PRIORITY + BIRTHDAYS_LIST_ID

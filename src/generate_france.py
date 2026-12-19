@@ -250,7 +250,7 @@ def write_dept_regions():
     cards = [
         {
             **card(list_id, f"deptregion-{d['code'].lower()}", regions[d["codeRegion"]], image=False),
-            "name": d["nom"],
+            "name": f"{d['nom']} (R)",
         }
         for d in json.loads(source("departements.json").read_text())
         if d["code"] not in OVERSEAS_DEPTS and d["codeRegion"] in regions
