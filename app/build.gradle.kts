@@ -123,6 +123,7 @@ dependencies {
     // Gallery: image/video thumbnails and playback, video trim
     implementation(libs.coil.compose)
     implementation(libs.coil.video)
+    implementation(libs.coil.svg)
     implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.ui)

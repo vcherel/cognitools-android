@@ -6,6 +6,7 @@ import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.svg.SvgDecoder
 import coil3.video.VideoFrameDecoder
 import com.example.myapp.calendar.CalendarReminders
 import com.example.myapp.deezer.DeezerRepository
@@ -76,8 +77,8 @@ class MyApplication : Application(), SingletonImageLoader.Factory {
     }
 
     // Lets Coil (used by the gallery tool) decode a video's first frame as its thumbnail,
-    // the same way it decodes an image. Remote images (Deezer covers, journal pictures) go out
-    // with the app's User-Agent: Wikimedia refuses OkHttp's default one with a 403.
+    // the same way it decodes an image, and draw the SVG charts some journal items carry.
+    // Remote images (Deezer covers, journal pictures) go out with the app's User-Agent: Wikimedia refuses OkHttp's default one with a 403.
     override fun newImageLoader(context: PlatformContext): ImageLoader =
         ImageLoader.Builder(context)
             .components {
@@ -91,6 +92,7 @@ class MyApplication : Application(), SingletonImageLoader.Factory {
                     }),
                 )
                 add(VideoFrameDecoder.Factory())
+                add(SvgDecoder.Factory())
             }
             .build()
 }

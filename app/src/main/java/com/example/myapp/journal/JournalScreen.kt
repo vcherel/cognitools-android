@@ -259,11 +259,8 @@ fun JournalScreen(onBack: () -> Unit, onOpenArticle: (String) -> Unit, onOpenNew
                         note = feedback.notes[item.id],
                         vote = feedback.ab[item.id],
                         onVote = { version ->
-                            val voting = feedback.ab[item.id] != version
                             repo.voteAb(issue.date, item.id, version)
-                            if (voting) {
-                                noteTarget = NoteTarget(item.id, "Why is ${version.uppercase()} better?", feedback.notes[item.id].orEmpty())
-                            }
+                            noteTarget = NoteTarget(item.id, "Why is ${version.uppercase()} better?", feedback.notes[item.id].orEmpty())
                         },
                         onRate = { repo.rate(issue.date, item.id, it) },
                         onEditNote = { noteTarget = NoteTarget(item.id, item.title, feedback.notes[item.id].orEmpty()) },
@@ -704,9 +701,9 @@ private fun JournalItemCard(
     }
 }
 
-/** An item's picture, cropped to [modifier]'s size unless [scale] says otherwise, gone altogether when it fails to load. */
+/** An item's picture, always whole, gone altogether when it fails to load. */
 @Composable
-private fun ItemPicture(url: String, modifier: Modifier, scale: ContentScale = ContentScale.Crop) {
+private fun ItemPicture(url: String, modifier: Modifier, scale: ContentScale = ContentScale.Fit) {
     var failed by remember(url) { mutableStateOf(false) }
     if (failed) return
     AsyncImage(

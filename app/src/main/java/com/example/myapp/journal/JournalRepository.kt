@@ -154,9 +154,8 @@ class JournalRepository(context: Context) {
         fb.copy(ratings = ratings)
     }
 
-    /** Voting again for the version already chosen takes the vote back. */
     fun voteAb(date: String, itemId: String, version: String) = edit(date) { fb ->
-        fb.copy(ab = if (fb.ab[itemId] == version) fb.ab - itemId else fb.ab + (itemId to version))
+        fb.copy(ab = fb.ab + (itemId to version))
     }
 
     fun setNote(date: String, itemId: String, note: String) = edit(date) { fb ->
