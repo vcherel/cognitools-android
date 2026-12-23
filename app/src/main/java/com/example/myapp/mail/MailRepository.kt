@@ -5,6 +5,7 @@ import android.util.Base64
 import com.example.myapp.AppSnackbar
 import com.example.myapp.userMessage
 import com.sun.mail.imap.IMAPFolder
+import java.io.ByteArrayOutputStream
 import java.util.Date
 import java.util.Properties
 import javax.activation.DataHandler
@@ -193,9 +194,15 @@ class MailRepository(context: Context) {
     /**
      * The files attached to the mails of [folderName] named [prefix]..., by name. [known] maps the
      * names already on the phone to when their copy was written: those are downloaded again only
-     * when their mail is newer. A mail's subject is its file's name.
+     * when their mail is newer. A mail's subject is its file's name. [onProgress] gets the downloaded
+     * share of all of them, from 0 (the list is known, the download starts) to 1.
      */
-    suspend fun readFiles(folderName: String, prefix: String, known: Map<String, Long>): Map<String, String> =
+    suspend fun readFiles(
+        folderName: String,
+        prefix: String,
+        known: Map<String, Long>,
+        onProgress: (Float) -> Unit = {}
+    ): Map<String, String> =
         withContext(Dispatchers.IO) {
             withAccount { store, _ ->
                 val folder = store.getFolder(folderName)
@@ -203,13 +210,23 @@ class MailRepository(context: Context) {
                 folder.open(Folder.READ_ONLY)
                 val messages = folder.messages
                 folder.fetch(messages, FetchProfile().apply { add(FetchProfile.Item.ENVELOPE) })
-                messages.filter {
+                val wanted = messages.filter {
                     val name = it.subject.orEmpty()
                     val local = known[name]
                     name.startsWith(prefix) && (local == null || (it.receivedDate?.time ?: 0L) > local)
                 }
-                    .mapNotNull { message -> attachment(message, message.subject)?.let { message.subject to it } }
-                    .toMap()
+                val total = wanted.sumOf { it.size.toLong() }.coerceAtLeast(1L)
+                var earlier = 0L
+                if (wanted.isNotEmpty()) onProgress(0f)
+                wanted.mapNotNull { message ->
+                    val json = attachment(message, message.subject) { read ->
+                        val encoded = (read * BASE64_OVERHEAD).toLong().coerceAtMost(message.size.toLong())
+                        onProgress((earlier + encoded).toFloat() / total)
+                    }
+                    earlier += message.size
+                    onProgress(earlier.toFloat() / total)
+                    json?.let { message.subject to it }
+                }.toMap()
             }
         }
 
@@ -227,11 +244,21 @@ class MailRepository(context: Context) {
         }
     }
 
-    private fun attachment(part: Part, name: String): String? = when {
+    private fun attachment(part: Part, name: String, onRead: (Int) -> Unit): String? = when {
         part.isMimeType("multipart/*") -> (part.content as Multipart).let { mp ->
-            (0 until mp.count).firstNotNullOfOrNull { attachment(mp.getBodyPart(it), name) }
+            (0 until mp.count).firstNotNullOfOrNull { attachment(mp.getBodyPart(it), name, onRead) }
         }
-        part.fileName == name -> part.inputStream.use { it.readBytes().toString(Charsets.UTF_8) }
+        part.fileName == name -> part.inputStream.use { input ->
+            val out = ByteArrayOutputStream()
+            val buffer = ByteArray(READ_BUFFER)
+            while (true) {
+                val count = input.read(buffer)
+                if (count < 0) break
+                out.write(buffer, 0, count)
+                onRead(out.size())
+            }
+            out.toByteArray().toString(Charsets.UTF_8)
+        }
         else -> null
     }
 
@@ -286,6 +313,7 @@ class MailRepository(context: Context) {
             put("mail.imaps.connectiontimeout", "10000")
             put("mail.imaps.timeout", "20000")
             put("mail.imaps.peek", "true")
+            put("mail.imaps.fetchsize", FETCH_SIZE)
         }
         val store = Session.getInstance(props).getStore("imaps")
         store.connect(IMAP_HOST, address, password)
@@ -386,6 +414,12 @@ class MailRepository(context: Context) {
         const val IMAP_HOST = "imap.mail.yahoo.com"
         const val BACKUP_FOLDER = "CogniTools"
         const val FETCH_COUNT = 30
+        // A body part comes in pieces of this size, one round trip each: JavaMail's 16 KB took 47 s on
+        // a 1.2 MB journal issue.
+        const val FETCH_SIZE = "262144"
+        const val READ_BUFFER = 16 * 1024
+        // Encoded bytes per decoded one: 57 bytes make a line of 76 characters and its line break.
+        const val BASE64_OVERHEAD = 78.0 / 57
         const val PREVIEW_LENGTH = 160
         const val MAX_INLINE_IMAGE = 300_000
         val WHITESPACE = Regex("\\s+")

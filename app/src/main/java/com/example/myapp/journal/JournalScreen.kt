@@ -1,6 +1,7 @@
 package com.example.myapp.journal
 
 import android.net.Uri
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -46,9 +47,9 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.ThumbDown
 import androidx.compose.material.icons.outlined.ThumbUp
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -119,6 +120,25 @@ private data class NoteTarget(val id: String?, val title: String, val text: Stri
 /** The item the Todo list dialog is filing, and the line it writes. */
 private data class TodoTarget(val itemId: String, val text: String)
 
+/** The refresh under way: its step and percentage over a bar, which only sweeps while the share is unknown. */
+@Composable
+private fun LoadProgress(load: JournalLoad) {
+    val share by animateFloatAsState(load.share ?: 0f, label = "journal download")
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
+        Text(
+            if (load.share == null) load.step else "${load.step} ${(share * 100).toInt()}%",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(Modifier.height(6.dp))
+        if (load.share == null) {
+            LinearProgressIndicator(Modifier.fillMaxWidth())
+        } else {
+            LinearProgressIndicator(progress = { share }, modifier = Modifier.fillMaxWidth())
+        }
+    }
+}
+
 /**
  * The day's journal as one scroll: the sections in the order the laptop wrote them, each item a card
  * whose full text opens on tap, with its rating, its note and its sources always on it. The arrows
@@ -162,16 +182,12 @@ fun JournalScreen(onBack: () -> Unit, onOpenArticle: (String) -> Unit, onOpenNew
             IconButton(onClick = onOpenNews) {
                 Icon(Icons.Filled.Newspaper, contentDescription = "News")
             }
-            if (loading) {
-                Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
-                }
-            } else {
-                IconButton(onClick = repo::refresh) {
-                    Icon(Icons.Filled.Refresh, contentDescription = "Refresh")
-                }
+            IconButton(onClick = repo::refresh, enabled = loading == null) {
+                Icon(Icons.Filled.Refresh, contentDescription = "Refresh")
             }
         }
+
+        loading?.let { LoadProgress(it) }
 
         error?.let {
             ErrorText(message = "Error: $it", onDismiss = repo::clearError, modifier = Modifier.padding(horizontal = 16.dp))
@@ -179,11 +195,13 @@ fun JournalScreen(onBack: () -> Unit, onOpenArticle: (String) -> Unit, onOpenNew
 
         if (issue == null) {
             Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
-                Text(
-                    if (loading) "Loading the journal…" else "No journal yet. Refresh to fetch it.",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                if (loading == null) {
+                    Text(
+                        "No journal yet",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
             return@Column
         }

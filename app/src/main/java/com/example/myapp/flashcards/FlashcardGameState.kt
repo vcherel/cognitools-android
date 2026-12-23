@@ -97,13 +97,13 @@ class FlashcardGameState(
         if (hidePersonal) cards.orEmpty().filter { !FlashcardRepository.isPersonalList(it.listId) }
         else cards.orEmpty()
 
-    // Play all: once nothing is due, the builtin cards never answered right come back early, since one
-    // of them waiting would keep the next list closed with nothing left to play.
+    // Play all: once nothing is due, the cards never answered right come back early, since one of them
+    // waiting would keep the next list closed with nothing left to play.
     private fun dueCards(): List<FlashcardElement> {
         val playable = playable()
         val due = playable.filter { isDue(it) }
         if (due.isNotEmpty() || !isAllListsMode) return due
-        return playable.filter { it.needsWin && !FlashcardRepository.isPersonalList(it.listId) }
+        return playable.filter { it.needsWin }
     }
 
     private val dueState by derivedStateOf {
@@ -123,7 +123,7 @@ class FlashcardGameState(
             hidePersonal = repository.hidePersonal.first()
         }
         cards = if (isAllListsMode) {
-            repository.getPlayAll().also { listWeights = it.weights }.cards
+            repository.getPlayAll(hidePersonal).also { listWeights = it.weights }.cards
         } else {
             repository.getElements(listId)
         }
@@ -149,19 +149,25 @@ class FlashcardGameState(
         return scope.launch { repository.updateElement(card) }
     }
 
-    // Play all: a builtin card's first win may open the next lists, a lost golden card (or undoing either)
-    // closes the lists past its own again. The game takes the new set at once, keeping its own copy of
-    // each card it already holds; the card on screen is swapped out when its list just closed.
+    // Play all: a card's first win may open the next lists, a lost golden card (or undoing either)
+    // closes the lists past its own again, and hiding the personal lists stops them closing anything.
+    // The game takes the new set at once, keeping its own copy of each card it already holds; the card
+    // on screen is swapped out when its list just closed, and an undo can't bring back a closed one.
     private suspend fun syncOpenLists() {
-        val playAll = repository.getPlayAll()
+        val playAll = repository.getPlayAll(hidePersonal)
         val held = cards.orEmpty().associateBy { it.id }
-        val synced = playAll.cards.map { held[it.id] ?: it }
-        if (synced.mapTo(HashSet()) { it.id } == held.keys) return
         listWeights = playAll.weights
-        cards = synced
+        cards = playAll.cards.map { held[it.id] ?: it }
         refillWorkingSet()
+        val playableIds = playable().mapTo(HashSet()) { it.id }
+        lastCard?.let { last ->
+            if (last.id !in playableIds) {
+                canUndo = false
+                lastCard = null
+            }
+        }
         val shown = currentCard
-        if (shown != null && synced.none { it.id == shown.id }) {
+        if (shown != null && shown.id !in playableIds) {
             showDefinition = false
             draw(dueState.cards.weightedRandom())
         } else {
@@ -170,7 +176,7 @@ class FlashcardGameState(
     }
 
     private fun movesFrontier(before: FlashcardElement, after: FlashcardElement): Boolean =
-        isAllListsMode && before.needsWin != after.needsWin && !FlashcardRepository.isPersonalList(after.listId)
+        isAllListsMode && before.needsWin != after.needsWin
 
     // A member leaves the working set as soon as it graduates or stops being due (a win schedules
     // it minutes away), so a waiting card never holds a slot another due difficult card could use.
@@ -238,16 +244,9 @@ class FlashcardGameState(
     /** The card on screen is swapped out at once when its list just got hidden. */
     fun toggleHidePersonal() {
         hidePersonal = !hidePersonal
-        scope.launch { repository.setHidePersonal(hidePersonal) }
-        refillWorkingSet()
-        val card = currentCard
-        if (hidePersonal && card != null && FlashcardRepository.isPersonalList(card.listId)) {
-            showDefinition = false
-            canUndo = false
-            lastCard = null
-            draw(dueState.cards.weightedRandom())
-        } else {
-            pickIfIdle()
+        scope.launch {
+            repository.setHidePersonal(hidePersonal)
+            syncOpenLists()
         }
     }
 

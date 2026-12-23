@@ -329,16 +329,16 @@ class FlashcardRepository(private val context: Context) {
 
     /**
      * The cards Play all draws from, with each list's draw weight. The lists screen order is the
-     * priority: walking down it, the personal lists are always open, and the builtin ones open up to
-     * and including the first holding a card never answered right (or not since a lost golden card
-     * reset it, see [FlashcardElement.needsWin]), so a list dragged below that one closes
-     * and one dragged above it becomes the next to learn. A list weighs 1 / (its rank among the open
-     * ones + 1). The game itself leaves out the personal lists while [hidePersonal] is on.
+     * priority: walking down it, the lists open up to and including the first holding a card never
+     * answered right (or not since a lost golden card reset it, see [FlashcardElement.needsWin]), so
+     * a list dragged below that one closes and one dragged above it becomes the next to learn. A list
+     * weighs 1 / (its rank among the open ones + 1). With [hidePersonal] the personal lists close
+     * nothing, since the game leaves their cards out.
      */
-    suspend fun getPlayAll(): PlayAll {
+    suspend fun getPlayAll(hidePersonal: Boolean): PlayAll {
         val byList = dao.getAllElements().groupBy { it.listId }
         val needingWin = byList.filterValues { cards -> cards.any { it.needsWin } }.keys
-        val open = openListIds(dao.getLists().map { it.id }, needingWin)
+        val open = openListIds(dao.getLists().map { it.id }, needingWin, hidePersonal)
         return PlayAll(
             cards = open.flatMap { byList[it].orEmpty() },
             weights = open.withIndex().associate { (rank, id) -> id to 1.0 / (rank + 1) }
@@ -350,18 +350,9 @@ class FlashcardRepository(private val context: Context) {
 
     companion object {
         /** The lists Play all opens, in [order]: see [getPlayAll]. */
-        fun openListIds(order: List<String>, needingWin: Set<String>): List<String> {
-            val open = mutableListOf<String>()
-            var frontierReached = false
-            for (id in order) {
-                if (isPersonalList(id)) {
-                    open += id
-                } else if (!frontierReached) {
-                    open += id
-                    frontierReached = id in needingWin
-                }
-            }
-            return open
+        fun openListIds(order: List<String>, needingWin: Set<String>, hidePersonal: Boolean): List<String> {
+            val frontier = order.indexOfFirst { it in needingWin && !(hidePersonal && isPersonalList(it)) }
+            return if (frontier < 0) order else order.take(frontier + 1)
         }
 
         private val seedVersionKey = intPreferencesKey("seed_version")

@@ -116,9 +116,12 @@ fun FlashcardListsScreen(navController: NavController) {
         if (!reorderableState.isAnyItemDragging) localLists = lists
     }
     val needingWin by remember(repository) { repository.observeListsNeedingWin() }.collectAsState(initial = null)
+    val hidePersonal by repository.hidePersonal.collectAsState(initial = null)
     // Follows the dragged order live, so a list dropped past the frontier greys at once
-    val openIds = remember(localLists, needingWin) {
-        needingWin?.let { FlashcardRepository.openListIds(localLists.map { it.id }, it).toSet() }
+    val openIds = remember(localLists, needingWin, hidePersonal) {
+        val needing = needingWin ?: return@remember null
+        val hide = hidePersonal ?: return@remember null
+        FlashcardRepository.openListIds(localLists.map { it.id }, needing, hide).toSet()
     }
     var wasDragging by remember { mutableStateOf(false) }
     LaunchedEffect(reorderableState.isAnyItemDragging) {

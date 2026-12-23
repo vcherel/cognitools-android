@@ -23,6 +23,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
+/** A step of a refresh, with the share of it done when that is known. */
+data class JournalLoad(val step: String, val share: Float? = null)
+
 /**
  * The daily journal the laptop writes (~/Documents/Code/daily-journal). Issues arrive as files in the
  * Yahoo mailbox's Journal folder and are kept in filesDir; the feedback given on one is written next
@@ -59,8 +62,9 @@ class JournalRepository(context: Context) {
     private val _positions = MutableStateFlow(JournalPositions())
     val positions: StateFlow<JournalPositions> = _positions.asStateFlow()
 
-    private val _loading = MutableStateFlow(false)
-    val loading: StateFlow<Boolean> = _loading.asStateFlow()
+    private val _loading = MutableStateFlow<JournalLoad?>(null)
+    /** What the running [refresh] is doing, null when there is none. */
+    val loading: StateFlow<JournalLoad?> = _loading.asStateFlow()
 
     private val _error = MutableStateFlow<String?>(null)
     val error: StateFlow<String?> = _error.asStateFlow()
@@ -104,20 +108,22 @@ class JournalRepository(context: Context) {
 
     /** Fetches the issues not on the phone yet or updated since, then sends whatever feedback is still waiting. */
     fun refresh() {
-        if (_loading.value) return
-        _loading.value = true
+        if (!_loading.compareAndSet(null, JournalLoad("Connecting"))) return
         _error.value = null
         scope.launch {
             try {
                 val known = _issues.value.associate { "journal_${it.date}.json" to issueFile(it.date).lastModified() }
-                val fresh = appContext.mailRepository.readFiles(FOLDER, "journal_", known)
+                val fresh = appContext.mailRepository.readFiles(FOLDER, "journal_", known) { share ->
+                    _loading.value = JournalLoad("Downloading", share)
+                }
                 fresh.forEach { (name, json) -> File(dir, name).writeAtomically(json) }
                 if (fresh.isNotEmpty()) loadLocal()
+                if (pending().isNotEmpty()) _loading.value = JournalLoad("Sending feedback")
                 push()
             } catch (e: Exception) {
                 _error.value = userMessage(e)
             } finally {
-                _loading.value = false
+                _loading.value = null
             }
         }
     }
