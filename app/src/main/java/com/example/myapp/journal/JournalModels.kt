@@ -19,6 +19,7 @@ data class JournalAlt(
     val image: String = "",
     val imageCaption: String = "",
     val video: String = "",
+    val map: String = "",
     val diagram: String = "",
     val tables: List<String> = emptyList()
 )
@@ -39,6 +40,8 @@ data class JournalItem(
     val imageCaption: String,
     /** An https video file URL (a Tendances & shitposts post), streamed when played, blank when the item has none. */
     val video: String = "",
+    /** A locator map the laptop drew for the item, as a PNG data URI, blank when it has none. */
+    val map: String = "",
     /** A schema the laptop drew for the item, as a PNG data URI, blank when it has none. */
     val diagram: String,
     /** The body's tables the laptop drew, as PNG data URIs, each placed by a `[table N]` line of [body]. */
@@ -140,6 +143,7 @@ fun parseIssue(raw: String): JournalIssue {
                         image = item.optString("image"),
                         imageCaption = item.text("image_caption"),
                         video = item.optString("video"),
+                        map = item.optString("map"),
                         diagram = item.optString("diagram"),
                         tables = item.optJSONArray("tables").stringList(),
                         check = item.optString("check"),
@@ -156,6 +160,7 @@ fun parseIssue(raw: String): JournalIssue {
                                 image = it.optString("image"),
                                 imageCaption = it.text("image_caption"),
                                 video = it.optString("video"),
+                                map = it.optString("map"),
                                 diagram = it.optString("diagram"),
                                 tables = it.optJSONArray("tables").stringList()
                             )
@@ -211,7 +216,8 @@ fun parseFeedback(raw: String): JournalFeedback {
 
 sealed interface BodyBlock {
     data class Text(val text: String) : BodyBlock
-    data class Picture(val uri: String) : BodyBlock
+    data class Picture(val uri: String, val caption: String = "") : BodyBlock
+    data class Video(val url: String) : BodyBlock
     /** A Markdown table the laptop left as text, header row first. */
     data class Table(val rows: List<List<String>>) : BodyBlock
     /** A post quoted as `> ` lines, with the `— author · count` line after it split into its two parts. */
@@ -220,19 +226,30 @@ sealed interface BodyBlock {
 
 private val ATTRIBUTION = Regex("""^[—–]\s*(.+?)(?:\s+·\s+(.+))?$""")
 
+private val VISUAL_MARK = Regex("""^\[(\w+)]$""")
 private val TABLE_MARK = Regex("""^\[table (\d+)]$""")
 private val TABLE_SEPARATOR = Regex("""^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$""")
 
 private fun tableCells(line: String): List<String> =
     line.trim().removePrefix("|").removeSuffix("|").split("|").map { it.replace("**", "").replace("`", "").trim() }
 
-/** The body cut into text, the drawn tables at their `[table N]` lines (any never placed at the end),
- *  the Markdown tables left as text and the quoted posts with their attribution. */
-fun bodyBlocks(body: String, tables: List<String>): List<BodyBlock> {
+/** The item's picture, video, map and diagram by the name of the body line that places each (`[map]`). */
+fun JournalItem.visuals(): Map<String, BodyBlock> = buildMap {
+    if (image.isNotBlank()) put("image", BodyBlock.Picture(image, imageCaption))
+    if (video.isNotBlank()) put("video", BodyBlock.Video(video))
+    if (map.isNotBlank()) put("map", BodyBlock.Picture(map))
+    if (diagram.isNotBlank()) put("diagram", BodyBlock.Picture(diagram))
+}
+
+/** The body cut into text, the [visuals] at the lines naming them (any never placed at the top), the
+ *  drawn tables at their `[table N]` lines (any never placed at the end), the Markdown tables left as
+ *  text and the quoted posts with their attribution. */
+fun bodyBlocks(body: String, tables: List<String>, visuals: Map<String, BodyBlock> = emptyMap()): List<BodyBlock> {
     val lines = body.lines()
     val blocks = mutableListOf<BodyBlock>()
     val text = mutableListOf<String>()
     val placed = mutableSetOf<Int>()
+    val unplaced = visuals.toMutableMap()
     fun flush() {
         text.joinToString("\n").trim('\n').takeIf { it.isNotBlank() }?.let { blocks += BodyBlock.Text(it) }
         text.clear()
@@ -241,7 +258,12 @@ fun bodyBlocks(body: String, tables: List<String>): List<BodyBlock> {
     while (i < lines.size) {
         val line = lines[i].trim()
         val mark = TABLE_MARK.matchEntire(line)?.groupValues?.get(1)?.toInt()?.minus(1)
-        if (mark != null && mark in tables.indices) {
+        val visual = VISUAL_MARK.matchEntire(line)?.groupValues?.get(1)?.let(unplaced::remove)
+        if (visual != null) {
+            flush()
+            blocks += visual
+            i++
+        } else if (mark != null && mark in tables.indices) {
             flush()
             blocks += BodyBlock.Picture(tables[mark])
             placed += mark
@@ -272,7 +294,7 @@ fun bodyBlocks(body: String, tables: List<String>): List<BodyBlock> {
     }
     flush()
     tables.indices.filter { it !in placed }.forEach { blocks += BodyBlock.Picture(tables[it]) }
-    return blocks
+    return unplaced.values + blocks
 }
 
 private fun JSONArray.objects(): List<JSONObject> = (0 until length()).map(::getJSONObject)

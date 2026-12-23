@@ -68,6 +68,25 @@ class BodyBlocksTest {
     }
 
     @Test
+    fun visualsGoAtTheirMarksAndUnplacedOnesAtTheTop() {
+        val visuals = mapOf(
+            "image" to BodyBlock.Picture("https://a.fr/a.jpg", "A bridge."),
+            "map" to BodyBlock.Picture("data:map"),
+            "diagram" to BodyBlock.Picture("data:diagram")
+        )
+        assertEquals(
+            listOf(
+                visuals["image"],
+                BodyBlock.Text("Intro."),
+                visuals["map"],
+                BodyBlock.Text("How it works."),
+                visuals["diagram"]
+            ),
+            bodyBlocks("Intro.\n\n[map]\n\nHow it works.\n\n[diagram]", emptyList(), visuals)
+        )
+    }
+
+    @Test
     fun aMarkWithoutItsTableStaysText() {
         assertEquals(listOf(BodyBlock.Text("[table 2]")), bodyBlocks("[table 2]", emptyList()))
     }

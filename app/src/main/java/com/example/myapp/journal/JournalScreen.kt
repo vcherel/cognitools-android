@@ -550,6 +550,7 @@ private fun JournalItemCard(
         image = alt.image,
         imageCaption = alt.imageCaption,
         video = alt.video,
+        map = alt.map,
         diagram = alt.diagram,
         tables = alt.tables
     )
@@ -592,33 +593,8 @@ private fun JournalItemCard(
             }
             Spacer(Modifier.height(6.dp))
             Text(view.summary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(end = 8.dp))
-            if (expanded && view.image.isNotBlank()) {
-                ItemPicture(
-                    view.image,
-                    Modifier.padding(top = 8.dp, end = 8.dp).fillMaxWidth().heightIn(max = 400.dp).clickable { fullPicture = view.image },
-                    ContentScale.Fit
-                )
-                if (view.imageCaption.isNotBlank()) {
-                    Text(
-                        view.imageCaption,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp, end = 8.dp)
-                    )
-                }
-            }
-            if (expanded && view.video.isNotBlank()) {
-                ItemVideo(view.video, Modifier.padding(top = 8.dp, end = 8.dp).fillMaxWidth().height(300.dp))
-            }
-            if (expanded && view.diagram.isNotBlank()) {
-                ItemPicture(
-                    view.diagram,
-                    Modifier.padding(top = 8.dp, end = 8.dp).fillMaxWidth().clickable { fullPicture = view.diagram },
-                    ContentScale.FillWidth
-                )
-            }
-            if (expanded && view.body.isNotBlank()) {
-                remember(view.body, view.tables) { bodyBlocks(view.body, view.tables) }.forEach { block ->
+            if (expanded) {
+                remember(view) { bodyBlocks(view.body, view.tables, view.visuals()) }.forEach { block ->
                     Spacer(Modifier.height(8.dp))
                     when (block) {
                         is BodyBlock.Text -> Text(
@@ -626,11 +602,28 @@ private fun JournalItemCard(
                             style = MaterialTheme.typography.bodyLarge,
                             modifier = Modifier.padding(end = 8.dp)
                         )
-                        is BodyBlock.Picture -> ItemPicture(
-                            block.uri,
-                            Modifier.padding(end = 8.dp).fillMaxWidth().clickable { fullPicture = block.uri },
-                            ContentScale.FillWidth
-                        )
+                        is BodyBlock.Picture -> {
+                            // The laptop's own drawings (data URIs) fill the width, photos stop at a height.
+                            val drawn = block.uri.startsWith("data:")
+                            ItemPicture(
+                                block.uri,
+                                Modifier
+                                    .padding(end = 8.dp)
+                                    .fillMaxWidth()
+                                    .then(if (drawn) Modifier else Modifier.heightIn(max = 400.dp))
+                                    .clickable { fullPicture = block.uri },
+                                if (drawn) ContentScale.FillWidth else ContentScale.Fit
+                            )
+                            if (block.caption.isNotBlank()) {
+                                Text(
+                                    block.caption,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(top = 4.dp, end = 8.dp)
+                                )
+                            }
+                        }
+                        is BodyBlock.Video -> ItemVideo(block.url, Modifier.padding(end = 8.dp).fillMaxWidth().height(300.dp))
                         is BodyBlock.Table -> BodyTable(block.rows)
                         is BodyBlock.Quote -> BodyQuote(block)
                     }
