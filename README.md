@@ -156,7 +156,7 @@ uv run --with pre-commit pre-commit install
 The JVM unit tests cover the pure logic (the Deezer stream decryption, the puzzle generator, the epub parser, the RSS extraction, the translation parsing, the spaced repetition scheduler, the calendar and workout schedules, the Todo list reminders, the verification code detection, the saved MP3 tagging, the Movies note episode bump). `-PskipPuzzleTests` leaves out the 2 minute generator test, as the pre-push hook does unless the generator changed:
 
 ```bash
-./gradlew :app:testReleaseUnitTest -PskipPuzzleTests
+uv run --no-project src/gradle.py :app:testReleaseUnitTest -PskipPuzzleTests
 ```
 
 Three scripts drive the app on the connected phone. `frame_stats.py` runs a fixed navigation journey and prints the janky frames per step, to compare two builds. `regenerate_profile.py` records the baseline profile (about 10 to 15 minutes, with the phone unlocked once the APKs are built), checks that every screen the journey opens made it into the profile, and sends any test note the journey left behind to the notes trash. `import_flashcards.py` pushes a flashcards JSON bundle to the app's external files folder and imports it through a broadcast only the adb shell can send, which replaces the cards it holds by id:

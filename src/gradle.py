@@ -1,4 +1,7 @@
 # Runs Gradle and prints one progress line per task, counted against the same build's last total.
+# Runs wait for each other: two at once in the same tree corrupt the incremental compile.
+# Also a command: `uv run --no-project src/gradle.py <gradle arguments>`.
+import fcntl
 import json
 import subprocess
 import sys
@@ -6,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 COUNTS = ROOT / "build/gradle_task_counts.json"
+LOCK = ROOT / ".gradle/one_run_at_a_time.lock"
 
 
 def load_counts():
@@ -16,6 +20,17 @@ def load_counts():
 
 
 def gradle(label, *args):
+    LOCK.parent.mkdir(exist_ok=True)
+    with LOCK.open("w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print(f"{label}: waiting for another Gradle run", flush=True)
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        run(label, *args)
+
+
+def run(label, *args):
     key = " ".join(args)
     counts = load_counts()
     total = counts.get(key)
@@ -36,3 +51,7 @@ def gradle(label, *args):
     counts[key] = done
     COUNTS.parent.mkdir(exist_ok=True)
     COUNTS.write_text(json.dumps(counts, indent=1))
+
+
+if __name__ == "__main__":
+    gradle("gradle", *sys.argv[1:])
