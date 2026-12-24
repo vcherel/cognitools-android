@@ -344,7 +344,9 @@ def main():
     parser = argparse.ArgumentParser(description="Build the Mers et océans (carte) list.")
     parser.add_argument("--sheet", nargs="+", metavar="KEY", help="only render these cards side by side")
     parser.add_argument("--list", action="store_true", help="only print every card key and answer")
-    parser.add_argument("--write", nargs="+", metavar="KEY", help="only write these cards' pictures")
+    parser.add_argument(
+        "--write", nargs="+", metavar="KEY", help="only write these cards' pictures, and the seed"
+    )
     args = parser.parse_args()
     cards = catalog()
     if args.list:
@@ -360,8 +362,7 @@ def main():
         _, *spec = cards[key]
         (MAPS_DIR / f"sea-{key}.webp").write_bytes(encode(render(*spec, data)))
         print(f"{i}/{len(keys)} {key}", flush=True)
-    if not args.write:
-        write_seed(cards)
+    write_seed(cards)
 
 
 if __name__ == "__main__":
