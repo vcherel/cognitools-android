@@ -1,10 +1,16 @@
 package com.example.myapp.notes
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import com.example.myapp.AppSnackbar
 import com.example.myapp.BACKGROUND_SEND_DELAY_MS
+import com.example.myapp.claudeNoteSync
 import com.example.myapp.deezerRepository
+import com.example.myapp.flashcards.AppDatabase
 import com.example.myapp.mailRepository
 import com.example.myapp.notesLists
+import com.example.myapp.plural
 import com.example.myapp.retryUntilSent
 import com.example.myapp.writeAtomically
 import java.io.File
@@ -15,18 +21,20 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 /**
  * The Claude note's round trip with the laptop's `/claude-note` skill (~/Documents/Code/daily-journal).
  * The note goes to the mailbox's Journal folder a few seconds after it changes (retried until it
  * goes through, and sent at once when the app goes to the background); the skill answers
- * with the lines it solved, one `claude_solved_<time>.json` per send, which the note's refresh
- * button removes from the note and then deletes from the mailbox.
+ * with the lines it solved, one `claude_solved_<time>.json` per send. They leave the note, and their
+ * files the mailbox, each time the app comes to the front and right after a new version is installed.
  */
 class ClaudeNoteSync(context: Context) {
     private val appContext = context.applicationContext
@@ -34,7 +42,12 @@ class ClaudeNoteSync(context: Context) {
     private val logsSentFile = File(appContext.filesDir, "music_logs_sent.txt")
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val uploadLock = Mutex()
+    private val solvedLock = Mutex()
     @Volatile private var latest: String? = null
+
+    // Main thread only: the note editor on screen, and whether a removal is waiting for it.
+    private var editor: NoteEditorState? = null
+    private var postponed = false
 
     init {
         scope.launch {
@@ -81,30 +94,63 @@ class ClaudeNoteSync(context: Context) {
         logsSentFile.writeAtomically(hash)
     }
 
-    /** The lines the laptop solved, oldest send first, and the files they came in. */
-    class Solved(val lines: List<String>, val files: Set<String>)
-
-    suspend fun fetchSolved(): Solved {
-        val files = appContext.mailRepository.readFiles(FOLDER, SOLVED_PREFIX, emptyMap())
-        val lines = files.toSortedMap().values.flatMap { json ->
-            val array = JSONObject(json).getJSONArray("lines")
-            List(array.length()) { array.getString(it) }
-        }
-        return Solved(lines, files.keys)
+    /** [removeSolved] in the background, silent when it fails: the next app opening tries again. */
+    fun removeSolvedInBackground() {
+        scope.launch { runCatching { removeSolved() } }
     }
 
     /**
-     * Deletes the solved [files] from the mailbox and sends the note's new [content], in the
-     * background so the refresh reports as soon as the lines are gone. A failed delete is harmless:
-     * the next refresh finds the lines already removed.
+     * Takes the lines the laptop solved out of the note, then deletes their files from the mailbox
+     * and sends the note's new text. A failed delete is harmless: the next run finds the lines
+     * already removed. A note being typed in is left alone, files included, until the editor is done.
      */
-    fun clearSolved(files: Set<String>, content: String) {
-        scope.launch {
-            runCatching {
-                if (files.isNotEmpty()) appContext.mailRepository.deleteFiles(FOLDER, files)
-                upload(content)
+    suspend fun removeSolved() {
+        if (!solvedLock.tryLock()) return
+        try {
+            val note = appContext.notesLists.notes.filterNotNull().first()
+                .firstOrNull { it.title.trim().equals(CLAUDE_NOTE_TITLE, ignoreCase = true) } ?: return
+            val files = appContext.mailRepository.readFiles(FOLDER, SOLVED_PREFIX, emptyMap())
+            if (files.isEmpty()) return
+            val solved = files.toSortedMap().values.flatMap { json ->
+                val array = JSONObject(json).getJSONArray("lines")
+                List(array.length()) { array.getString(it) }
             }
+            val (content, removed) = withContext(Dispatchers.Main) { applySolved(note.id, solved) } ?: return
+            if (removed > 0) AppSnackbar.show("$removed solved line${plural(removed)} removed")
+            appContext.mailRepository.deleteFiles(FOLDER, files.keys)
+            upload(content)
+        } finally {
+            solvedLock.unlock()
         }
+    }
+
+    // The note's text without the solved lines and how many went, null when it has to wait. An open
+    // editor holds the text itself and would write the old one back over a change made under it.
+    private suspend fun applySolved(noteId: String, solved: List<String>): Pair<String, Int>? {
+        editor?.takeIf { it.id == noteId }?.let { open ->
+            return open.removeSolved(solved).also { postponed = it == null }
+        }
+        val dao = AppDatabase.get(appContext).noteDao()
+        val note = dao.getNote(noteId) ?: return null
+        val result = withSolvedRemoved(note.content, solved)
+        if (result.second > 0) dao.upsertNote(note.copy(content = result.first))
+        return result
+    }
+
+    fun editorOpened(state: NoteEditorState) {
+        editor = state
+    }
+
+    fun editorClosed(state: NoteEditorState) {
+        if (editor === state) editor = null
+        retryPostponed()
+    }
+
+    /** Runs the removal that found the note being typed in, now that it no longer is. */
+    fun retryPostponed() {
+        if (!postponed) return
+        postponed = false
+        removeSolvedInBackground()
     }
 
     private companion object {
@@ -113,6 +159,22 @@ class ClaudeNoteSync(context: Context) {
         const val LOGS_NAME = "music_logs.json"
         const val SOLVED_PREFIX = "claude_solved_"
         const val UPLOAD_DELAY_MS = 5_000L
+    }
+}
+
+/** Removes the solved lines as soon as a new version of the app is installed. */
+class ClaudeNoteReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
+        val app = context.applicationContext
+        val pending = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                runCatching { app.claudeNoteSync.removeSolved() }
+            } finally {
+                pending.finish()
+            }
+        }
     }
 }
 

@@ -27,6 +27,8 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.myapp.calendar.calendarToJson
+import com.example.myapp.cars.CarCountStore
+import com.example.myapp.cars.toJson
 import com.example.myapp.flashcards.AppDatabase
 import com.example.myapp.notes.notesToJson
 import kotlinx.coroutines.CoroutineScope
@@ -60,12 +62,13 @@ private suspend fun backupJson(context: Context): String {
         .put("notes", notesToJson(db.noteDao().getNotes()))
         .put("flashcards", context.flashcardRepository.backupJson())
         .put("calendar", calendarToJson(db.calendarDao().getAll()))
+        .put("cars", CarCountStore(context).load().toJson())
         .toString(2)
 }
 
 /**
- * Writes one bundle of the notes, flashcards and calendar to Téléchargements and uploads it to
- * Yahoo, keeping the [KEEP_BACKUPS] newest in both places, then says in a toast where it landed.
+ * Writes one bundle of the notes, flashcards, calendar and car counts to Téléchargements and uploads it
+ * to Yahoo, keeping the [KEEP_BACKUPS] newest in both places, then says in a toast where it landed.
  */
 private fun saveBackup(context: Context): Job = backupScope.launch {
     val fileName = "${BACKUP_STEM}_${LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE)}.json"

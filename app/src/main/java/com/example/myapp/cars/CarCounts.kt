@@ -104,10 +104,12 @@ class CarCountStore(context: Context) {
     }
 
     fun save(counts: CarCounts) {
-        val json = JSONObject()
-            .put("session", JSONObject(counts.session.filterValues { it > 0 }))
-            .put("total", JSONObject(counts.total.filterValues { it > 0 }))
-            .put("custom", JSONArray(counts.custom))
-        file.writeAtomically(json.toString())
+        file.writeAtomically(counts.toJson().toString())
     }
 }
+
+/** The shape of the saved file, and of the counts in the app's backup. */
+fun CarCounts.toJson(): JSONObject = JSONObject()
+    .put("session", JSONObject(session.filterValues { it > 0 }))
+    .put("total", JSONObject(total.filterValues { it > 0 }))
+    .put("custom", JSONArray(custom))

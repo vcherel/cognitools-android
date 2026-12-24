@@ -78,7 +78,7 @@ Root package (shared/misc):
 - `BottomFadeOverlay.kt`: shared fade out gradient overlay composable
 - `Snackbar.kt`: AppSnackbar, the app wide snackbar screens post undo actions through
 - `SearchHistory.kt`: recent search terms per surface (notes, cities, Deezer, news) and the RecentSearchChips row
-- `Backup.kt`: the menu's save button (its icon ages with the last Yahoo copy); one `cognitools_backup_<date>.json` bundle of the notes, flashcards and calendar, written to Téléchargements and uploaded to Yahoo, keeping the 3 newest in each place. Nothing in the app restores it
+- `Backup.kt`: the menu's save button (its icon ages with the last Yahoo copy); one `cognitools_backup_<date>.json` bundle of the notes, flashcards, calendar and car counts, written to Téléchargements and uploaded to Yahoo, keeping the 3 newest in each place. Nothing in the app restores it
 - `Random.kt`: random number generator tool screen
 - `Volume.kt`: volume booster foreground service and its screen
 - `Wikipedia.kt`: random Wikipedia article tool screen
@@ -239,7 +239,7 @@ Root package (shared/misc):
 - `NoteSyncActions.kt`: the flows the editor triggers across the Courses/Ingrédients/model notes (move, add, re-sort, reconcile) and the batch state behind the reconcile dialog
 - `IngredientSync.kt`: the pure text side of that sync, parsing the `Modèle courses` note and rendering Courses and Ingrédients from it
 - `IngredientDialogs.kt`: the reconcile dialog and the add-an-item name prompt
-- `ClaudeNoteSync.kt`: the Claude note's round trip with the laptop's `/claude-note` skill (`~/Documents/Code/daily-journal`); the note uploaded to the Journal folder a few seconds after it changes, the solved lines the skill sends back, removed by the note's refresh button (`withSolvedRemoved`, JVM tested) and then deleted from the mailbox; each upload also sends the Music tool's error and crossfade logs as `music_logs.json` when they changed
+- `ClaudeNoteSync.kt`: the Claude note's round trip with the laptop's `/claude-note` skill (`~/Documents/Code/daily-journal`); the note uploaded to the Journal folder a few seconds after it changes, the solved lines the skill sends back, removed (`withSolvedRemoved`, JVM tested) and then deleted from the mailbox each time the app comes to the front (`MainActivity.onStart`) and right after an install (ClaudeNoteReceiver), through the open editor when the note is on screen, once it is no longer being typed in; each upload also sends the Music tool's error and crossfade logs as `music_logs.json` when they changed
 - `TodoNote.kt`: `withTodoSections` (the `--- Attente` and `--- Week-end` separators the Todo list always carries, added back at app start and on every add), `addToTodoNote`, the unchecked item appended to the active block or to a section, written by the journal's per item button, and `findTodoNote`
 - `TodoReminders.kt`: the Todo list notifications, the unchecked items left plus the calendar tasks still to do today (daily, an hour after the workout slot whether or not the workout reminder fires, an exact alarm when allowed, moved by `WorkoutReminder.setTimes`), the same active block again at random about every 4 hours (no calendar tasks), those under `--- Attente` (random, about every 3 days, drawn between half and one and a half times its mean and pushed out of the night), and those under `--- Week-end` (every Friday at 18:00); `todoItems`, `nextDailyTodoReminder`, `nextTodoReminder` and `nextWeekendReminder` are pure, covered by a JVM unit test
 

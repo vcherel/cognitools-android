@@ -78,8 +78,9 @@ fun CarCounterScreen(onBack: () -> Unit) {
     var adding by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        counts = withContext(Dispatchers.IO) { store.load() }
-        logos = withContext(Dispatchers.IO) { loadCarLogos(context) }
+        val (loadedCounts, loadedLogos) = withContext(Dispatchers.IO) { store.load() to loadCarLogos(context) }
+        logos = loadedLogos
+        counts = loadedCounts
     }
 
     // Every state before a change made since the screen opened, the latest last, for the Undo button.
@@ -140,6 +141,8 @@ fun CarCounterScreen(onBack: () -> Unit) {
                 }
             }
         }
+        // Drawn before the counts load, the grid would sort itself on screen and scroll after its first tile.
+        if (counts == null) return@Column
         Spacer(Modifier.height(8.dp))
         Ranking(order, current.session, logos)
         Spacer(Modifier.height(12.dp))

@@ -151,6 +151,11 @@ class MainActivity : ComponentActivity() {
         galleryRoute?.second?.let { AppSnackbar.show(it) }
     }
 
+    override fun onStart() {
+        super.onStart()
+        if (!lockedSession) claudeNoteSync.removeSolvedInBackground()
+    }
+
     // Swiping the app out of recents kills the process before a pending upload's delay ends.
     override fun onStop() {
         super.onStop()

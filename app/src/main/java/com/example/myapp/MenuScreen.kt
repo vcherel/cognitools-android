@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -121,6 +122,9 @@ private val BigRightWidth = 70.dp
 // before the pinned query answers.
 private var lastSomethingPinned = false
 
+// The counts as last read, so coming back to the menu draws its tiles on the first frame. Null until the first read.
+private var lastUsage: Map<String, Int>? = null
+
 @Composable
 fun MenuScreen(
     isDarkMode: Boolean,
@@ -138,16 +142,21 @@ fun MenuScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val usageStore = remember(context) { MenuUsageStore(context) }
-    val usage by usageStore.counts.collectAsState(initial = emptyMap())
+    val usage by usageStore.counts.collectAsState(initial = lastUsage)
+    SideEffect { lastUsage = usage }
     var showClicks by remember { mutableStateOf(false) }
-    fun badge(id: String) = if (showClicks) usage[id] else null
+    fun badge(id: String) = if (showClicks) usage?.get(id) else null
 
-    // Big and small tools ranked together, most used first, A to Z between equal counts.
-    val rows = menuRows(
-        (BigTools + SmallTools).sortedWith(
-            compareByDescending<MenuTool> { usage[it.id] ?: 0 }.thenBy { it.label.deaccented() }
+    // Big and small tools ranked together, most used first, A to Z between equal counts. Nothing until
+    // the counts are read, and one order per visit, so no tile moves on screen, not even on the tap that opens it.
+    val rows = remember(usage != null) {
+        val counts = usage ?: return@remember emptyList()
+        menuRows(
+            (BigTools + SmallTools).sortedWith(
+                compareByDescending<MenuTool> { counts[it.id] ?: 0 }.thenBy { it.label.deaccented() }
+            )
         )
-    )
+    }
 
     fun open(id: String, action: () -> Unit) {
         scope.launch { usageStore.recordClick(id) }

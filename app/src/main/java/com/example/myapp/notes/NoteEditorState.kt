@@ -174,6 +174,17 @@ class NoteEditorState(noteId: String, private val dao: NoteDao, private val scop
         save()
     }
 
+    /**
+     * Takes the lines the laptop [solved] out of the note: its new text and how many went, or null
+     * while the note is loading or being typed in.
+     */
+    fun removeSolved(solved: List<String>): Pair<String, Int>? {
+        if (lastSaved == null || isEditing) return null
+        val result = withSolvedRemoved(content, solved)
+        if (result.second > 0) saveContent(result.first)
+        return result
+    }
+
     /** Steps back to the previous snapshot on the undo stack, one step per call. */
     fun undo() {
         if (undoStack.isEmpty()) return

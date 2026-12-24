@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -27,10 +26,8 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.Title
 import androidx.compose.material.icons.filled.VerticalAlignCenter
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -76,9 +73,7 @@ data class NoteEditorBarState(
     val hasContent: Boolean,
     val isCoursesNote: Boolean,
     val isIngredientsNote: Boolean,
-    val isCoursesModelNote: Boolean,
-    val isClaudeNote: Boolean,
-    val claudeRefreshing: Boolean
+    val isCoursesModelNote: Boolean
 )
 
 /** What the bar's buttons and menu entries do. All of them act on the note the editor holds. */
@@ -99,8 +94,7 @@ data class NoteEditorBarActions(
     val onCopyContent: () -> Unit,
     val onClearContent: () -> Unit,
     val onToggleInlineMarker: (String) -> Unit,
-    val onToggleTitle: () -> Unit,
-    val onRefreshClaudeNote: () -> Unit
+    val onToggleTitle: () -> Unit
 )
 
 /**
@@ -188,17 +182,6 @@ fun NoteEditorTopBar(
             if (state.isCoursesNote) {
                 IconButton(onClick = actions.onAddCourseItem) {
                     Icon(Icons.Default.Add, contentDescription = "Add an item")
-                }
-            }
-            if (state.isClaudeNote) {
-                if (state.claudeRefreshing) {
-                    Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
-                    }
-                } else {
-                    IconButton(onClick = actions.onRefreshClaudeNote) {
-                        Icon(Icons.Default.Sync, contentDescription = "Remove the solved lines")
-                    }
                 }
             }
             IconButton(onClick = actions.onToggleSearch) {
