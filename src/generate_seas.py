@@ -1,5 +1,5 @@
 # Builds the Mers et océans (carte) list on top of generate_maps.py: each card a map with one ocean,
-# sea or gulf in blue, from Natural Earth's marine polygons.
+# sea, gulf or strait in blue, from Natural Earth's marine polygons.
 import argparse
 import json
 import math
@@ -83,7 +83,46 @@ GULFS = [
     "Gulf of Alaska",
     "Gulf of Thailand",
     "Mozambique Channel",
+    "Gulf of Oman",
+    "Golfo de California",
+    "Gulf of Finland",
+    "Gulf of Tonkin",
+    "Gulf of Saint Lawrence",
+    "Gulf of Carpentaria",
 ]
+# The straits and passages asked beside them.
+STRAITS = [
+    "Strait of Malacca",
+    "Taiwan Strait",
+    "Korea Strait",
+    "Bosporus",
+    "Dardanelles",
+    "Estrecho de Magellanes",
+    "Straits of Florida",
+]
+# The ones Natural Earth has no polygon for, or a sliver: (answer, (lon, lat) outline, cut by the coasts).
+OUTLINED_STRAITS = {
+    "Strait of Gibraltar": (
+        "Détroit de Gibraltar",
+        [(-6.03, 36.3), (-5.95, 35.6), (-5.28, 35.6), (-5.34, 36.3)],
+    ),
+    "Bab el Mandeb": (
+        "Bab-el-Mandeb",
+        [(43.0, 12.75), (43.25, 13.05), (43.6, 12.85), (43.75, 12.6), (43.35, 12.35), (43.1, 12.45)],
+    ),
+    "Drake Passage": (
+        "Passage de Drake",
+        [(-70, -54.8), (-65, -54.8), (-55.5, -61.3), (-61.5, -63), (-66, -64.8)],
+    ),
+    "Strait of Hormuz": (
+        "Détroit d'Ormuz",
+        [(55.7, 26.9), (55.9, 26.0), (56.3, 25.8), (57.1, 25.9), (57.2, 27.2), (56.3, 27.4)],
+    ),
+    "Bering Strait": (
+        "Détroit de Béring",
+        [(-170.9, 65.5), (-168.3, 64.9), (-166.9, 65.2), (-167.2, 66.2), (-168.6, 66.8), (-170.6, 66.5)],
+    ),
+}
 # Natural Earth's Scotia Sea is a sliver off the South Shetlands: the sea within the Scotia Arc
 # instead, (lon, lat) from Cape Horn round South Georgia and the South Sandwich Islands.
 OUTLINES = {
@@ -105,11 +144,15 @@ OUTLINES = {
 # Every sea and gulf sits in the middle of a map this wide, so its zoom never tells two apart.
 SEA_KM = 12000
 # A sea centered south of this latitude is shown on the Océan Austral card's map, without a lens.
-ANTARCTIC_LAT = -50
+ANTARCTIC_LAT = -55
 # A sea spanning fewer pixels there also gets a lens, of the same span for every one. Kept low, so
 # only a sea plainly tiny on the map gets one and the lens never tells two seas of a size apart.
 READS_PX = 45
 LENS_KM = 2000
+# The straits' lens, closer, and the one of the straits too narrow to show in it.
+STRAIT_LENS_KM = 800
+NARROW_LENS_KM = 150
+NARROW_STRAITS = {"Strait of Gibraltar", "Bosporus", "Dardanelles"}
 HIGHLIGHT = (46, 104, 170)
 # How far, in pixels, the blue fades out where the sea ends in open water, at most this share of
 # the sea's own size on the map, so a small sea is not washed out.
@@ -126,7 +169,7 @@ def french(name):
 
 
 def catalog():
-    """{card key: (answer, geometry, frame or None)} of every ocean, sea and gulf asked."""
+    """{card key: (answer, geometry, frame or None, lens span)} of every ocean, sea, gulf and strait asked."""
     shapes = read_shapes("ne_10m_geography_marine_polys.zip")
     marine = {}
     for rec, geom in shapes:
@@ -160,16 +203,22 @@ def catalog():
     for geom in left:
         point = geom.representative_point()
         parts[min(bases, key=lambda k: bases[k].distance(point))].append(geom)
-    cards = {key: (name, unary_union(parts[key]), frame) for key, (name, _, frame) in OCEANS.items()}
+    cards = {key: (name, unary_union(parts[key]), frame, LENS_KM) for key, (name, _, frame) in OCEANS.items()}
+
+    def answer(name):
+        return french(marine[name][0][0]["name_fr"])
+
     seas = [n for n, entries in marine.items() if any(r["featurecla"] == "sea" for r, _ in entries)]
     for name in sorted(seas) + GULFS:
-        rec = marine[name][0][0]
-        if name in SKIPPED_SEAS or rec["scalerank"] > SEA_RANK:
+        if name in SKIPPED_SEAS or marine[name][0][0]["scalerank"] > SEA_RANK:
             continue
         parts = MEDITERRANEAN if name == "Mediterranean Sea" else [name]
         geom = Polygon(OUTLINES[name]) if name in OUTLINES else merged(parts)
-        key = slug(name)
-        cards[key] = (french(rec["name_fr"]), geom, None)
+        cards[slug(name)] = (answer(name), geom, None, LENS_KM)
+    straits = {name: (answer(name), merged([name])) for name in STRAITS}
+    straits |= {name: (label, Polygon(outline)) for name, (label, outline) in OUTLINED_STRAITS.items()}
+    for name, (label, geom) in straits.items():
+        cards[slug(name)] = (label, geom, None, NARROW_LENS_KM if name in NARROW_STRAITS else STRAIT_LENS_KM)
     return cards
 
 
@@ -179,7 +228,7 @@ def sea_coords(geom):
     )
 
 
-def sea_views(geom, frame):
+def sea_views(geom, frame, lens_km):
     """The map's view, and the lens's when the sea is too small to read on the map."""
     coords = sea_coords(geom)
     lat, lon = Ring(coords).latlon()
@@ -196,7 +245,7 @@ def sea_views(geom, frame):
     view = View(proj, cx, cy, SEA_KM / W)
     if max(x1 - x0, y1 - y0) / view.s >= READS_PX:
         return view, None
-    return view, View(proj, cx, cy, LENS_KM / LENS, LENS, LENS)
+    return view, View(proj, cx, cy, lens_km / LENS, LENS, LENS)
 
 
 def fade_px(geom, view):
@@ -222,9 +271,9 @@ def water_mask(view, geom):
     return np.asarray(mask.resize(size, Image.BILINEAR)) >= 128
 
 
-def render(geom, frame, data):
+def render(geom, frame, lens_km, data):
     """The sea on its map, with a lens on it when it is too small to read there."""
-    view, lens = sea_views(geom, frame)
+    view, lens = sea_views(geom, frame, lens_km)
     big = render_view(geom, view, data)
     if lens is None:
         return big.resize((W, H), Image.LANCZOS)
@@ -266,7 +315,7 @@ def write_seed(cards):
             "lastReview": 0,
             "randomSide": False,
         }
-        for key, (answer, _, _) in cards.items()
+        for key, (answer, *_) in cards.items()
     ]
     bundle = {
         "version": 1,
@@ -282,9 +331,9 @@ def sheet(keys, cards, data):
     rows = math.ceil(len(keys) / cols)
     out = Image.new("RGB", (cols * (W + 20), rows * (H + 40)), "#888888")
     for i, key in enumerate(keys):
-        answer, geom, frame = cards[key]
+        answer, *spec = cards[key]
         x, y = (i % cols) * (W + 20) + 10, (i // cols) * (H + 40) + 10
-        out.paste(render(geom, frame, data), (x, y))
+        out.paste(render(*spec, data), (x, y))
         ImageDraw.Draw(out).text((x, y + H + 8), f"{key} {answer}", fill="black")
         print(f"{i + 1}/{len(keys)} {key}", flush=True)
     out.save(SHEET_PATH)
@@ -299,7 +348,7 @@ def main():
     args = parser.parse_args()
     cards = catalog()
     if args.list:
-        print(" ".join(f"{k}={a}" for k, (a, _, _) in cards.items()), flush=True)
+        print(" ".join(f"{k}={a}" for k, (a, *_) in cards.items()), flush=True)
         return
     data = load_data()
     if args.sheet:
@@ -308,8 +357,8 @@ def main():
     MAPS_DIR.mkdir(parents=True, exist_ok=True)
     keys = args.write or list(cards)
     for i, key in enumerate(keys, 1):
-        _, geom, frame = cards[key]
-        (MAPS_DIR / f"sea-{key}.webp").write_bytes(encode(render(geom, frame, data)))
+        _, *spec = cards[key]
+        (MAPS_DIR / f"sea-{key}.webp").write_bytes(encode(render(*spec, data)))
         print(f"{i}/{len(keys)} {key}", flush=True)
     if not args.write:
         write_seed(cards)

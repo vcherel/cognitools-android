@@ -115,7 +115,7 @@ uv run --only-group maps src/generate_transit.py
 
 `--sheet metro-1 rer-a tram-t3a` renders those into `mockups/transit_sheet.png`.
 
-The Mers et océans (carte) list, one ocean, sea or gulf in blue on a map of coasts, from Natural Earth's marine polygons; each ocean takes in the seas that open onto it:
+The Mers et océans (carte) list, one ocean, sea, gulf or strait in blue on a map of coasts, from Natural Earth's marine polygons; each ocean takes in the seas that open onto it:
 
 ```bash
 uv run --only-group maps src/generate_seas.py

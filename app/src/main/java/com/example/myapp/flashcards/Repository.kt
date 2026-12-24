@@ -584,7 +584,14 @@ class FlashcardRepository(private val context: Context) {
         ).map { 20 to it } + listOf(
             // "(R)" after each department, so it never reads as the department number list.
             21 to "builtin-dept-regions-v1"
-        )
+        ) + listOf(
+            // The straits and the gulfs added to the seas.
+            "bab-el-mandeb", "bering-strait", "bosporus", "dardanelles", "drake-passage",
+            "estrecho-de-magellanes", "golfo-de-california", "gulf-of-carpentaria", "gulf-of-finland",
+            "gulf-of-oman", "gulf-of-saint-lawrence", "gulf-of-tonkin", "korea-strait",
+            "strait-of-gibraltar", "strait-of-hormuz", "strait-of-malacca", "straits-of-florida",
+            "taiwan-strait"
+        ).map { 22 to "seamap-$it" }
         private const val BIRTHDAYS_LIST_ID = "builtin-birthdays-v1"
         private val birthdayFormat = DateTimeFormatter.ofPattern("d MMMM", Locale.FRENCH)
         private val builtinListIds = DEFAULT_PRIORITY + BIRTHDAYS_LIST_ID

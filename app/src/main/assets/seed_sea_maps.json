@@ -10,6 +10,15 @@
  ],
  "cards": [
   {
+   "id": "seamap-bab-el-mandeb",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Bab-el-Mandeb",
+   "image": "asset:maps/sea-bab-el-mandeb.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
    "id": "seamap-hudson-bay",
    "listId": "builtin-sea-maps-v1",
    "name": "",
@@ -19,11 +28,101 @@
    "randomSide": false
   },
   {
+   "id": "seamap-bosporus",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Bosphore",
+   "image": "asset:maps/sea-bosporus.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
    "id": "seamap-mozambique-channel",
    "listId": "builtin-sea-maps-v1",
    "name": "",
    "definition": "Canal du Mozambique",
    "image": "asset:maps/sea-mozambique-channel.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "seamap-strait-of-hormuz",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Détroit d'Ormuz",
+   "image": "asset:maps/sea-strait-of-hormuz.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "seamap-bering-strait",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Détroit de Béring",
+   "image": "asset:maps/sea-bering-strait.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "seamap-korea-strait",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Détroit de Corée",
+   "image": "asset:maps/sea-korea-strait.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "seamap-straits-of-florida",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Détroit de Floride",
+   "image": "asset:maps/sea-straits-of-florida.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "seamap-strait-of-gibraltar",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Détroit de Gibraltar",
+   "image": "asset:maps/sea-strait-of-gibraltar.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "seamap-estrecho-de-magellanes",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Détroit de Magellan",
+   "image": "asset:maps/sea-estrecho-de-magellanes.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "seamap-strait-of-malacca",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Détroit de Malacca",
+   "image": "asset:maps/sea-strait-of-malacca.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "seamap-taiwan-strait",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Détroit de Taïwan",
+   "image": "asset:maps/sea-taiwan-strait.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "seamap-dardanelles",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Détroit des Dardanelles",
+   "image": "asset:maps/sea-dardanelles.webp",
    "lastReview": 0,
    "randomSide": false
   },
@@ -55,11 +154,47 @@
    "randomSide": false
   },
   {
+   "id": "seamap-gulf-of-oman",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Golfe d'Oman",
+   "image": "asset:maps/sea-gulf-of-oman.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
    "id": "seamap-gulf-of-bothnia",
    "listId": "builtin-sea-maps-v1",
    "name": "",
    "definition": "Golfe de Botnie",
    "image": "asset:maps/sea-gulf-of-bothnia.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "seamap-golfo-de-california",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Golfe de Californie",
+   "image": "asset:maps/sea-golfo-de-california.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "seamap-gulf-of-carpentaria",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Golfe de Carpentarie",
+   "image": "asset:maps/sea-gulf-of-carpentaria.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "seamap-gulf-of-finland",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Golfe de Finlande",
+   "image": "asset:maps/sea-gulf-of-finland.webp",
    "lastReview": 0,
    "randomSide": false
   },
@@ -105,6 +240,24 @@
    "name": "",
    "definition": "Golfe du Mexique",
    "image": "asset:maps/sea-gulf-of-mexico.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "seamap-gulf-of-saint-lawrence",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Golfe du Saint-Laurent",
+   "image": "asset:maps/sea-gulf-of-saint-lawrence.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "seamap-gulf-of-tonkin",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Golfe du Tonkin",
+   "image": "asset:maps/sea-gulf-of-tonkin.webp",
    "lastReview": 0,
    "randomSide": false
   },
@@ -618,6 +771,15 @@
    "name": "",
    "definition": "Océan Pacifique",
    "image": "asset:maps/sea-pacifique.webp",
+   "lastReview": 0,
+   "randomSide": false
+  },
+  {
+   "id": "seamap-drake-passage",
+   "listId": "builtin-sea-maps-v1",
+   "name": "",
+   "definition": "Passage de Drake",
+   "image": "asset:maps/sea-drake-passage.webp",
    "lastReview": 0,
    "randomSide": false
   }
