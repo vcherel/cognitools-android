@@ -3,6 +3,7 @@
 # --build-only makes it without a phone.
 # The commit installed is written to build/deployed_commit, "dirty" when the tree had changes.
 # --clean builds HEAD in a temporary worktree, leaving another session's uncommitted edits off the phone.
+# With --build-only, that build is kept for a later --no-build.
 import shutil
 import signal
 import subprocess
@@ -37,18 +38,21 @@ def run(step, *cmd):
     return result.stdout
 
 
-def deploy_clean():
+def run_clean(build_only):
     # A kill sends SIGTERM, which ends Python without running the finally below: exit through it instead.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit("deploy stopped"))
     tree = Path(tempfile.mkdtemp(prefix="cognitools-deploy-")) / "tree"
     run("creating a clean worktree", "git", "worktree", "add", "--detach", str(tree), "HEAD")
     try:
         shutil.copy(ROOT / "local.properties", tree)
-        result = subprocess.run([sys.executable, str(tree / "src/deploy.py")])
+        options = ["--build-only"] if build_only else []
+        result = subprocess.run([sys.executable, str(tree / "src/deploy.py"), *options])
         if result.returncode != 0:
-            sys.exit("clean deploy failed")
-        DEPLOYED.parent.mkdir(exist_ok=True)
-        shutil.copy(tree / "build/deployed_commit", DEPLOYED)
+            sys.exit("clean build failed" if build_only else "clean deploy failed")
+        made = [APK, BUILT] if build_only else [DEPLOYED]
+        for file in made:
+            file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(tree / file.relative_to(ROOT), file)
     finally:
         run("removing the worktree", "git", "worktree", "remove", "--force", str(tree))
         shutil.rmtree(tree.parent, ignore_errors=True)
@@ -61,15 +65,19 @@ def build():
 
 
 def main():
+    clean = "--clean" in sys.argv
     if "--build-only" in sys.argv:
-        build()
-        print("built", flush=True)
+        if clean:
+            run_clean(build_only=True)
+        else:
+            build()
+            print("built", flush=True)
         return
     devices = [line for line in adb("devices").splitlines()[1:] if line.strip().endswith("device")]
     if not devices:
         sys.exit("no phone connected")
-    if "--clean" in sys.argv:
-        deploy_clean()
+    if clean:
+        run_clean(build_only=False)
         return
     if "--no-build" not in sys.argv:
         build()
