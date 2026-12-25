@@ -8,7 +8,7 @@ import org.json.JSONObject
 
 data class JournalSource(val name: String, val url: String)
 
-/** The item's A/B test: a version B of it trying one idea, which [test] names (kept from the reader).
+/** The item's A/B test: a version B of it trying one idea, which [test] names (shown once voted).
  *  The laptop fills in every field B left out from the item, so B is shown as it is. */
 data class JournalAlt(
     val test: String,

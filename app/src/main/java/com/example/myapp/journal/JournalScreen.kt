@@ -579,6 +579,14 @@ private fun JournalItemCard(
                         )
                     }
                 }
+                if (vote != null && item.alt.test.isNotBlank()) {
+                    Text(
+                        item.alt.test,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 6.dp, end = 8.dp)
+                    )
+                }
             }
             Row {
                 Column(Modifier.weight(1f)) {
