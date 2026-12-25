@@ -149,10 +149,11 @@ ANTARCTIC_LAT = -55
 # only a sea plainly tiny on the map gets one and the lens never tells two seas of a size apart.
 READS_PX = 45
 LENS_KM = 2000
-# The straits' lens, closer, and the one of the straits too narrow to show in it.
+# The straits' lens, closer, yet wide enough to hold coasts that tell where it is.
 STRAIT_LENS_KM = 800
-NARROW_LENS_KM = 150
-NARROW_STRAITS = {"Strait of Gibraltar", "Bosporus", "Dardanelles"}
+# The straits about a pixel wide in it, their blue widened over the shores by this many pixels.
+NARROW_STRAITS = {"Bosporus", "Dardanelles"}
+NARROW_STROKE_PX = 4
 HIGHLIGHT = (46, 104, 170)
 # How far, in pixels, the blue fades out where the sea ends in open water, at most this share of
 # the sea's own size on the map, so a small sea is not washed out.
@@ -169,7 +170,7 @@ def french(name):
 
 
 def catalog():
-    """{card key: (answer, geometry, frame or None, lens span)} of every ocean, sea, gulf and strait asked."""
+    """{card key: (answer, geometry, frame or None, lens span, narrow)} of every card asked."""
     shapes = read_shapes("ne_10m_geography_marine_polys.zip")
     marine = {}
     for rec, geom in shapes:
@@ -203,7 +204,10 @@ def catalog():
     for geom in left:
         point = geom.representative_point()
         parts[min(bases, key=lambda k: bases[k].distance(point))].append(geom)
-    cards = {key: (name, unary_union(parts[key]), frame, LENS_KM) for key, (name, _, frame) in OCEANS.items()}
+    cards = {
+        key: (name, unary_union(parts[key]), frame, LENS_KM, False)
+        for key, (name, _, frame) in OCEANS.items()
+    }
 
     def answer(name):
         return french(marine[name][0][0]["name_fr"])
@@ -214,11 +218,11 @@ def catalog():
             continue
         parts = MEDITERRANEAN if name == "Mediterranean Sea" else [name]
         geom = Polygon(OUTLINES[name]) if name in OUTLINES else merged(parts)
-        cards[slug(name)] = (answer(name), geom, None, LENS_KM)
+        cards[slug(name)] = (answer(name), geom, None, LENS_KM, False)
     straits = {name: (answer(name), merged([name])) for name in STRAITS}
     straits |= {name: (label, Polygon(outline)) for name, (label, outline) in OUTLINED_STRAITS.items()}
     for name, (label, geom) in straits.items():
-        cards[slug(name)] = (label, geom, None, NARROW_LENS_KM if name in NARROW_STRAITS else STRAIT_LENS_KM)
+        cards[slug(name)] = (label, geom, None, STRAIT_LENS_KM, name in NARROW_STRAITS)
     return cards
 
 
@@ -271,7 +275,7 @@ def water_mask(view, geom):
     return np.asarray(mask.resize(size, Image.BILINEAR)) >= 128
 
 
-def render(geom, frame, lens_km, data):
+def render(geom, frame, lens_km, narrow, data):
     """The sea on its map, with a lens on it when it is too small to read there."""
     view, lens = sea_views(geom, frame, lens_km)
     big = render_view(geom, view, data)
@@ -280,8 +284,20 @@ def render(geom, frame, lens_km, data):
     pts = view.px(Ring(sea_coords(geom))) / SUPERSAMPLE
     (x0, y0), (x1, y1) = pts.min(0), pts.max(0)
     radius = max(x1 - x0, y1 - y0) / 2 + 11
-    zoom = render_view(geom, lens, data).resize((LENS, LENS), Image.LANCZOS)
+    zoom = render_view(geom, lens, data)
+    if narrow:
+        widen(zoom, geom, lens)
+    zoom = zoom.resize((LENS, LENS), Image.LANCZOS)
     return attach_lens(big, ((x0 + x1) / 2, (y0 + y1) / 2), radius, zoom)
+
+
+def widen(img, geom, view):
+    """Paints the strait and a stroke along its shores, on the supersampled view."""
+    draw = ImageDraw.Draw(img)
+    for piece in getattr(geom, "geoms", [geom]):
+        pts = view.px(Ring(np.asarray(piece.exterior.coords))).ravel().tolist()
+        draw.polygon(pts, fill=HIGHLIGHT)
+        draw.line(pts, fill=HIGHLIGHT, width=NARROW_STROKE_PX * SUPERSAMPLE, joint="curve")
 
 
 def render_view(geom, view, data):

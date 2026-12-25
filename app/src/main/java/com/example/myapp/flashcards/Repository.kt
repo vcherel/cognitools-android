@@ -591,7 +591,10 @@ class FlashcardRepository(private val context: Context) {
             "gulf-of-oman", "gulf-of-saint-lawrence", "gulf-of-tonkin", "korea-strait",
             "strait-of-gibraltar", "strait-of-hormuz", "strait-of-malacca", "straits-of-florida",
             "taiwan-strait"
-        ).map { 22 to "seamap-$it" }
+        ).map { 22 to "seamap-$it" } + listOf(
+            // The narrowest straits zoomed out to the other straits' lens.
+            "bosporus", "dardanelles", "strait-of-gibraltar"
+        ).map { 23 to "seamap-$it" }
         private const val BIRTHDAYS_LIST_ID = "builtin-birthdays-v1"
         private val birthdayFormat = DateTimeFormatter.ofPattern("d MMMM", Locale.FRENCH)
         private val builtinListIds = DEFAULT_PRIORITY + BIRTHDAYS_LIST_ID
