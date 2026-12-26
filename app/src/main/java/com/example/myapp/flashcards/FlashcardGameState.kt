@@ -226,7 +226,7 @@ class FlashcardGameState(
             lastDay = LocalDate.now().toEpochDay()
 
             val quality = if (wasCorrect) 4 else 2
-            val updatedCard = reviewCard(card, quality, sawAnswer = !showDefinition, golden = isGolden)
+            val updatedCard = reviewCard(card, quality, sawAnswer = showDefinition, golden = isGolden)
 
             if (isGolden) {
                 val message = if (wasCorrect) {
