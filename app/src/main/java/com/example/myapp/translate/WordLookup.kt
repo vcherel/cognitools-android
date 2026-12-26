@@ -104,7 +104,7 @@ fun LookupText(
  * A long press that leaves taps to whatever is around it, such as a card that opens on a tap:
  * detectTapGestures would take those too. With [onRelease] a press that turns into a drag is ignored.
  */
-private fun Modifier.onLongPress(key: Any, onRelease: Boolean, action: (Offset) -> Unit): Modifier =
+internal fun Modifier.onLongPress(key: Any, onRelease: Boolean, action: (Offset) -> Unit): Modifier =
     pointerInput(key, onRelease) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false)

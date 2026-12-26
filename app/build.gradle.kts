@@ -66,6 +66,10 @@ android {
         }
     }
 
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+
     buildFeatures {
         compose = true
         buildConfig = false  // Disable if not using BuildConfig
@@ -134,6 +138,8 @@ dependencies {
     testImplementation(libs.junit)
     // The real org.json, since the android.jar one is a stub that throws in JVM tests.
     testImplementation(libs.org.json)
+    // Draws and touches composables on the laptop, see ScreenHarness.
+    testImplementation(libs.robolectric)
 
     // Baseline profile
     implementation(libs.androidx.profileinstaller)

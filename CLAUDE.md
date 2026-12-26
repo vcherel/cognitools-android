@@ -69,7 +69,7 @@ Outside that package, `src/` holds the Python asset generators (see the README) 
 
 The other folders:
 - `data/`: holds the inputs of the `src/` scripts (every generator uses paths relative to the repo root, so run them from there: launched from elsewhere they download into a stray `data/` there)
-- `app/src/test/`: the JVM unit tests
+- `app/src/test/`: the JVM unit tests. `ScreenHarness.kt` (Robolectric) shows a composable at the phone's screen size, presses, drags and saves it as a picture; `ScreensTest.kt` draws screens into `app/build/screens/`, to look at a UI change without the phone (add the screen you change; one that reads a repository needs its content composable shown with made up data), and `translate/LongPressTest.kt` checks the word lookup's gestures
 - `baselineprofile/`: the startup profile module (`BaselineProfileGenerator.kt`, the journey the profile is recorded from)
 
 Root package (shared/misc):
