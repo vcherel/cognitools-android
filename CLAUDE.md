@@ -75,7 +75,7 @@ The other folders:
 Root package (shared/misc):
 - `MainActivity.kt`: app entry point; the window, the intents it is launched with, and the locked-over-the-keyguard quick view
 - `AppNavHost.kt`: MainScreen, the whole app's nav graph plus the composition locals and the snackbar host every screen reads
-- `MenuScreen.kt`: the main menu, sized to fill the screen without scrolling; every tool ranked by use in one order, a big tool (with its own callbacks and color tinted quick action, both halves counting) on a full row, the small ones in pairs opened through one `onOpenTool(route)`, the least used three wide and chip only once pairs would pass 7 grid rows, so adding a tool never shrinks the tiles' height; the header's chart button shows or hides each tile's click count badge
+- `MenuScreen.kt`: the main menu, sized to fill the screen without scrolling; every tool ranked by use in one order, a big tool (with its own callbacks and color tinted quick action, both halves counting) on a full row, the small ones in pairs opened through one `onOpenTool(route)`, the least used three wide and chip only once pairs would pass 7 grid rows, so adding a tool never shrinks the tiles' height; the TMI tile, shown only when it is installed, launches the friend's course app (`fr.tmicours.app`, `~/Documents/Code/tmi-cours`); the header's chart button shows or hides each tile's click count badge
 - `MenuUsage.kt`: MenuUsageStore, the per-tool open counters that order the menu
 - `Theme.kt`: ThemeManager (dark mode DataStore), AppTheme, LocalIsDarkMode
 - `MyApplication.kt`: Application class, holds the FlashcardRepository / DeezerRepository / PodcastRepository singletons plus their `Context.<name>Repository` extensions, and the app start housekeeping
@@ -101,6 +101,7 @@ Root package (shared/misc):
 - `BottomFadeOverlay.kt`: shared fade out gradient overlay composable
 - `Snackbar.kt`: AppSnackbar, the app wide snackbar screens post undo actions through
 - `SearchHistory.kt`: recent search terms per surface (notes, cities, Deezer, news) and the RecentSearchChips row
+- `Rotation.kt`: `rememberSideways` and RotateButton, the by hand screen rotation of the reader, the PDF pages, the gallery viewer and the journal's full pictures (upright again when the screen closes), `KeepPlaceOnRotation` for a scrolled list, `findActivity`. MainActivity handles rotation itself (`configChanges`), so nothing is recreated
 - `Backup.kt`: the menu's save button (its icon ages with the last Yahoo copy); one `cognitools_backup_<date>.json` bundle of the notes, flashcards, calendar and car counts, written to Téléchargements and uploaded to Yahoo, keeping the 3 newest in each place. Nothing in the app restores it
 - `Random.kt`: random number generator tool screen
 - `Volume.kt`: volume booster foreground service and its screen
@@ -186,7 +187,8 @@ Root package (shared/misc):
 - `GameScreen.kt`: the review/quiz screen, its swipe and card faces
 - `FlashcardGameState.kt`: FlashcardGameState and `rememberFlashcardGameState`, the review session itself; the due cards, the working set of difficult ones, the draw, answers and undo
 - `ElementCard.kt`: flashcard flip card composable
-- `StatsSheet.kt`: stats bottom sheet (7 day due forecast, maturity bar, waiting time by range, scores); the maturity stages, `dueForecast` and `waitStats` live in `Models.kt`
+- `StatsSheet.kt`: stats bottom sheet (7 day due forecast, maturity bar, answers and win rate per day, the curve of the cards learned, and the progress of each list when opened for all of them); the maturity stages and `dueForecast` live in `Models.kt`
+- `ReviewHistory.kt`: ReviewDay (one row per list and day: answers won and lost, cards learned) and what the stats draw from it. Pure, covered by a JVM unit test
 
 `gallery/` (photo/video gallery on top of MediaStore):
 - `Models.kt`: MediaItem, Album, MediaType
@@ -278,7 +280,8 @@ Root package (shared/misc):
 `translate/` (translator):
 - `TranslateApi.kt`: the keyless `translate.googleapis.com/translate_a/single` call (the endpoint Google's own web widget uses), its bare-array response parsed into a translation, the detected language and the dictionary entries
 - `TranslateStore.kt`: the target language and the recent lookups (the flashcard list is fixed: the big button always files into Anglais)
-- `TranslateUi.kt`: the pieces both entry points share, TranslationCard, AddToFlashcardsButton, the TextToSpeech reader, and WordLookupSheet (what the reader opens)
+- `TranslateUi.kt`: the pieces both entry points share, TranslationCard, AddToFlashcardsButton, the TextToSpeech reader, and WordLookupSheet (what a long pressed word opens)
+- `WordLookup.kt`: `wordAt`, WordLookup (the sheet in the translator's language), LookupText (the Text whose words answer a long press, in the journal, news articles and a mail's subject), and TranslateSelectionActivity, the "Translate" entry of a mail's text selection menu (PROCESS_TEXT, not exported: the WebView has no JavaScript to read the word with)
 - `TranslateScreen.kt`: the tool screen, debounced live translation and the history
 
 `workout/` (workout reminder and guided sessions, the "Workout" grid tool):
@@ -310,8 +313,8 @@ Root package (shared/misc):
 ## Cross-cutting things, and where they actually live
 The map above is by feature. These are the ones you won't find by feature name:
 
-- **Room**: one database for the whole app, declared in `flashcards/Database.kt` (version 26). The notes `Note` entity and `NoteDao` are registered there too but defined in `notes/Models.kt`; same for the gallery's `PinnedMediaItem`/`PinnedMediaItemDao` in `gallery/GalleryPins.kt`, the podcasts' tables in `podcasts/`, the reader's `Book`/`BookDao` in `reader/BookModels.kt`, the news tool's `NewsRead`/`NewsSaved`/`NewsProgress`/`NewsDao` in `news/NewsModels.kt`, and the calendar's `CalendarItem`/`CalendarDao` in `calendar/CalendarModels.kt`.
-- **Word to flashcard loop**: the reader, the translator and the flashcards are one chain. Long pressing a word in `reader/ReaderScreen.kt` opens `translate/WordLookupSheet`, whose big button files a `FlashcardElement` into the Anglais list. The reader, the PDF viewer, the workout session and a running Undercover game are the only screens that call `SuppressIdleReset`.
+- **Room**: one database for the whole app, declared in `flashcards/Database.kt` (version 27). The notes `Note` entity and `NoteDao` are registered there too but defined in `notes/Models.kt`; same for the gallery's `PinnedMediaItem`/`PinnedMediaItemDao` in `gallery/GalleryPins.kt`, the podcasts' tables in `podcasts/`, the reader's `Book`/`BookDao` in `reader/BookModels.kt`, the news tool's `NewsRead`/`NewsSaved`/`NewsProgress`/`NewsDao` in `news/NewsModels.kt`, and the calendar's `CalendarItem`/`CalendarDao` in `calendar/CalendarModels.kt`.
+- **Word to flashcard loop**: the reader, the translator and the flashcards are one chain. Long pressing a word in `reader/ReaderScreen.kt`, the journal or a news article (on release there, a drag still selects), or Translate in a mail's selection menu, opens `translate/WordLookupSheet`, whose big button files a `FlashcardElement` into the Anglais list. The reader, the PDF viewer, the workout session and a running Undercover game are the only screens that call `SuppressIdleReset`.
 - **Media notification and lockscreen buttons**: `deezer/DeezerPlaybackService.kt`, `actionButtons()`. Media3 draws the notification; the buttons are `CommandButton`s handled in `SessionCallback.onCustomCommand`, so they act without opening the app. `podcasts/PodcastPlaybackService.kt` does the same with its ±30 s pair.
 - **Two playback stacks, one player at a time**: music (`deezer/`) and podcasts (`podcasts/`) each have their own repository, service, notification and mini-player, and they are deliberately mutually exclusive: `DeezerRepository.stopPodcastPlayback()` and `PodcastRepository.playEpisode()` stop the other one, because two foreground services fighting over audio focus used to take the app down. Their two services must also keep **different notification ids and channels** (see either `onCreate`). What they share lives in the root package: `PlayerUi.kt` (every surface) and `MediaControllerHolder.kt` (the connection and the stop).
 - **Icons**: screens use Compose `Icons.*` (material-icons-extended). `res/drawable/` only holds what the framework needs as a real resource: the launcher and the notification action icons. Media3 has no icon constant for most things, so a custom button icon means a vector in `res/drawable/` passed to `setCustomIconResId`.

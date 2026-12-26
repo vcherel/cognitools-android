@@ -51,6 +51,7 @@ import com.example.myapp.MyButton
 import com.example.myapp.ScreenTopBar
 import com.example.myapp.newsRepository
 import com.example.myapp.openInBrowser
+import com.example.myapp.translate.LookupText
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
@@ -193,7 +194,12 @@ fun NewsArticleScreen(link: String, onBack: () -> Unit) {
             // dragged across the paragraph breaks in one go.
             SelectionContainer {
                 Column {
-                    Text(article.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                    LookupText(
+                        article.title,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        selectable = true
+                    )
                     Spacer(Modifier.height(4.dp))
                     Text(
                         listOf(article.source, newsFullDate(article.publishedAt)).filter { it.isNotBlank() }
@@ -203,9 +209,10 @@ fun NewsArticleScreen(link: String, onBack: () -> Unit) {
                     )
                     Spacer(Modifier.height(16.dp))
                     content?.paragraphs?.forEach { paragraph ->
-                        Text(
+                        LookupText(
                             paragraph,
                             style = MaterialTheme.typography.bodyLarge,
+                            selectable = true,
                             modifier = Modifier.padding(bottom = 14.dp)
                         )
                     }
@@ -223,7 +230,9 @@ fun NewsArticleScreen(link: String, onBack: () -> Unit) {
 
             if (!loading && (content == null || content?.truncated == true)) {
                 if (article.summary.isNotBlank() && content?.paragraphs.isNullOrEmpty()) {
-                    SelectionContainer { Text(article.summary, style = MaterialTheme.typography.bodyLarge) }
+                    SelectionContainer {
+                        LookupText(article.summary, style = MaterialTheme.typography.bodyLarge, selectable = true)
+                    }
                     Spacer(Modifier.height(12.dp))
                 }
                 Surface(

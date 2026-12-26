@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -55,13 +54,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.myapp.ErrorText
+import com.example.myapp.KeepPlaceOnRotation
 import com.example.myapp.MyButton
+import com.example.myapp.RotateButton
 import com.example.myapp.ScreenTopBar
 import com.example.myapp.SuppressIdleReset
 import com.example.myapp.flashcards.AppDatabase
-import com.example.myapp.translate.TranslateLang
-import com.example.myapp.translate.TranslateStore
-import com.example.myapp.translate.WordLookupSheet
+import com.example.myapp.rememberSideways
+import com.example.myapp.sideCutoutPadding
+import com.example.myapp.translate.WordLookup
+import com.example.myapp.translate.wordAt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -84,7 +86,6 @@ fun ReaderScreen(bookId: String, onBack: () -> Unit) {
     val dao = remember { AppDatabase.get(context).bookDao() }
     val listState = rememberLazyListState()
     val fontSize by remember { ReaderPrefs.fontSize(context) }.collectAsState(initial = ReaderPrefs.DEFAULT_FONT_SIZE)
-    val lookupTarget by remember { TranslateStore.target(context) }.collectAsState(initial = TranslateLang.FR)
 
     var book by remember { mutableStateOf<Book?>(null) }
     var chapters by remember { mutableStateOf<List<EpubChapter>>(emptyList()) }
@@ -99,6 +100,8 @@ fun ReaderScreen(bookId: String, onBack: () -> Unit) {
 
     // Reading is the one place where coming back to the page beats coming back to the menu.
     SuppressIdleReset()
+    val sideways = rememberSideways()
+    KeepPlaceOnRotation(listState)
 
     LaunchedEffect(bookId) {
         val loaded = dao.getBook(bookId)
@@ -151,7 +154,7 @@ fun ReaderScreen(bookId: String, onBack: () -> Unit) {
 
     val currentBlocks = blocks
 
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().sideCutoutPadding()) {
         when {
             error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 ErrorText(
@@ -197,9 +200,11 @@ fun ReaderScreen(bookId: String, onBack: () -> Unit) {
                 ScreenTopBar(
                     title = chapters.getOrNull(chapterIndex)?.title ?: book?.title.orEmpty(),
                     onBack = onBack,
-                    titleStyle = MaterialTheme.typography.titleMedium
+                    titleStyle = MaterialTheme.typography.titleMedium,
+                    titleMaxLines = 1,
+                    titleWeight = true
                 ) {
-                    Spacer(Modifier.weight(1f))
+                    RotateButton(sideways)
                     IconButton(
                         onClick = { scope.launch { ReaderPrefs.setFontSize(context, fontSize - 1) } },
                         enabled = fontSize > ReaderPrefs.MIN_FONT_SIZE
@@ -268,7 +273,7 @@ fun ReaderScreen(bookId: String, onBack: () -> Unit) {
     }
 
     lookupWord?.let { word ->
-        WordLookupSheet(word = word, target = lookupTarget, onDismiss = { lookupWord = null })
+        WordLookup(word, onDismiss = { lookupWord = null })
     }
 }
 
@@ -356,16 +361,4 @@ private fun BlockText(
                 )
             }
     )
-}
-
-private fun isWordChar(c: Char): Boolean = c.isLetter() || c == '\'' || c == '’' || c == '-'
-
-/** The whole word around [offset], or null when the long press landed between words. */
-internal fun wordAt(text: String, offset: Int): String? {
-    if (offset !in text.indices || !isWordChar(text[offset])) return null
-    var start = offset
-    while (start > 0 && isWordChar(text[start - 1])) start--
-    var end = offset
-    while (end < text.length && isWordChar(text[end])) end++
-    return text.substring(start, end).trim('\'', '’', '-').takeIf { it.isNotBlank() }
 }

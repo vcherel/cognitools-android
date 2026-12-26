@@ -1,8 +1,5 @@
 package com.example.myapp.gallery
 
-import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
 import android.view.View
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -69,9 +66,13 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.DisposableEffect
 import com.example.myapp.LightIconButton
+import com.example.myapp.RotateButton
 import com.example.myapp.ScreenTopBar
 import com.example.myapp.ShowAlertDialog
+import com.example.myapp.findActivity
 import com.example.myapp.flashcards.AppDatabase
+import com.example.myapp.rememberSideways
+import com.example.myapp.sideCutoutPadding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
@@ -214,6 +215,7 @@ fun GalleryViewerScreen(
         onDispose { showSystemBars(view) }
     }
 
+    val sideways = rememberSideways()
     val scrimColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f)
 
     // When the tools are showing, inset the image by the measured heights of the top/bottom bars so
@@ -319,12 +321,14 @@ fun GalleryViewerScreen(
                             onMove = ::moveItem
                         )
                     }
+                    RotateButton(sideways)
                 },
                 modifier = Modifier
                     .fillMaxWidth()
                     .onSizeChanged { topBarHeightPx = it.height }
                     .background(scrimColor)
                     .statusBarsPadding()
+                    .sideCutoutPadding()
                     .padding(horizontal = 8.dp)
             )
         }
@@ -428,15 +432,6 @@ private fun showSystemBars(view: View) {
 fun ShowSystemBars() {
     val view = LocalView.current
     LaunchedEffect(Unit) { showSystemBars(view) }
-}
-
-private fun Context.findActivity(): Activity? {
-    var ctx: Context = this
-    while (ctx is ContextWrapper) {
-        if (ctx is Activity) return ctx
-        ctx = ctx.baseContext
-    }
-    return null
 }
 
 @Composable

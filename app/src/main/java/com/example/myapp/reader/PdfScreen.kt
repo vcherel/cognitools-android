@@ -58,16 +58,21 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.myapp.ErrorText
+import com.example.myapp.KeepPlaceOnRotation
+import com.example.myapp.RotateButton
 import com.example.myapp.ScreenTopBar
 import com.example.myapp.SuppressIdleReset
 import com.example.myapp.flashcards.AppDatabase
+import com.example.myapp.rememberSideways
 import com.example.myapp.runIgnoringErrors
+import com.example.myapp.sideCutoutPadding
 import com.example.myapp.userMessage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -192,6 +197,10 @@ private fun PdfViewer(
     var renderLevel by remember { mutableIntStateOf(1) }
 
     SuppressIdleReset()
+    val sideways = rememberSideways()
+    KeepPlaceOnRotation(listState)
+    // Rotating does not change this one.
+    val uprightWidth = with(LocalDensity.current) { LocalConfiguration.current.smallestScreenWidthDp.dp.toPx() }
 
     LaunchedEffect(uri) {
         val opened = runCatching { openPdf(context, uri) }.getOrElse {
@@ -208,8 +217,11 @@ private fun PdfViewer(
 
     if (onPosition != null) {
         LaunchedEffect(Unit) {
-            // Stored as it would be at 1x, since the document always reopens at 1x.
-            snapshotFlow { listState.firstVisibleItemIndex to (listState.firstVisibleItemScrollOffset / scale).toInt() }
+            // Stored as it would be at 1x and upright, since the document always reopens that way.
+            snapshotFlow {
+                val widening = listState.layoutInfo.viewportSize.width.coerceAtLeast(1) / uprightWidth
+                listState.firstVisibleItemIndex to (listState.firstVisibleItemScrollOffset / (scale * widening)).toInt()
+            }
                 .collectLatest { (page, offset) ->
                     delay(PROGRESS_SAVE_DELAY_MS)
                     onPosition(page, offset)
@@ -221,6 +233,7 @@ private fun PdfViewer(
         Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.surfaceVariant)
+            .sideCutoutPadding()
     ) {
         val current = document
         val density = LocalDensity.current
@@ -231,6 +244,8 @@ private fun PdfViewer(
             val limit = viewportWidth * (scale - 1f) / 2f
             return value.coerceIn(-limit, limit)
         }
+
+        LaunchedEffect(viewportWidth) { panX = clampPan(panX) }
 
         // Keeps the point under the fingers where it is. Anchored on the first visible page, whose
         // new offset is the same distance to the fingers scaled by the same ratio.
@@ -303,7 +318,7 @@ private fun PdfViewer(
                         index = index,
                         width = pageWidth,
                         height = pageWidth / aspect,
-                        renderWidth = (viewportWidth * renderLevel).roundToInt(),
+                        renderWidth = minOf(viewportWidth * renderLevel, uprightWidth * MAX_RENDER_LEVEL).roundToInt(),
                         panX = { panX }
                     )
                 }
@@ -322,7 +337,10 @@ private fun PdfViewer(
                     titleStyle = MaterialTheme.typography.titleMedium,
                     titleMaxLines = 1,
                     titleWeight = true,
-                    titleSuffix = actions
+                    titleSuffix = {
+                        RotateButton(sideways)
+                        actions()
+                    }
                 )
             }
 

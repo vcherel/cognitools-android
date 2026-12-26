@@ -74,8 +74,13 @@ private val SmallTools = listOf(
     MenuTool("workout", "Workout", ToolAccents.Workout),
     MenuTool("calendar", "Calendar", ToolAccents.Calendar),
     MenuTool("recipes", "Recipes", ToolAccents.Recipes),
-    MenuTool("cars", "Cars", ToolAccents.Cars)
+    MenuTool("cars", "Cars", ToolAccents.Cars),
+    MenuTool(TMI_ID, "TMI", ToolAccents.Tmi)
 )
+
+// An app of its own (~/Documents/Code/tmi-cours), not a route: its tile only shows while it is installed.
+private const val TMI_ID = "tmi"
+private const val TMI_PACKAGE = "fr.tmicours.app"
 
 private val MenuTool.big get() = this in BigTools
 
@@ -151,8 +156,9 @@ fun MenuScreen(
     // the counts are read, and one order per visit, so no tile moves on screen, not even on the tap that opens it.
     val rows = remember(usage != null) {
         val counts = usage ?: return@remember emptyList()
+        val hasTmi = context.packageManager.getLaunchIntentForPackage(TMI_PACKAGE) != null
         menuRows(
-            (BigTools + SmallTools).sortedWith(
+            (BigTools + SmallTools).filter { it.id != TMI_ID || hasTmi }.sortedWith(
                 compareByDescending<MenuTool> { counts[it.id] ?: 0 }.thenBy { it.label.deaccented() }
             )
         )
@@ -234,7 +240,13 @@ fun MenuScreen(
                             chipColor = tool.accent.color,
                             chipOnly = row.size > 2,
                             badge = badge(tool.id),
-                            onClick = { open(tool.id) { onOpenTool(tool.id) } }
+                            onClick = {
+                                open(tool.id) {
+                                    if (tool.id == TMI_ID) {
+                                        context.packageManager.getLaunchIntentForPackage(TMI_PACKAGE)?.let(context::startActivity)
+                                    } else onOpenTool(tool.id)
+                                }
+                            }
                         )
                     }
                     if (row.size < 2) Spacer(modifier = Modifier.weight(1f))

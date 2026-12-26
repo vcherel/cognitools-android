@@ -92,6 +92,7 @@ import com.example.myapp.AppSnackbar
 import com.example.myapp.ErrorText
 import com.example.myapp.LightIconButton
 import com.example.myapp.MyButton
+import com.example.myapp.RotateButton
 import com.example.myapp.ScreenTopBar
 import com.example.myapp.journalRepository
 import com.example.myapp.notes.formatInline
@@ -100,6 +101,8 @@ import com.example.myapp.newsRepository
 import com.example.myapp.notes.WEEKEND_SECTION
 import com.example.myapp.notes.addToTodoNote
 import com.example.myapp.notes.removeFromTodoNote
+import com.example.myapp.rememberSideways
+import com.example.myapp.translate.LookupText
 import com.example.myapp.userMessage
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -262,7 +265,7 @@ fun JournalScreen(onBack: () -> Unit, onOpenArticle: (String) -> Unit, onOpenNew
                         }
                     }
                     if (issue.headline.isNotBlank()) {
-                        Text(issue.headline, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        LookupText(issue.headline, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -449,7 +452,7 @@ private fun BodyTable(rows: List<List<String>>) {
         for (c in 0 until columns) {
             Column(Modifier.width(IntrinsicSize.Max)) {
                 rows.forEachIndexed { r, row ->
-                    Text(
+                    LookupText(
                         row.getOrElse(c) { "" },
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = if (r == 0) FontWeight.SemiBold else null,
@@ -495,7 +498,7 @@ private fun BodyQuote(quote: BodyBlock.Quote) {
                 .background(MaterialTheme.colorScheme.primary)
         )
         Column(Modifier.padding(start = 10.dp)) {
-            Text(remember(quote.text) { quote.text.formatInline() }, style = MaterialTheme.typography.bodyLarge)
+            LookupText(remember(quote.text) { quote.text.formatInline() }, style = MaterialTheme.typography.bodyLarge)
             if (quote.author.isNotBlank() || quote.count.isNotBlank()) {
                 Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -590,7 +593,7 @@ private fun JournalItemCard(
             }
             Row {
                 Column(Modifier.weight(1f)) {
-                    Text(view.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    LookupText(view.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     if (view.meta.isNotBlank()) {
                         Text(view.meta, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -600,12 +603,12 @@ private fun JournalItemCard(
                 }
             }
             Spacer(Modifier.height(6.dp))
-            Text(view.summary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(end = 8.dp))
+            LookupText(view.summary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(end = 8.dp))
             if (expanded) {
                 remember(view) { bodyBlocks(view.body, view.tables, view.visuals()) }.forEach { block ->
                     Spacer(Modifier.height(8.dp))
                     when (block) {
-                        is BodyBlock.Text -> Text(
+                        is BodyBlock.Text -> LookupText(
                             remember(block) { block.text.formatInline() },
                             style = MaterialTheme.typography.bodyLarge,
                             modifier = Modifier.padding(end = 8.dp)
@@ -623,7 +626,7 @@ private fun JournalItemCard(
                                 if (drawn) ContentScale.FillWidth else ContentScale.Fit
                             )
                             if (block.caption.isNotBlank()) {
-                                Text(
+                                LookupText(
                                     block.caption,
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -759,6 +762,12 @@ private fun FullPicture(url: String, onDismiss: () -> Unit) {
         scale = (scale * change).coerceIn(1f, 5f)
         offset = if (scale == 1f) Offset.Zero else offset + pan
     }
+    val sideways = rememberSideways()
+    // The zoom's offsets are pixels of the screen it was zoomed on.
+    LaunchedEffect(sideways.value) {
+        scale = 1f
+        offset = Offset.Zero
+    }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(
             Modifier.fillMaxSize().background(Color.Black).transformable(zoom).clickable(onClick = onDismiss),
@@ -772,6 +781,7 @@ private fun FullPicture(url: String, onDismiss: () -> Unit) {
                     .fillMaxSize()
                     .graphicsLayer(scaleX = scale, scaleY = scale, translationX = offset.x, translationY = offset.y)
             )
+            RotateButton(sideways, Modifier.align(Alignment.TopEnd).padding(8.dp), Color.White)
         }
     }
 }
@@ -791,9 +801,9 @@ private fun IdeaCard(
     ) {
         Row(Modifier.padding(start = 14.dp, end = 4.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(idea.text, style = MaterialTheme.typography.bodyLarge)
+                LookupText(idea.text, style = MaterialTheme.typography.bodyLarge)
                 if (idea.reason.isNotBlank()) {
-                    Text(idea.reason, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    LookupText(idea.reason, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (!note.isNullOrBlank()) {
                     Text(

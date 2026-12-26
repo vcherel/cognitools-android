@@ -26,8 +26,10 @@
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage" />
     <!-- Package visibility (API 30+): without this, PackageManager can't see whether these apps
-         are installed, so the gallery's restricted share picker would always come up empty. -->
+         are installed, so the gallery's restricted share picker would always come up empty and the
+         menu's TMI tile would never show. -->
     <queries>
+        <package android:name="fr.tmicours.app" />
         <package android:name="com.whatsapp" />
         <package android:name="com.beeper.android" />
         <package android:name="com.facebook.orca" />
@@ -48,6 +50,7 @@
             android:exported="true"
             android:launchMode="singleTask"
             android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.MyApp">
             <intent-filter>
@@ -64,6 +67,20 @@
                 <data android:mimeType="image/*" />
                 <data android:mimeType="video/*" />
                 <data android:mimeType="application/pdf" />
+            </intent-filter>
+        </activity>
+        <!-- Not exported: the entry only shows in this app's own text menus. -->
+        <activity
+            android:name=".translate.TranslateSelectionActivity"
+            android:exported="false"
+            android:label="Translate"
+            android:theme="@style/Theme.MyApp.Overlay">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
         <service

@@ -33,6 +33,7 @@ import com.example.myapp.ScreenTopBar
 import com.example.myapp.mailRepository
 import com.example.myapp.news.newsFullDate
 import com.example.myapp.openInBrowser
+import com.example.myapp.translate.LookupText
 
 /**
  * One mail, drawn as it was sent in a WebView (no JavaScript). A link opens outside the app, in the
@@ -66,7 +67,12 @@ fun MailMessageScreen(uid: Long, onBack: () -> Unit) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             SelectionContainer(Modifier.weight(1f)) {
                 Column {
-                    Text(message.subject.ifBlank { "(No subject)" }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    LookupText(
+                        message.subject.ifBlank { "(No subject)" },
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        selectable = true
+                    )
                     Text(
                         listOf(message.fromAddress, newsFullDate(message.date)).filter { it.isNotBlank() }.joinToString(" · "),
                         style = MaterialTheme.typography.labelMedium,
