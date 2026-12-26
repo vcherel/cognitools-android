@@ -42,4 +42,33 @@ class StatsTest {
         )
         assertEquals(listOf(2, 1, 0, 0, 0, 0, 1), dueForecast(cards, now, zone = zone))
     }
+
+    private val history = listOf(
+        ReviewDay(day = 100, listId = "b", wins = 1, losses = 3, mature = 5),
+        ReviewDay(day = 98, listId = "a", wins = 2, losses = 0, mature = 1),
+        ReviewDay(day = 100, listId = "a", wins = 3, losses = 1, mature = 2)
+    )
+
+    @Test
+    fun dailyAnswers_addsTheListsAndKeepsEmptyDays() {
+        val days = dailyAnswers(history, today = 100, days = 3)
+        assertEquals(listOf(98L, 99L, 100L), days.map { it.day })
+        assertEquals(listOf(2, 0, 8), days.map { it.total })
+        assertEquals(listOf(1f, null, 0.5f), days.map { it.winRate })
+    }
+
+    @Test
+    fun matureCurve_isOneSamplePerRecordedDayOldestFirst() {
+        assertEquals(listOf(MatureSample(98, 1), MatureSample(100, 7)), matureCurve(history))
+    }
+
+    @Test
+    fun listProgress_keepsTheListsOrderAndSkipsEmptyOnes() {
+        val lists = listOf(
+            FlashcardList(id = "empty", name = "Empty"),
+            FlashcardList(id = "list", name = "Flags")
+        )
+        val cards = listOf(card(interval = MATURE_MINUTES), card(interval = MATURE_MINUTES - 1), card(wins = 0))
+        assertEquals(listOf(ListProgress("Flags", total = 3, mature = 1, wins = 2, losses = 0)), listProgress(lists, cards))
+    }
 }

@@ -18,6 +18,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 import kotlin.math.pow
 import kotlin.random.Random
 
@@ -72,6 +73,8 @@ class FlashcardGameState(
     private var lastCard by mutableStateOf<FlashcardElement?>(null)
     private var lastShowFront by mutableStateOf(true)
     private var lastGolden by mutableStateOf(false)
+    private var lastWon = false
+    private var lastDay = 0L
     var canUndo by mutableStateOf(false)
         private set
 
@@ -144,9 +147,14 @@ class FlashcardGameState(
         }
     }
 
-    private fun store(card: FlashcardElement): Job {
+    private fun store(card: FlashcardElement, undo: Boolean = false): Job {
         cards = cards?.map { if (it.id == card.id) card else it }
-        return scope.launch { repository.updateElement(card) }
+        val won = lastWon
+        val day = lastDay
+        return scope.launch {
+            repository.updateElement(card)
+            repository.recordAnswer(card.listId, won, day, undo)
+        }
     }
 
     // Play all: a card's first win may open the next lists, a lost golden card (or undoing either)
@@ -214,6 +222,8 @@ class FlashcardGameState(
             lastCard = card
             lastShowFront = showFront
             lastGolden = isGolden
+            lastWon = wasCorrect
+            lastDay = LocalDate.now().toEpochDay()
 
             val quality = if (wasCorrect) 4 else 2
             val updatedCard = reviewCard(card, quality, sawAnswer = !showDefinition, golden = isGolden)
@@ -253,7 +263,7 @@ class FlashcardGameState(
     fun undo() {
         lastCard?.let { card ->
             val answered = cards?.firstOrNull { it.id == card.id }
-            val saved = store(card)
+            val saved = store(card, undo = true)
             if (answered != null && movesFrontier(answered, card)) scope.launch { saved.join(); syncOpenLists() }
 
             // The card the answer had brought up comes next again, same side, same golden roll

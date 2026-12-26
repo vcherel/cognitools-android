@@ -5,6 +5,7 @@ import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Query
 import androidx.room.Room
+import androidx.room.Transaction
 import androidx.room.RoomDatabase
 import androidx.room.Upsert
 import androidx.room.migration.Migration
@@ -85,6 +86,33 @@ interface FlashcardDao {
 
     @Query("DELETE FROM cards WHERE interval > :maxInterval AND listId NOT IN (:keepListIds)")
     suspend fun purgeMasteredCards(maxInterval: Int, keepListIds: List<String>)
+
+    @Query("SELECT * FROM review_days")
+    suspend fun getReviewDays(): List<ReviewDay>
+
+    @Query("SELECT * FROM review_days WHERE listId = :listId")
+    suspend fun getReviewDays(listId: String): List<ReviewDay>
+
+    @Query("INSERT OR IGNORE INTO review_days (day, listId, wins, losses, mature) SELECT :day, id, 0, 0, 0 FROM lists")
+    suspend fun openReviewDay(day: Long)
+
+    @Query("""
+        UPDATE review_days SET mature =
+            (SELECT COUNT(*) FROM cards WHERE cards.listId = review_days.listId AND interval >= :matureMinutes)
+        WHERE day = :day
+    """)
+    suspend fun countMature(day: Long, matureMinutes: Int)
+
+    @Query("UPDATE review_days SET wins = wins + :wins, losses = losses + :losses WHERE day = :day AND listId = :listId")
+    suspend fun addAnswers(day: Long, listId: String, wins: Int, losses: Int)
+
+    /** Every list gets a row for the day, so summing a day's rows never misses one. */
+    @Transaction
+    suspend fun recordReviewDay(day: Long, listId: String? = null, wins: Int = 0, losses: Int = 0) {
+        openReviewDay(day)
+        if (listId != null) addAnswers(day, listId, wins, losses)
+        countMature(day, MATURE_MINUTES)
+    }
 }
 
 @Database(
@@ -92,9 +120,9 @@ interface FlashcardDao {
         FlashcardList::class, FlashcardElement::class, Note::class, PinnedMediaItem::class,
         PodcastFavorite::class, PodcastSeenEpisode::class, PodcastEpisodeProgress::class,
         PodcastDownload::class, Book::class, NewsRead::class, NewsSaved::class,
-        NewsProgress::class, CalendarItem::class
+        NewsProgress::class, CalendarItem::class, ReviewDay::class
     ],
-    version = 26
+    version = 27
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun calendarDao(): CalendarDao
@@ -114,7 +142,7 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "flashcards.db"
-                ).addMigrations(MIGRATION_24_25, MIGRATION_25_26).build().also { instance = it }
+                ).addMigrations(MIGRATION_24_25, MIGRATION_25_26, MIGRATION_26_27).build().also { instance = it }
             }
     }
 }
@@ -128,5 +156,15 @@ private val MIGRATION_24_25 = object : Migration(24, 25) {
 private val MIGRATION_25_26 = object : Migration(25, 26) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL("ALTER TABLE `cards` ADD COLUMN `mustWin` INTEGER NOT NULL DEFAULT 0")
+    }
+}
+
+private val MIGRATION_26_27 = object : Migration(26, 27) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `review_days` (`day` INTEGER NOT NULL, `listId` TEXT NOT NULL, " +
+                "`wins` INTEGER NOT NULL, `losses` INTEGER NOT NULL, `mature` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`day`, `listId`))"
+        )
     }
 }

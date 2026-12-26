@@ -138,20 +138,26 @@ class FlashcardRepository(private val context: Context) {
     suspend fun getStats(listId: String? = null): FlashcardStats {
         val elements = if (listId != null) dao.getElements(listId) else dao.getAllElements()
         val now = System.currentTimeMillis()
-        val waitTimes = elements.map { maxOf(0L, it.nextReviewAt - now) }
+        val today = LocalDate.now().toEpochDay()
+        dao.recordReviewDay(today)
+        val history = if (listId != null) dao.getReviewDays(listId) else dao.getReviewDays()
         return FlashcardStats(
             totalCards = elements.size,
             dueCards = elements.count { isDue(it, now) },
             totalWins = elements.sumOf { it.totalWins },
             totalLosses = elements.sumOf { it.totalLosses },
-            scoreBuckets = (0..10).map { score ->
-                score to elements.count { it.score.toInt().coerceIn(0, 10) == score }
-            },
-            meanTimeUntilNextReviewMs = if (waitTimes.isEmpty()) -1L else waitTimes.average().toLong(),
             maturity = elements.groupingBy { it.maturity }.eachCount(),
             forecast = dueForecast(elements, now),
-            waits = waitStats(elements, now)
+            answers = dailyAnswers(history, today),
+            matureCurve = matureCurve(history),
+            lists = if (listId != null) emptyList() else listProgress(dao.getLists(), elements)
         )
+    }
+
+    /** Files one answer under [day], or takes it back with [undo]. The card must be stored already. */
+    suspend fun recordAnswer(listId: String, won: Boolean, day: Long, undo: Boolean = false) {
+        val by = if (undo) -1 else 1
+        dao.recordReviewDay(day, listId, wins = if (won) by else 0, losses = if (won) 0 else by)
     }
 
     suspend fun backupJson(): JSONObject {
@@ -242,6 +248,7 @@ class FlashcardRepository(private val context: Context) {
         }
         dao.purgeMasteredCards(MASTERED_MINUTES, builtinListIds)
         context.sweepCardImages(dao.getImages())
+        dao.recordReviewDay(LocalDate.now().toEpochDay())
     }
 
     /**
